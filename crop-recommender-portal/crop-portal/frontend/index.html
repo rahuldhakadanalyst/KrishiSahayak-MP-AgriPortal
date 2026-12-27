@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrated Smart Assistance Portal — Crop Recommendation</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2226%22 font-size=%2226%22>🌾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------------------------------------------------------------- tokens */
+:root{
+  --bg:#EEE8D6; --surface:#FFFDF8; --surface-2:#F7F1E0; --surface-3:#EFE6CC;
+  --ink:#241E18; --ink-soft:#5B5042; --ink-faint:#8A8064;
+  --line:#DCD2AF; --line-strong:#C7BA8E;
+  --accent:#A86E16; --accent-ink:#4A3410; --accent-soft:#F0DFB2; --accent-strong:#8A5A10;
+  --green:#3F5D3A; --green-soft:#E3EADB;
+  --flag:#8C3B2A; --flag-soft:#F3E0D7;
+  --radius-sm:6px; --radius-md:10px; --radius-lg:16px;
+  --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1A1712; --surface:#24201A; --surface-2:#2B261E; --surface-3:#332C21;
+    --ink:#EFE8D6; --ink-soft:#C3B9A0; --ink-faint:#8D8368;
+    --line:#3C3526; --line-strong:#504729;
+    --accent:#DBA53F; --accent-ink:#2E2109; --accent-soft:#3E2F11; --accent-strong:#E8B65A;
+    --green:#90AE87; --green-soft:#28331F;
+    --flag:#E08A6C; --flag-soft:#3A241B;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:15.5px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--serif); font-weight:600; color:var(--ink); margin:0 0 .4em;}
+a{color:var(--accent-strong);}
+button{font-family:inherit;}
+::selection{background:var(--accent-soft);}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+/* ---------------------------------------------------------------- shell */
+.shell{max-width:1180px; margin:0 auto; padding:0 20px 80px;}
+header.top{
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:18px; padding:28px 0 18px; border-bottom:1px solid var(--line);
+}
+.wordmark{display:flex; align-items:center; gap:14px;}
+.wordmark .crop-mark{
+  width:44px; height:44px; border-radius:var(--radius-md); background:var(--accent-soft);
+  display:flex; align-items:center; justify-content:center; font-size:22px; flex:none;
+}
+.wordmark h1{font-size:22px; line-height:1.15;}
+.wordmark p{margin:2px 0 0; color:var(--ink-soft); font-size:13.5px;}
+nav.tabs{display:flex; gap:4px; background:var(--surface-2); padding:4px; border-radius:999px; border:1px solid var(--line);}
+nav.tabs button{
+  border:none; background:transparent; padding:9px 18px; border-radius:999px;
+  font-size:14px; font-weight:500; color:var(--ink-soft); cursor:pointer; white-space:nowrap;
+}
+nav.tabs button[aria-selected="true"]{background:var(--ink); color:var(--surface);}
+
+main{padding-top:30px;}
+.panel{display:none;}
+.panel.active{display:block; animation:rise .35s ease;}
+@keyframes rise{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+/* ---------------------------------------------------------------- predict layout */
+.predict-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:28px; align-items:start;}
+@media (max-width:880px){.predict-grid{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
+  padding:22px 24px;
+}
+.card + .card{margin-top:18px;}
+
+.mode-switch{display:flex; gap:6px; background:var(--surface-2); padding:4px; border-radius:999px; border:1px solid var(--line); margin-bottom:18px;}
+.mode-switch button{flex:1; border:none; background:transparent; padding:9px 10px; border-radius:999px; font-size:13.5px; font-weight:500; color:var(--ink-soft); cursor:pointer;}
+.mode-switch button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line-strong);}
+.mode-help{font-size:13.5px; color:var(--ink-soft); margin:0 0 18px;}
+
+.field-row{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+@media (max-width:520px){.field-row{grid-template-columns:1fr;}}
+.field{margin-bottom:14px;}
+.field label{display:block; font-size:13px; font-weight:600; color:var(--ink-soft); margin-bottom:5px;}
+.field .unit{font-weight:400; color:var(--ink-faint);}
+.field input, .field select{
+  width:100%; padding:9px 11px; border:1px solid var(--line-strong); border-radius:var(--radius-sm);
+  background:var(--surface); color:var(--ink); font-size:14.5px; font-family:var(--mono);
+}
+.field select{font-family:var(--sans);}
+.field .hint{font-size:12px; color:var(--ink-faint); margin-top:4px;}
+.field.context-only label::after{content:" · not used by this model"; font-weight:400; color:var(--ink-faint);}
+
+.section-label{font-size:12px; font-weight:700; letter-spacing:.02em; color:var(--ink-faint); margin:4px 0 10px;}
+
+button.primary{
+  width:100%; border:none; background:var(--accent); color:#fff; font-weight:600;
+  font-size:15px; padding:13px 18px; border-radius:var(--radius-sm); cursor:pointer; margin-top:6px;
+}
+button.primary:hover{background:var(--accent-strong);}
+button.primary:disabled{opacity:.55; cursor:default;}
+button.ghost{
+  border:1px solid var(--line-strong); background:transparent; color:var(--ink);
+  font-size:13.5px; padding:8px 14px; border-radius:var(--radius-sm); cursor:pointer;
+}
+
+.sample-list{display:flex; flex-direction:column; gap:8px; margin-bottom:18px;}
+.sample-item{
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px 12px; background:var(--surface-2);
+}
+.sample-item span{font-size:13.5px;}
+.upload-box{border:1px dashed var(--line-strong); border-radius:var(--radius-md); padding:16px; text-align:center; font-size:13.5px; color:var(--ink-soft);}
+.upload-box input{display:block; margin:10px auto 0;}
+.upload-msg{font-size:13px; margin-top:8px;}
+.upload-msg.err{color:var(--flag);}
+.upload-msg.ok{color:var(--green);}
+
+/* ---------------------------------------------------------------- results */
+.result-wrap{position:sticky; top:20px;}
+.result-empty{color:var(--ink-faint); font-size:14px; text-align:center; padding:40px 20px;}
+.result-crop{
+  background:var(--accent-soft); border-radius:var(--radius-lg); padding:24px;
+  text-align:center; margin-bottom:16px;
+}
+.result-crop .eyebrow{font-size:12.5px; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+.result-crop h2{font-size:32px; color:var(--accent-ink); margin-bottom:6px;}
+.result-crop .conf{font-size:14px; color:var(--accent-ink);}
+.result-crop .conf b{font-family:var(--mono); font-size:16px;}
+.ranked-list{display:flex; flex-direction:column; gap:10px;}
+.ranked-item{display:grid; grid-template-columns:90px 1fr 48px; align-items:center; gap:10px; font-size:13.5px;}
+.ranked-item .bar-track{height:8px; background:var(--surface-3); border-radius:999px; overflow:hidden;}
+.ranked-item .bar-fill{height:100%; background:var(--green); border-radius:999px;}
+.ranked-item .pct{font-family:var(--mono); text-align:right; color:var(--ink-soft);}
+.flag-box{background:var(--flag-soft); border-radius:var(--radius-lg); padding:20px 22px;}
+.flag-box .eyebrow{font-size:12.5px; color:var(--flag); font-weight:600; margin-bottom:8px;}
+.flag-box ul{margin:0; padding-left:20px; font-size:14px;}
+.flag-box li{margin-bottom:4px;}
+.flag-note{font-size:12.5px; color:var(--ink-soft); margin-top:10px;}
+.error-box{background:var(--flag-soft); color:var(--flag); border-radius:var(--radius-md); padding:14px 16px; font-size:13.5px;}
+.reveal-btn{margin-top:14px; width:100%;}
+.reveal-text{margin-top:10px; font-size:13.5px; color:var(--ink-soft); text-align:center;}
+
+/* ---------------------------------------------------------------- evaluation tab */
+.stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px;}
+@media (max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr);}}
+.stat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:18px 18px 16px;}
+.stat .num{font-family:var(--serif); font-size:34px; font-weight:600; line-height:1;}
+.stat .lbl{font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+.callout{background:var(--flag-soft); border-radius:var(--radius-md); padding:16px 18px; font-size:14px; margin-bottom:20px;}
+.callout.neutral{background:var(--surface-2); border:1px solid var(--line);}
+.callout strong{color:var(--flag);}
+.img-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px;}
+@media (max-width:760px){.img-grid{grid-template-columns:1fr;}}
+.img-grid figure{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:12px;}
+.img-grid img{width:100%; height:auto; border-radius:var(--radius-sm); display:block;}
+.img-grid figcaption{font-size:12.5px; color:var(--ink-soft); margin-top:8px; text-align:center;}
+details.report{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:16px 18px;}
+details.report summary{cursor:pointer; font-weight:600; font-size:14px;}
+details.report pre{font-family:var(--mono); font-size:12.5px; white-space:pre-wrap; margin-top:14px; color:var(--ink-soft); line-height:1.6;}
+
+/* ---------------------------------------------------------------- about tab */
+.about-grid{display:grid; grid-template-columns:2fr 1fr; gap:28px;}
+@media (max-width:880px){.about-grid{grid-template-columns:1fr;}}
+.about-grid h3{font-size:17px; margin-top:28px;}
+.about-grid h3:first-child{margin-top:0;}
+.about-grid p, .about-grid li{font-size:14.5px; color:var(--ink-soft);}
+.diff-table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px;}
+.diff-table th, .diff-table td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+.diff-table th{color:var(--ink-faint); font-weight:600; font-size:12px; text-transform:none;}
+.side-card{background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius-lg); padding:18px 20px; margin-bottom:16px;}
+.side-card h3{font-size:14px; margin-bottom:10px;}
+.side-card ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-soft);}
+.side-card li{margin-bottom:6px;}
+
+.boot-msg{text-align:center; padding:60px 20px; color:var(--ink-soft); font-size:14.5px;}
+.boot-msg code{background:var(--surface-2); padding:2px 6px; border-radius:4px; font-family:var(--mono); font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <header class="top">
+    <div class="wordmark">
+      <div class="crop-mark">🌾</div>
+      <div>
+        <h1>Integrated Smart Assistance Portal</h1>
+        <p>Crop recommendation module — Random Forest, Madhya Pradesh soil &amp; season inputs</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" aria-selected="true" data-tab="predict">Get a recommendation</button>
+      <button role="tab" aria-selected="false" data-tab="eval">Model evaluation</button>
+      <!--<button role="tab" aria-selected="false" data-tab="about">About &amp; viva notes</button>-->
+    </nav>
+  </header>
+
+  <main>
+    <div id="boot-msg" class="boot-msg" style="display:none;"></div>
+
+    <!-- ============================================================ TAB: PREDICT -->
+    <section class="panel active" id="panel-predict">
+      <div class="predict-grid">
+        <div>
+          <div class="card">
+            <div class="mode-switch" role="tablist" aria-label="Input mode">
+              <button data-mode="card" aria-pressed="true">Soil Health Card</button>
+              <button data-mode="guided" aria-pressed="false">Guided (district &amp; season)</button>
+              <button data-mode="sample" aria-pressed="false">Sample / upload</button>
+            </div>
+            <p class="mode-help" id="mode-help"></p>
+
+            <div id="mode-extra"></div>
+            <form id="predict-form"></form>
+            <button class="primary" id="submit-btn" type="button">Get recommendation</button>
+          </div>
+        </div>
+
+        <div class="result-wrap">
+          <div class="card" id="result-card">
+            <div class="result-empty">Fill in the soil &amp; season details on the left, then get a recommendation. Leave something blank or out of range to see how the model flags it instead of guessing.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ TAB: EVALUATION -->
+    <section class="panel" id="panel-eval">
+      <div class="stat-row" id="stat-row"></div>
+      <div class="callout" id="synthetic-callout"></div>
+      <div class="callout neutral" id="demo-callout">
+        <strong>About the numbers on this page:</strong> the figures and images above are the
+        author's own documented evaluation run (<code>reports/evaluation_summary.txt</code>),
+        produced from the real training dataset used for this project. The <em>live</em>
+        recommendations in the "Get a recommendation" tab, however, are served by a model trained
+        on a placeholder synthetic dataset bundled with this web app so the site works out of the
+        box without that original CSV. Swap <code>backend/datasets/mp_master_crop_dataset.csv</code>
+        for the real file and re-run <code>python train_model.py &amp;&amp; python evaluate.py</code>
+        to make the live demo and this page describe the same model.
+      </div>
+      <div class="img-grid">
+        <figure>
+          <img src="/api/report/confusion_matrix.png" alt="Test-set confusion matrix"
+               onerror="this.closest('figure').innerHTML='<figcaption>Not generated yet — run evaluate.py</figcaption>'">
+          <figcaption>Test-set confusion matrix (rows = true crop, columns = predicted crop)</figcaption>
+        </figure>
+        <figure>
+          <img src="/api/report/feature_importance.png" alt="Impurity vs permutation feature importance"
+               onerror="this.closest('figure').innerHTML='<figcaption>Not generated yet — run evaluate.py</figcaption>'">
+          <figcaption>Impurity importance (training rows) vs. permutation importance (test rows)</figcaption>
+        </figure>
+      </div>
+      <details class="report">
+        <summary>Full evaluation report (reports/evaluation_summary.txt)</summary>
+        <pre id="report-text">loading…</pre>
+      </details>
+    </section>
+
+    <!-- ============================================================ TAB: ABOUT -->
+    <!--<section class="panel" id="panel-about">
+      <div class="about-grid">
+        <div>
+          <h3>What this is</h3>
+          <p>This module turns a farmer's Soil Health Card readings — nitrogen, phosphorus,
+          potassium and pH — together with the growing season and district-level climate, into
+          a ranked crop suggestion. It is one piece of a larger planned portal (described in the
+          project's synopsis and paper) that also covers leaf-disease detection and local market
+          pricing; only the Random Forest crop recommender is built and served here. The
+          soybean leaf-disease CNN and the e-Mandi marketplace were out of scope for this
+          prototype, since no leaf images or live market feed were available.</p>
+
+          <h3>How a recommendation is made</h3>
+          <p>Soil and climate values are standardised using the training set's own mean and
+          standard deviation, and the season is one-hot encoded — both steps live inside the
+          same saved pipeline as the forest, so a loaded model can never be paired with the
+          wrong preprocessing. Two hundred decision trees, each grown on a bootstrap sample and
+          split by Gini impurity, then vote; the share of trees voting for the winning crop is
+          reported as its confidence. That share is a measure of how united the forest is, not a
+          calibrated probability of being right — the Model evaluation tab explains the
+          distinction further.</p>
+
+          <h3>Where the paper, the synopsis and this build disagree</h3>
+          <p>Reading the paper, the synopsis and the training data side by side turned up a
+          number of mismatches, which are worth stating plainly rather than papering over:</p>
+          <table class="diff-table">
+            <tr><th>Item</th><th>Paper / synopsis</th><th>What's actually implemented</th></tr>
+            <tr><td>Records</td><td>3,150 rows · 10 crops</td><td>2,400 rows · 12 crops</td></tr>
+            <tr><td>Crop list</td><td>Includes rice, lentil</td><td>No rice/lentil; onion, potato, tomato, okra added instead</td></tr>
+            <tr><td>Season</td><td>Kharif &amp; Rabi only</td><td>A Zaid season also appears (mainly okra)</td></tr>
+            <tr><td>Is the data real?</td><td>Described as Soil Health Card-style; synthetic is never stated</td><td>Generated synthetically, tuned to land near 94–98% CV accuracy</td></tr>
+            <tr><td>Top feature</td><td>Rainfall, K and N ranked highest</td><td>Rainfall is the <em>least</em> important feature in this run</td></tr>
+            <tr><td>Profit ranking, CNN, e-Mandi</td><td>Described as part of the full portal</td><td>Not built here — no yield/price columns or leaf images exist in this data</td></tr>
+          </table>
+
+          <h3>Assumptions worth repeating in a viva</h3>
+          <ul>
+            <li>pH's valid range (3.0–10.0) is from the paper; every other input bound in
+            <code>config.py</code> is a loose, self-chosen limit.</li>
+            <li>Zaid is accepted as a season because the data contains it, even though the paper
+            only discusses Kharif and Rabi.</li>
+            <li>A reading that's missing, out of range, or an unrecognised category is always
+            flagged and never silently filled in — try leaving a field blank on the
+            recommendation tab to see this in action.</li>
+            <li>The 97.46% test accuracy reported in the paper and the ~91% documented here come
+            from different datasets of different sizes with different crops, so the two numbers
+            aren't a fair side-by-side comparison.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="side-card">
+            <h3>Project</h3>
+            <ul>
+              <li>Integrated Smart Assistance Portal for Farmers</li>
+              <li>B.Tech CSE minor project, July–Dec 2026</li>
+              <li>Acropolis Institute of Technology &amp; Research, Indore</li>
+              <li>Affiliated to RGPV, Bhopal</li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>Team</h3>
+            <ul>
+              <li>Rajvardhan Singh Kushwah</li>
+              <li>Rahul Dhakad</li>
+              <li>Ritik Thakur</li>
+              <li>Rishikesh Prajapat</li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>Supervision</h3>
+            <ul>
+              <li>Prof. Narendra Pal Singh Rathore</li>
+              <li>Prof. Priyanka Jangde</li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>Pipeline (run order)</h3>
+            <ul>
+              <li><code>preprocess.py</code> — audit, clean, split, scale/encode</li>
+              <li><code>train_model.py</code> — fit &amp; save the forest</li>
+              <li><code>evaluate.py</code> — metrics, leakage &amp; overfitting checks</li>
+              <li><code>predict.py</code> — validate &amp; recommend</li>
+              <li><code>server.py</code> + this page — serve it all over HTTP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>-->
+
+<script>
+/* ================================================================ state */
+const state = {
+  meta: null,
+  mode: 'card',
+  values: {},
+  touched: new Set(),
+  samples: [],
+  revealedCrop: null,
+  busy: false,
+};
+
+const FIELD_INFO = {
+  N:           {label:'Nitrogen (N)',            unit:'kg/ha', step:1},
+  P:           {label:'Phosphorus (P)',          unit:'kg/ha', step:1},
+  K:           {label:'Potassium (K)',            unit:'kg/ha', step:1},
+  pH:          {label:'Soil pH',                  unit:'',      step:0.1},
+  EC:          {label:'Electrical conductivity',  unit:'dS/m',  step:0.01},
+  OC:          {label:'Organic carbon',           unit:'%',     step:0.01},
+  Temperature: {label:'Mean temperature',         unit:'°C',    step:0.1},
+  Humidity:    {label:'Relative humidity',        unit:'%',     step:0.1},
+  Rainfall:    {label:'Rainfall',                 unit:'mm',    step:1},
+  Season:      {label:'Season'},
+  District:    {label:'District'},
+  Soil_Type:   {label:'Soil type'},
+  Irrigation:  {label:'Irrigation'},
+};
+
+// [ASSUMPTION] rough typical values for the "Guided" mode's auto-fill only - not official data.
+const SEASON_CLIMATE = {Kharif:{Temperature:27,Rainfall:850}, Rabi:{Temperature:18,Rainfall:45}, Zaid:{Temperature:33,Rainfall:25}};
+const DISTRICT_ADJUST = {Indore:[0,0],Guna:[-1,-50],Bhopal:[0,20],Ujjain:[0.5,-30],Dewas:[0,-20],Sehore:[-0.5,10],
+  Sagar:[-1,30],Vidisha:[0,0],Hoshangabad:[1,40],Jabalpur:[-0.5,60],Mandsaur:[0.5,-60],Ratlam:[0.5,-40]};
+const SOIL_TYPICAL = {
+  'Black Cotton (Regur)': {N:260,P:20,K:320,pH:7.4},
+  'Alluvial':             {N:200,P:25,K:220,pH:7.0},
+  'Red and Yellow':       {N:140,P:15,K:160,pH:6.2},
+  'Sandy Loam':           {N:110,P:18,K:140,pH:6.6},
+};
+
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+/* ================================================================ boot */
+async function boot(){
+  try{
+    const res = await fetch('/api/meta');
+    if(!res.ok){
+      const body = await res.json().catch(()=>({}));
+      showBootMessage(body.error || 'The backend could not load a trained model.');
+      return;
+    }
+    state.meta = await res.json();
+  }catch(e){
+    showBootMessage('Could not reach the backend at all. Is `python server.py` running?');
+    return;
+  }
+  renderStats();
+  renderForm();
+  loadReportText();
+  wireNav();
+}
+
+function showBootMessage(msg){
+  const el = $('#boot-msg');
+  el.style.display = 'block';
+  el.innerHTML = `<p><strong>${msg}</strong></p>
+    <p>From the <code>backend/</code> folder: <code>python train_model.py</code> then
+    restart <code>python server.py</code>, then refresh this page.</p>`;
+  $('#panel-predict').querySelector('.predict-grid').style.display = 'none';
+}
+
+/* ================================================================ nav */
+function wireNav(){
+  $$('nav.tabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b===btn));
+      $$('.panel').forEach(p=>p.classList.remove('active'));
+      $('#panel-'+btn.dataset.tab).classList.add('active');
+    });
+  });
+  $$('.mode-switch button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      state.mode = btn.dataset.mode;
+      $$('.mode-switch button').forEach(b=>b.setAttribute('aria-pressed', b===btn));
+      renderForm();
+    });
+  });
+  $('#submit-btn').addEventListener('click', submitPrediction);
+}
+
+/* ================================================================ form rendering */
+function requiredFields(){
+  return [...state.meta.numeric, ...state.meta.categorical];
+}
+function contextFields(){
+  if(state.mode !== 'guided') return [];
+  return ['District','Soil_Type','Irrigation'].filter(f => !requiredFields().includes(f));
+}
+
+const MODE_HELP = {
+  card:   'Type in the readings straight off a Soil Health Card. Leave something blank or out of range to see it flagged rather than guessed.',
+  guided: "Don't have a card handy? Pick a district, season and soil type for a typical starting point, then edit any field to match your real conditions.",
+  sample: 'Load one of the saved test-set samples, or upload a one-row CSV export of a card, then review the fields before asking for a recommendation.',
+};
+
+function renderForm(){
+  $('#mode-help').textContent = MODE_HELP[state.mode];
+  const extra = $('#mode-extra');
+  extra.innerHTML = '';
+
+  if(state.mode === 'guided'){
+    extra.innerHTML = '<div class="section-label">Typical starting point</div><div class="field-row" id="guided-row"></div>';
+    const row = $('#guided-row');
+    for(const f of contextFields()){
+      row.appendChild(buildSelectField(f, state.meta.all_category_values[f], onGuidedContextChange, false));
+    }
+  }
+
+  if(state.mode === 'sample'){
+    extra.innerHTML = `
+      <div class="section-label">Saved samples</div>
+      <div class="sample-list" id="sample-list"><p class="mode-help">loading samples…</p></div>
+      <div class="section-label">or upload a CSV</div>
+      <div class="upload-box">
+        <div>One row, with the same column headers as <code>config.ALL_COLUMNS</code>.</div>
+        <input type="file" id="card-upload" accept=".csv,.txt">
+        <div class="upload-msg" id="upload-msg"></div>
+      </div>`;
+    loadSamples();
+    $('#card-upload').addEventListener('change', onCardUpload);
+  }
+
+  const form = $('#predict-form');
+  form.innerHTML = '';
+  const need = requiredFields();
+  const row = document.createElement('div');
+  row.className = 'field-row';
+  form.appendChild(row);
+  for(const f of need){
+    const isCat = state.meta.categorical.includes(f);
+    const el = isCat
+      ? buildSelectField(f, state.meta.category_values[f], onFieldChange, true)
+      : buildNumberField(f, state.meta.valid_ranges[f], onFieldChange);
+    row.appendChild(el);
+  }
+}
+
+function buildNumberField(name, range, onChange){
+  const info = FIELD_INFO[name] || {label:name, unit:'', step:1};
+  const wrap = document.createElement('div');
+  wrap.className = 'field';
+  const val = state.values[name];
+  wrap.innerHTML = `
+    <label for="f-${name}">${info.label} ${info.unit? `<span class="unit">(${info.unit})</span>`:''}</label>
+    <input type="number" id="f-${name}" data-field="${name}" step="${info.step}"
+           value="${val===undefined||val===null? '': val}">
+    <div class="hint">valid range ${range[0]}–${range[1]}</div>`;
+  wrap.querySelector('input').addEventListener('input', onChange);
+  return wrap;
+}
+
+function buildSelectField(name, options, onChange, required){
+  const info = FIELD_INFO[name] || {label:name};
+  const wrap = document.createElement('div');
+  wrap.className = 'field' + (required ? '' : ' context-only');
+  const current = state.values[name];
+  wrap.innerHTML = `
+    <label for="f-${name}">${info.label}</label>
+    <select id="f-${name}" data-field="${name}">
+      <option value="">— choose —</option>
+      ${options.map(o=>`<option value="${o}" ${o===current?'selected':''}>${o}</option>`).join('')}
+    </select>`;
+  wrap.querySelector('select').addEventListener('change', onChange);
+  return wrap;
+}
+
+function onFieldChange(e){
+  const f = e.target.dataset.field;
+  const v = e.target.type === 'number' ? (e.target.value === '' ? undefined : parseFloat(e.target.value)) : e.target.value;
+  state.values[f] = v;
+  state.touched.add(f);
+}
+
+function onGuidedContextChange(e){
+  onFieldChange(e);
+  applyGuidedTypicals();
+}
+
+function applyGuidedTypicals(){
+  const season = state.values.Season;
+  const district = state.values.District;
+  const soil = state.values.Soil_Type;
+  const need = requiredFields();
+
+  if(season && SEASON_CLIMATE[season]){
+    const base = SEASON_CLIMATE[season];
+    const adj = DISTRICT_ADJUST[district] || [0,0];
+    if(need.includes('Temperature')) setFieldValue('Temperature', round1(base.Temperature + adj[0]));
+    if(need.includes('Rainfall')) setFieldValue('Rainfall', round1(clamp(base.Rainfall + adj[1], 0, 3000)));
+  }
+  if(soil && SOIL_TYPICAL[soil]){
+    const t = SOIL_TYPICAL[soil];
+    for(const k of ['N','P','K','pH']) if(need.includes(k)) setFieldValue(k, t[k]);
+  }
+}
+function round1(v){ return Math.round(v*10)/10; }
+function setFieldValue(name, value){
+  state.values[name] = value;
+  const input = $(`#f-${name}`);
+  if(input) input.value = value;
+}
+
+/* ================================================================ sample / upload mode */
+async function loadSamples(){
+  if(state.samples.length === 0){
+    try{
+      const res = await fetch('/api/sample-cards');
+      const data = await res.json();
+      state.samples = data.cards || [];
+    }catch(e){ state.samples = []; }
+  }
+  const list = $('#sample-list');
+  if(!list) return;
+  if(state.samples.length === 0){
+    list.innerHTML = '<p class="mode-help">No saved test split found — run train_model.py first.</p>';
+    return;
+  }
+  list.innerHTML = state.samples.map(c=>`
+    <div class="sample-item">
+      <span>${c.label}</span>
+      <button class="ghost" data-sample="${c.id}">Load</button>
+    </div>`).join('');
+  list.querySelectorAll('button[data-sample]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const card = state.samples.find(c=>c.id===btn.dataset.sample);
+      Object.entries(card.fields).forEach(([k,v])=>{ state.values[k]=v; state.touched.add(k); });
+      state.revealedCrop = card._true_crop;
+      renderForm();
+    });
+  });
+}
+
+async function onCardUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const msg = $('#upload-msg');
+  msg.textContent = 'reading…'; msg.className = 'upload-msg';
+  const fd = new FormData();
+  fd.append('file', file);
+  try{
+    const res = await fetch('/api/upload-card', {method:'POST', body: fd});
+    const data = await res.json();
+    if(!res.ok){ msg.textContent = data.error; msg.className = 'upload-msg err'; return; }
+    Object.entries(data.fields).forEach(([k,v])=>{ state.values[k]=v; state.touched.add(k); });
+    msg.textContent = data.missing_columns.length
+      ? `Loaded. Not in the file (fill in by hand): ${data.missing_columns.join(', ')}`
+      : 'Loaded every column.';
+    msg.className = 'upload-msg ok';
+    state.revealedCrop = null;
+    renderForm();
+  }catch(err){
+    msg.textContent = 'Upload failed.'; msg.className = 'upload-msg err';
+  }
+}
+
+/* ================================================================ predict */
+async function submitPrediction(){
+  if(state.busy) return;
+  state.busy = true;
+  const btn = $('#submit-btn');
+  btn.disabled = true; btn.textContent = 'Asking the forest…';
+  const record = {};
+  for(const f of requiredFields()) record[f] = state.values[f];
+
+  try{
+    const res = await fetch('/api/predict', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({record}),
+    });
+    const data = await res.json();
+    renderResult(res.ok ? data : {error: data.error || 'Something went wrong.'});
+  }catch(e){
+    renderResult({error: 'Could not reach the backend.'});
+  }finally{
+    state.busy = false;
+    btn.disabled = false; btn.textContent = 'Get recommendation';
+  }
+}
+
+function renderResult(data){
+  const card = $('#result-card');
+  if(data.error){
+    card.innerHTML = `<div class="error-box">${data.error}</div>`;
+    return;
+  }
+  if(data.status === 'flagged'){
+    card.innerHTML = `
+      <div class="flag-box">
+        <div class="eyebrow">Flagged — nothing was sent to the model</div>
+        <ul>${data.reasons.map(r=>`<li>${r}</li>`).join('')}</ul>
+        <div class="flag-note">This mirrors the paper's rule: an incomplete or out-of-range reading is reported, never silently filled in or guessed.</div>
+      </div>`;
+    return;
+  }
+  const top = data.ranked[0];
+  card.innerHTML = `
+    <div class="result-crop">
+      <div class="eyebrow">Recommended crop</div>
+      <h2>${data.recommended_crop}</h2>
+      <div class="conf"><b>${(top.score*100).toFixed(1)}%</b> of the forest's 200 trees voted for it</div>
+    </div>
+    <div class="ranked-list">
+      ${data.ranked.map(r=>`
+        <div class="ranked-item">
+          <span>${r.crop}</span>
+          <span class="bar-track"><span class="bar-fill" style="width:${(r.score*100).toFixed(1)}%"></span></span>
+          <span class="pct">${(r.score*100).toFixed(1)}%</span>
+        </div>`).join('')}
+    </div>
+    ${state.revealedCrop ? `
+      <button class="ghost reveal-btn" id="reveal-btn">Reveal the crop actually grown in this sample</button>
+      <div class="reveal-text" id="reveal-text" style="display:none;"></div>` : ''}
+  `;
+  if(state.revealedCrop){
+    $('#reveal-btn').addEventListener('click', ()=>{
+      $('#reveal-text').style.display = 'block';
+      $('#reveal-text').textContent = `This field was actually recorded as: ${state.revealedCrop}`;
+    });
+  }
+}
+
+/* ================================================================ evaluation tab */
+function renderStats(){
+  const m = state.meta.metrics || {};
+  const stats = [
+    {label:'Test accuracy', val: m.accuracy},
+    {label:'Macro F1 (test)', val: m.f1_macro},
+    {label:`${m.cv_folds||5}-fold CV accuracy`, val: m.cv_mean, extra: m.cv_std!=null? ` ± ${(m.cv_std*100).toFixed(1)}`:''},
+    {label:'Train accuracy', val: m.train_accuracy},
+  ];
+  $('#stat-row').innerHTML = stats.map(s=>`
+    <div class="stat">
+      <div class="num">${s.val!=null? (s.val*100).toFixed(1)+'%':'—'}${s.extra||''}</div>
+      <div class="lbl">${s.label}</div>
+    </div>`).join('');
+
+  $('#synthetic-callout').innerHTML = m.synthetic_note
+    ? `<strong>Read before quoting the accuracy:</strong> ${m.synthetic_note}`
+    : `<strong>Note:</strong> run <code>evaluate.py</code> to generate reports/evaluation_summary.txt.`;
+}
+
+async function loadReportText(){
+  try{
+    const res = await fetch('/api/report');
+    $('#report-text').textContent = res.ok ? await res.text() : 'Not generated yet — run evaluate.py.';
+  }catch(e){
+    $('#report-text').textContent = 'Could not load the report.';
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+Rows: 2400   Columns: 14
+
+Column types:
+N              float64
+P              float64
+K              float64
+pH             float64
+EC             float64
+OC             float64
+Temperature    float64
+Humidity       float64
+Rainfall       float64
+Soil_Type          str
+District           str
+Season             str
+Irrigation         str
+Crop               str
+
+Missing values per column:
+N              0
+P              0
+K              0
+pH             0
+EC             0
+OC             0
+Temperature    0
+Humidity       0
+Rainfall       0
+Soil_Type      0
+District       0
+Season         0
+Irrigation     0
+Crop           0
+
+Exact duplicate rows: 0
+
+Class counts (12 crops):
+Crop
+Tomato        200
+Potato        200
+Wheat         200
+Onion         200
+Cotton        200
+Gram          200
+Garlic        200
+Mustard       200
+Pigeon_Pea    200
+Maize         200
+Soybean       200
+Okra          200
+Imbalance ratio (largest / smallest class): 1.00
+
+Soil_Type: 4 distinct values, unknown values: 0
+District: 12 distinct values, unknown values: 0
+Season: 3 distinct values, unknown values: 0
+Irrigation: 2 distinct values, unknown values: 0
+
+Season x Crop (watch this: some crops are only grown in one season):
+Season      Kharif  Rabi  Zaid
+Crop                          
+Cotton         200     0     0
+Garlic           0   200     0
+Gram             0   200     0
+Maize          200     0     0
+Mustard          0   200     0
+Okra            78     0   122
+Onion           37   163     0
+Pigeon_Pea     200     0     0
+Potato           0   200     0
+Soybean        200     0     0
+Tomato         100   100     0
+Wheat            0   200     0
+
+Out-of-range or non-numeric values per column (limits in config.VALID_RANGES):
+N              0
+P              0
+K              0
+pH             0
+EC             0
+OC             0
+Temperature    0
+Humidity       0
+Rainfall       0
+
+Numeric summary:
+              count    mean     std    min     25%     50%     75%      max
+N            2400.0  169.92   66.63  20.70  124.72  166.45  216.98   352.60
+P            2400.0   22.94    6.76   6.70   17.90   22.00   27.40    46.10
+K            2400.0  213.57   68.61  67.10  163.20  215.05  263.92   396.50
+pH           2400.0    6.83    0.51   5.14    6.51    6.84    7.18     8.57
+EC           2400.0    0.55    0.12   0.13    0.47    0.55    0.63     0.92
+OC           2400.0    0.60    0.12   0.24    0.52    0.60    0.68     1.01
+Temperature  2400.0   22.64    5.23  11.50   18.00   22.30   27.10    37.10
+Humidity     2400.0   61.77   12.23  15.30   53.50   61.70   69.93   100.00
+Rainfall     2400.0  372.44  380.47   0.00   44.18   72.90  779.32  1592.00

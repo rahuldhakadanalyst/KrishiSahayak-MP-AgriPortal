@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiSahayak — Integrated Smart Assistance Portal for Farmers (MP)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#15803D',
+            emeraldBrand: '#10B981',
+            harvestAmber: '#D97706',
+            softSlate: '#F8FAFC'
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Clean Fonts with Devanagari Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (Persistent)                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[#15803D] text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10m0 0c0-4.5 3.5-7 7-7 0 4.5-2.5 7-7 7zm0 0c0-3.5-2.8-6-6-6 0 3.5 2.2 6 6 6z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-lg sm:text-xl tracking-tight text-slate-900 truncate">KrishiSahayak</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#15803D] border border-emerald-200">
+              MP AgriPortal
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate" data-i18n="brandSubtitle">
+            Smart Assistance Portal for Madhya Pradesh Farmers
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Actions: Language Toggle + Admin + Logout -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="apiModeBadge" class="hidden">
+          <span id="apiModeText">Mock Mode</span>
+        </span>
+
+        <!-- 3-Option Language Switcher: English / हिंदी / Hinglish -->
+        <div id="langSwitcher" class="inline-flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 shadow-sm" role="group" aria-label="Language Selector">
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#15803D] text-white transition">English</button>
+          <button type="button" data-lang="hi" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition">हिंदी</button>
+          <button type="button" data-lang="hinglish" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition">Hinglish</button>
+        </div>
+
+        <!-- Admin Dashboard Button (Visible for Admin role) -->
+        <button
+          id="adminPanelBtn"
+          type="button"
+          class="hidden btn-touch px-3 py-1.5 min-h-[40px] rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-[#15803D] text-xs sm:text-sm font-bold"
+        >
+          <span>🛡️</span>
+          <span class="hidden sm:inline">Admin Overview</span>
+        </button>
+
+        <!-- Logout Button (Visible after login) -->
+        <button
+          id="logoutBtn"
+          type="button"
+          class="hidden btn-touch px-3 py-1.5 min-h-[40px] rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span class="hidden sm:inline" data-i18n="logoutBtn">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (positioned cleanly at bottom-right so header chips never overlap) -->
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-5 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN A: ROLE-BASED LOGIN & REGISTRATION                             -->
+  <!-- ===================================================================== -->
+  <main id="authScreen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Left Hero Context Card (Simple 3-Step Visual Guide for Farmers) -->
+      <section class="lg:col-span-5 bg-gradient-to-br from-[#15803D] to-[#115E2D] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-emerald-50 text-xs font-semibold mb-4">
+            <span class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
+            <span data-i18n="authBadge">Madhya Pradesh Kisan Portal</span>
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-3" data-i18n="authHeroTitle">
+            Right Crop, Leaf Care &amp; Today's Mandi Price — In Easy Steps
+          </h1>
+          <p class="text-emerald-100 text-sm sm:text-base leading-relaxed mb-6" data-i18n="authHeroDesc">
+            Simple farming help for all 55 districts of Madhya Pradesh in English, हिंदी, and Hinglish.
+          </p>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center gap-3.5 bg-white/10 rounded-xl p-3.5">
+              <span class="w-9 h-9 rounded-xl bg-white text-[#15803D] flex items-center justify-center font-extrabold text-base shrink-0">1</span>
+              <div>
+                <p class="font-bold text-base" data-i18n="heroStep1Title">Tell Us About Your Farm</p>
+                <p class="text-emerald-100 text-xs" data-i18n="heroStep1Desc">Select your district, soil type, or Soil Card photo.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 bg-white/10 rounded-xl p-3.5">
+              <span class="w-9 h-9 rounded-xl bg-white text-[#15803D] flex items-center justify-center font-extrabold text-base shrink-0">2</span>
+              <div>
+                <p class="font-bold text-base" data-i18n="heroStep2Title">Pick Best Crop &amp; Check Leaves</p>
+                <p class="text-emerald-100 text-xs" data-i18n="heroStep2Desc">See profit per hectare, spray advice &amp; leaf disease check.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 bg-white/10 rounded-xl p-3.5">
+              <span class="w-9 h-9 rounded-xl bg-white text-[#15803D] flex items-center justify-center font-extrabold text-base shrink-0">3</span>
+              <div>
+                <p class="font-bold text-base" data-i18n="heroStep3Title">See Today's Mandi Bhav</p>
+                <p class="text-emerald-100 text-xs" data-i18n="heroStep3Desc">Compare nearby mandi crop prices in one tap.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100">
+          <span data-i18n="authSupport">Kisan Helpline: 1800-180-1551</span>
+          <span class="font-semibold">MP • 55 Districts</span>
+        </div>
+      </section>
+
+      <!-- Right Auth Form Card -->
+      <section class="lg:col-span-7 ks-card p-6 sm:p-8 flex flex-col justify-center">
+        <!-- 1-Click Demo Farmer Login CTA -->
+        <div class="mb-6 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#15803D]" data-i18n="demoQuickLabel">Easy Start (No Typing Needed)</p>
+            <p class="text-sm font-semibold text-slate-800" data-i18n="demoQuickDesc">Tap once to open Demo Farmer account</p>
+          </div>
+          <button
+            id="demoLoginBtn"
+            type="button"
+            class="btn-touch px-5 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm shadow-sm shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span data-i18n="demoLoginBtn">1-Tap Farmer Demo (Ramesh Patel)</span>
+          </button>
+        </div>
+
+        <!-- Auth Mode Tabs: Login | New Registration -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-5" role="tablist">
+          <button
+            id="authTabLogin"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="btn-touch min-h-[42px] rounded-lg text-sm font-bold bg-white text-[#15803D] shadow-sm"
+            data-i18n="tabLogin"
+          >
+            Login
+          </button>
+          <button
+            id="authTabRegister"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="btn-touch min-h-[42px] rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900"
+            data-i18n="tabRegister"
+          >
+            New Registration
+          </button>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-slate-700 mb-2" data-i18n="selectRoleLabel">Select Your Role</label>
+          <div class="grid grid-cols-2 gap-2.5" id="roleSelectorGroup">
+            <button type="button" data-role="farmer" class="role-btn btn-touch min-h-[46px] px-3 py-2 rounded-xl border-2 border-[#15803D] bg-emerald-50 text-[#15803D] font-bold text-xs sm:text-sm">
+              <span>🌾</span>
+              <span data-i18n="roleFarmer">Farmer</span>
+            </button>
+            <button type="button" data-role="admin" class="role-btn btn-touch min-h-[46px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-semibold text-xs sm:text-sm">
+              <span>🛡️</span>
+              <span data-i18n="roleAdmin">Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Auth Form -->
+        <form id="authForm" novalidate class="space-y-4">
+          <!-- Registration-Only Fields -->
+          <div id="registerExtraFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="regNameInput" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="fullNameLabel">Full Name</label>
+              <input
+                id="regNameInput"
+                type="text"
+                placeholder="e.g., Suresh Verma"
+                class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm bg-white"
+              />
+              <p id="errRegName" class="hidden mt-1 text-xs font-medium text-rose-600"></p>
+            </div>
+            <div>
+              <label for="regDistrictInput" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="districtLabel">MP District</label>
+              <select id="regDistrictInput" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Indore">Indore (इंदौर)</option>
+                <option value="Bhopal">Bhopal (भोपाल)</option>
+                <option value="Ujjain">Ujjain (उज्जैन)</option>
+                <option value="Guna">Guna (गुना)</option>
+                <option value="Sehore">Sehore (सीहोर)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="authIdentifier" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="identifierLabel">
+              Mobile Number (10 digits) or Email
+            </label>
+            <input
+              id="authIdentifier"
+              type="text"
+              autocomplete="username"
+              placeholder="e.g., 9876543210 or ramesh@krishi.in"
+              class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm bg-white"
+            />
+            <p id="errAuthIdentifier" class="hidden mt-1 text-xs font-medium text-rose-600"></p>
+          </div>
+
+          <div>
+            <label for="authPassword" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="passwordLabel">
+              Password
+            </label>
+            <input
+              id="authPassword"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Minimum 6 characters"
+              class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm bg-white"
+            />
+            <p id="errAuthPassword" class="hidden mt-1 text-xs font-medium text-rose-600"></p>
+          </div>
+
+          <!-- Global Auth Error Box -->
+          <div id="authGlobalError" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-medium"></div>
+
+          <button
+            id="authSubmitBtn"
+            type="submit"
+            class="w-full btn-touch rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-base shadow-sm"
+          >
+            <span id="authSubmitText" data-i18n="loginSubmitBtn">Login to KrishiSahayak</span>
+          </button>
+
+          <p class="text-xs text-slate-500 text-center" data-i18n="demoCredsHint">
+            Demo Farmer: 9876543210 / farmer123 • Admin: admin@krishi.in / admin123
+          </p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN PORTAL SHELL (Visible After Login)                               -->
+  <!-- ===================================================================== -->
+  <div id="portalShell" class="hidden flex-1 flex flex-col pb-24 md:pb-10">
+
+    <!-- SLIM FARMER SUMMARY BAR & 6-STEP NAVIGATION -->
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="w-9 h-9 rounded-full bg-emerald-100 text-[#15803D] font-extrabold flex items-center justify-center text-sm shrink-0" id="headerAvatar">
+              RP
+            </div>
+            <h2 id="headerFarmerName" class="font-bold text-base text-slate-900">Ramesh Patel</h2>
+            <span id="headerRoleBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">Farmer</span>
+            <span class="hidden sm:inline text-slate-300">•</span>
+            <span class="text-xs font-medium text-slate-600">
+              📍 <strong id="headerDistrict" class="text-slate-900">Indore</strong>
+              (<strong id="headerPlotArea" class="text-slate-900">2.5 ha</strong>, <strong id="headerSeason" class="text-slate-900">Kharif</strong>)
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs flex items-center gap-1.5">
+              <span class="text-[#15803D] font-medium" data-i18n="chipCrop">Crop:</span>
+              <strong id="headerSelectedCrop" class="text-[#15803D] font-bold">Not Selected</strong>
+            </div>
+            <button type="button" onclick="switchTab(3)" id="headerWeatherChip" class="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs flex items-center gap-1.5 hover:bg-sky-100 transition cursor-pointer" title="View Weather">
+              <span id="headerWeatherIcon">🌤️</span>
+              <strong id="headerWeatherText" class="text-sky-900 font-bold">Weather...</strong>
+            </button>
+            <span class="text-xs font-bold text-[#15803D] ml-1" id="lifecycleProgressPercent">1 / 6</span>
+          </div>
+        </div>
+
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="lifecycleProgressFill" class="h-full bg-gradient-to-r from-[#15803D] to-[#10B981] transition-all duration-300" style="width: 16.66%;"></div>
+        </div>
+
+        <nav id="desktopTabNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Crop Lifecycle Steps">
+          <!-- Rendered dynamically by app.js -->
+        </nav>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SIX DEDICATED LIFECYCLE TABS                                        -->
+    <!-- =================================================================== -->
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 flex-1">
+
+      <!-- Inline Animated Talking Farmer Voice-Over Guide ("Kisan Mitra" — Zero Overlap) -->
+      <div id="farmerVoiceWidget" class="bg-white rounded-2xl border border-emerald-200 px-3.5 py-2.5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <button
+            id="farmerMascotBtn"
+            type="button"
+            onclick="toggleFarmerVoiceGuide()"
+            title="Tap to hear Farmer Voice Guide"
+            class="farmer-ring-pulse w-12 h-12 rounded-full bg-gradient-to-b from-amber-50 to-emerald-50 border-2 border-[#15803D] flex items-center justify-center overflow-hidden shrink-0 cursor-pointer hover:scale-105 transition"
+          >
+            <!-- Animated Indian Farmer SVG Character -->
+            <svg viewBox="0 0 96 96" class="w-12 h-12" aria-hidden="true">
+              <circle cx="48" cy="48" r="46" fill="#F0FDF4" />
+              <!-- Kurta / Shoulders + Green Gamcha Scarf -->
+              <path d="M18 94 C20 72, 34 66, 48 66 C62 66, 76 72, 78 94 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+              <path d="M33 67 L44 92 L52 92 L63 67 C58 65, 38 65, 33 67 Z" fill="#F8FAFC" />
+              <path d="M29 69 C32 76, 37 87, 41 94 L47 94 C44 84, 39 74, 35 67 Z" fill="#15803D" />
+              <path d="M61 67 C57 74, 52 84, 49 94 L55 94 C59 87, 64 76, 67 69 Z" fill="#16A34A" />
+
+              <!-- Friendly Waving Right Hand (Animated while speaking) -->
+              <g class="farmer-hand-wave">
+                <circle cx="77" cy="79" r="6" fill="#E09F6B" stroke="#C27D48" stroke-width="1.2" />
+                <path d="M74 74 L74 68 M77 73 L77 67 M80 74 L81 69" stroke="#C27D48" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Animated Head & Face -->
+              <g class="farmer-head">
+                <rect x="42" y="56" width="12" height="13" rx="5" fill="#D8925C" />
+                <circle cx="29" cy="46" r="4.5" fill="#E09F6B" />
+                <circle cx="67" cy="46" r="4.5" fill="#E09F6B" />
+                <path d="M30 37 C30 24, 66 24, 66 37 L65 49 C65 60, 56 66, 48 66 C40 66, 31 60, 31 49 Z" fill="#E9AE7E" />
+
+                <!-- Saffron Pagdi (Turban) + Green Sprout Badge -->
+                <path d="M26 36 C25 20, 38 14, 48 15 C59 14, 71 20, 70 36 C63 32, 33 32, 26 36 Z" fill="#D97706" />
+                <path d="M27 33 C36 25, 58 23, 69 31" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none" />
+                <path d="M28 29 C38 20, 54 17, 67 26" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <circle cx="48" cy="24" r="3.2" fill="#15803D" />
+                <path d="M48 21 C51 17, 55 18, 53 22 Z" fill="#10B981" />
+
+                <!-- Blinking Eyes -->
+                <ellipse class="farmer-eye" cx="40.5" cy="43" rx="2.4" ry="2.7" fill="#1E293B" />
+                <ellipse class="farmer-eye" cx="55.5" cy="43" rx="2.4" ry="2.7" fill="#1E293B" />
+                <circle cx="41.2" cy="42.1" r="0.8" fill="#FFFFFF" />
+                <circle cx="56.2" cy="42.1" r="0.8" fill="#FFFFFF" />
+
+                <path d="M36.5 38.5 Q40.5 36.5 44 38.5" stroke="#475569" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                <path d="M52 38.5 Q55.5 36.5 59.5 38.5" stroke="#475569" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                <path d="M48 43 L46.8 49.2 L49.5 49.8" stroke="#C27D48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <path d="M48 51.5 C44 50, 39 51.5, 37.5 54 C41 53.8, 45 53, 48 52.5 C51 53, 55 53.8, 58.5 54 C57 51.5, 52 50, 48 51.5 Z" fill="#334155" />
+
+                <!-- Warm Idle Smile -->
+                <path class="farmer-mouth-smile" d="M43 55.5 Q48 59.5 53 55.5" stroke="#9A3412" stroke-width="2" stroke-linecap="round" fill="none" />
+
+                <!-- Animated Talking Mouth (Shown While Voice-Over Plays) -->
+                <g class="farmer-mouth-talk">
+                  <ellipse cx="48" cy="56.5" rx="5.2" ry="3.8" fill="#7C2D12" />
+                  <ellipse cx="48" cy="58.2" rx="3.2" ry="1.4" fill="#FB7185" />
+                  <rect x="44.5" y="53.6" width="7" height="1.4" rx="0.7" fill="#FFFFFF" />
+                </g>
+              </g>
+
+              <!-- Animated Sound Wave Arcs -->
+              <path class="farmer-wave-arc farmer-wave-arc-1" d="M74 41 Q79 47 74 53" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" fill="none" />
+              <path class="farmer-wave-arc farmer-wave-arc-2" d="M79 36 Q87 47 79 58" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" fill="none" />
+            </svg>
+          </button>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-extrabold text-slate-900" data-i18n="farmerMitraName">Kisan Mitra</span>
+              <span id="farmerMicBadge" class="text-[11px]">🔊</span>
+              <span id="farmerMascotSub" class="text-xs font-semibold text-[#15803D]" data-i18n="farmerTapToListen">Tap to Listen</span>
+              <div id="farmerEqStrip" class="hidden flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                <span class="farmer-eq-bar"></span>
+                <span class="farmer-eq-bar"></span>
+                <span class="farmer-eq-bar"></span>
+                <span class="farmer-eq-bar"></span>
+              </div>
+            </div>
+            <div id="farmerSpeechBubble" class="hidden mt-1">
+              <p id="farmerSpeechText" class="text-xs text-slate-700 leading-snug font-medium"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+          <button
+            type="button"
+            onclick="toggleFarmerVoiceGuide()"
+            class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer transition"
+          >
+            <span>🔊</span>
+            <span data-i18n="listenBtn">Listen / सुनें</span>
+          </button>
+          <button
+            id="stopFarmerVoiceBtn"
+            type="button"
+            onclick="stopFarmerVoice()"
+            class="hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold cursor-pointer transition"
+            data-i18n="stopVoiceBtn"
+          >⏹ Stop</button>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 1: FARM & SOIL PROFILE                                      -->
+      <!-- =============================================================== -->
+      <section id="tabPanel1" class="tab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="tab1Heading">
+              1. Your Farm &amp; Soil Details
+            </h1>
+            <p class="text-sm text-slate-600" data-i18n="tab1Subheading">
+              Fill your district, farm size, and soil details in 1 minute.
+            </p>
+          </div>
+          <button type="button" onclick="speakTabGuide(1)" class="btn-touch px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-[#15803D] text-xs font-bold self-start shrink-0">
+            <span>🔊</span>
+            <span data-i18n="listenBtn">Listen / सुनें</span>
+          </button>
+          <span class="hidden">
+            <span>🛡️</span>
+            <span data-i18n="strictValidationBadge">Safe Input Check Active</span>
+          </span>
+        </div>
+
+        <form id="soilProfileForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Farm Basics -->
+          <div class="lg:col-span-5 ks-card p-5 sm:p-6 space-y-4 self-start">
+            <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-[#15803D] flex items-center justify-center text-sm font-bold">A</span>
+              <span data-i18n="farmDetailsTitle">Farm & Season Details</span>
+            </h2>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="plotAreaInput" class="block text-sm font-semibold text-slate-700" data-i18n="plotAreaLabel">
+                  Plot Area (in Hectares) *
+                </label>
+                <span id="plotAreaLiveEquiv" class="text-xs font-bold text-[#15803D] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  ~10 Bigha
+                </span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <input
+                  id="plotAreaInput"
+                  type="number"
+                  step="0.1"
+                  min="0.1"
+                  value="2.5"
+                  placeholder="e.g., 2.5"
+                  class="w-28 min-h-[46px] px-3 rounded-xl border border-slate-300 text-sm font-bold bg-white text-center shrink-0"
+                />
+                <input
+                  id="plotAreaSlider"
+                  type="range"
+                  min="0.5"
+                  max="12"
+                  step="0.5"
+                  value="2.5"
+                  aria-label="Farm size slider"
+                  class="ks-range w-full cursor-pointer"
+                />
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button" data-area="1" class="area-quick-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:border-[#15803D] text-xs font-semibold text-slate-700">1 ha (~4 Bigha)</button>
+                <button type="button" data-area="2" class="area-quick-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:border-[#15803D] text-xs font-semibold text-slate-700">2 ha (~8 Bigha)</button>
+                <button type="button" data-area="3" class="area-quick-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:border-[#15803D] text-xs font-semibold text-slate-700">3 ha (~12 Bigha)</button>
+                <button type="button" data-area="5" class="area-quick-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:border-[#15803D] text-xs font-semibold text-slate-700">5 ha (~20 Bigha)</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="districtSelect" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="mpDistrictLabel">
+                Madhya Pradesh District *
+              </label>
+              <select id="districtSelect" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Indore">Indore (Malwa Plateau)</option>
+                <option value="Guna">Guna (Gird / Vindhya)</option>
+                <option value="Bhopal">Bhopal (Central Vindhya)</option>
+                <option value="Ujjain">Ujjain (Malwa Plateau)</option>
+                <option value="Sehore">Sehore (Vindhya Plateau)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="irrigationSelect" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="irrigationLabel">
+                Irrigation Type *
+              </label>
+              <select id="irrigationSelect" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Tubewell">Tubewell / Borewell (नलकूप)</option>
+                <option value="Rainfed">Rainfed (वर्षा आधारित)</option>
+                <option value="Canal">Canal Irrigation (नहर)</option>
+                <option value="Drip">Drip / Sprinkler (टपक सिंचाई)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2" data-i18n="seasonLabel">
+                Active Crop Season *
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-season="Kharif" class="season-btn btn-touch rounded-xl border-2 border-[#15803D] bg-emerald-50 text-[#15803D] font-bold text-xs sm:text-sm">
+                  ☀️ <span data-i18n="seasonKharif">Kharif (खरीफ)</span>
+                </button>
+                <button type="button" data-season="Rabi" class="season-btn btn-touch rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50">
+                  ❄️ <span data-i18n="seasonRabi">Rabi (रबी)</span>
+                </button>
+                <button type="button" data-season="Zaid" class="season-btn btn-touch rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50">
+                  🌻 <span data-i18n="seasonZaid">Zaid (जायद)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3 Farmer-Friendly Soil Input Modes -->
+          <div class="lg:col-span-7 ks-card p-5 sm:p-6 space-y-5">
+            <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-[#15803D] flex items-center justify-center text-sm font-bold">B</span>
+              <span data-i18n="soilMethodTitle">Soil Nutrition Input Mode</span>
+            </h2>
+
+            <!-- 3-Option Mode Switcher (Simple Easy Mode First for Village Farmers) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="tablist">
+              <button type="button" data-soil-mode="easy" class="soil-mode-btn btn-touch px-3 py-2.5 rounded-xl border-2 border-[#15803D] bg-emerald-50 text-[#15803D] font-bold text-xs sm:text-sm text-left justify-start">
+                <span>🌱</span>
+                <span data-i18n="soilModeEasy">I Don't Have a Soil Card</span>
+              </button>
+              <button type="button" data-soil-mode="ocr" class="soil-mode-btn btn-touch px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-xs sm:text-sm text-left justify-start">
+                <span>📷</span>
+                <span data-i18n="soilModeOcr">Photo of Soil Card</span>
+              </button>
+              <button type="button" data-soil-mode="manual" class="soil-mode-btn btn-touch px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-xs sm:text-sm text-left justify-start">
+                <span>✍️</span>
+                <span data-i18n="soilModeManual">Enter Soil Numbers</span>
+              </button>
+            </div>
+
+            <!-- MODE 1: Upload Soil Health Card Photo (OCR) -->
+            <div id="soilPanelOcr" class="hidden space-y-4">
+              <div id="soilDropzone" class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center bg-slate-50/70 transition-colors cursor-pointer">
+                <input id="soilCardFileInput" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" class="hidden" />
+                <div class="mx-auto w-12 h-12 rounded-full bg-emerald-100 text-[#15803D] flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <p class="font-semibold text-sm text-slate-800" data-i18n="soilDropText">
+                  Drag & drop Soil Health Card photo here, or tap to browse
+                </p>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="soilDropHint">
+                  Accepts JPG / PNG photo • Or use the sample Soil Card below
+                </p>
+                <div class="mt-3 flex flex-wrap justify-center gap-2">
+                  <button id="browseSoilCardBtn" type="button" class="btn-touch min-h-[40px] px-4 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-100">
+                    Choose Photo
+                  </button>
+                  <button id="loadSampleSoilCardBtn" type="button" class="btn-touch min-h-[40px] px-4 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-[#15803D] hover:bg-emerald-100">
+                    Load Sample Govt. Soil Card
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preview & Simulated OCR -->
+              <div id="soilCardPreviewBox" class="hidden p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+                <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                  <img id="soilCardPreviewImg" alt="Soil Health Card Preview" class="w-full sm:w-40 h-28 object-cover rounded-lg border border-slate-200 bg-slate-100" />
+                  <div class="flex-1 space-y-2">
+                    <p id="soilCardFileName" class="text-sm font-bold text-slate-800"></p>
+                    <p id="soilOcrStatusText" class="text-xs text-slate-500">Ready to scan N, P, K, and pH values.</p>
+                    <button id="runSoilOcrBtn" type="button" class="btn-touch min-h-[42px] px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold">
+                      <span>🔍</span>
+                      <span data-i18n="scanOcrBtn">Scan Soil Card (Simulated OCR)</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="soilOcrResults" class="hidden grid grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-center">
+                  <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <div class="text-[11px] text-slate-500">N (kg/ha)</div>
+                    <div id="ocrValN" class="font-bold text-sm text-[#15803D]">-</div>
+                  </div>
+                  <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <div class="text-[11px] text-slate-500">P (kg/ha)</div>
+                    <div id="ocrValP" class="font-bold text-sm text-[#15803D]">-</div>
+                  </div>
+                  <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <div class="text-[11px] text-slate-500">K (kg/ha)</div>
+                    <div id="ocrValK" class="font-bold text-sm text-[#15803D]">-</div>
+                  </div>
+                  <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <div class="text-[11px] text-slate-500">Soil pH</div>
+                    <div id="ocrValPh" class="font-bold text-sm text-[#15803D]">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE 2: Enter Values Manually + Quick Soil Presets + Live Status Badges -->
+            <div id="soilPanelManual" class="hidden space-y-4">
+              <!-- Quick Realistic Soil Profile Presets (test diverse soils in 1 click) -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600">⚡ Quick MP Soil Zone Presets (1-Click Fill)</span>
+                  <span class="text-[11px] text-slate-500">Test varied N-P-K & pH profiles</span>
+                </div>
+                <div id="soilPresetStrip" class="flex flex-wrap gap-1.5">
+                  <button type="button" data-preset="malwa" class="soil-preset-btn px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#15803D] hover:bg-emerald-50 text-[11px] font-semibold text-slate-700 transition">🌑 Malwa Black Cotton</button>
+                  <button type="button" data-preset="paddy" class="soil-preset-btn px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#15803D] hover:bg-emerald-50 text-[11px] font-semibold text-slate-700 transition">🌾 Paddy / Wet Alluvial</button>
+                  <button type="button" data-preset="dryland" class="soil-preset-btn px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#15803D] hover:bg-emerald-50 text-[11px] font-semibold text-slate-700 transition">🌱 Low-N Dryland Pulse</button>
+                  <button type="button" data-preset="chambal" class="soil-preset-btn px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#15803D] hover:bg-emerald-50 text-[11px] font-semibold text-slate-700 transition">🌼 Chambal Oilseed Loam</button>
+                  <button type="button" data-preset="horti" class="soil-preset-btn px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#15803D] hover:bg-emerald-50 text-[11px] font-semibold text-slate-700 transition">🍊 Drip Cash & Fruit</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div>
+                  <label for="inputN" class="block text-xs font-bold text-slate-700 mb-1">Nitrogen (N) kg/ha *</label>
+                  <input id="inputN" type="number" step="1" placeholder="e.g., 210" value="210" class="w-full min-h-[46px] px-3 rounded-xl border border-slate-300 text-sm bg-white" />
+                  <div id="nStatusBadge" class="mt-1 text-[11px] font-semibold text-emerald-700">● Medium (210 kg/ha)</div>
+                </div>
+                <div>
+                  <label for="inputP" class="block text-xs font-bold text-slate-700 mb-1">Phosphorus (P) kg/ha *</label>
+                  <input id="inputP" type="number" step="1" placeholder="e.g., 24" value="24" class="w-full min-h-[46px] px-3 rounded-xl border border-slate-300 text-sm bg-white" />
+                  <div id="pStatusBadge" class="mt-1 text-[11px] font-semibold text-emerald-700">● Adequate (24 kg/ha)</div>
+                </div>
+                <div>
+                  <label for="inputK" class="block text-xs font-bold text-slate-700 mb-1">Potassium (K) kg/ha *</label>
+                  <input id="inputK" type="number" step="1" placeholder="e.g., 310" value="310" class="w-full min-h-[46px] px-3 rounded-xl border border-slate-300 text-sm bg-white" />
+                  <div id="kStatusBadge" class="mt-1 text-[11px] font-semibold text-emerald-700">● Rich Reserve</div>
+                </div>
+                <div>
+                  <label for="inputPh" class="block text-xs font-bold text-slate-700 mb-1">Soil pH (3.0–10.0) *</label>
+                  <input id="inputPh" type="number" step="0.1" placeholder="e.g., 7.1" value="7.1" class="w-full min-h-[46px] px-3 rounded-xl border border-slate-300 text-sm bg-white" />
+                  <div id="phStatusBadge" class="mt-1 text-[11px] font-semibold text-emerald-700">● Neutral Optimal</div>
+                </div>
+              </div>
+
+              <!-- Collapsible Visual Helper: Where to Read on Govt Soil Health Card -->
+              <details class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5">
+                <summary class="cursor-pointer text-xs font-bold text-[#15803D] flex items-center justify-between select-none" data-i18n="shcHelperTitle">
+                  <span>📖 Need help? Where to read N, P, K &amp; pH on Govt. Soil Health Card (मृदा स्वास्थ्य कार्ड)</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-emerald-200">Tap to open</span>
+                </summary>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mt-3">
+                  <div class="bg-white rounded-lg p-2.5 border border-emerald-200">
+                    <div class="font-bold text-slate-800">pH (मिट्टी की प्रकृति)</div>
+                    <div class="text-slate-500 mt-0.5">Normal MP range: 6.5–7.8</div>
+                  </div>
+                  <div class="bg-white rounded-lg p-2.5 border border-emerald-200">
+                    <div class="font-bold text-slate-800">Nitrogen (N)</div>
+                    <div class="text-slate-500 mt-0.5">Typically 140–320 kg/ha</div>
+                  </div>
+                  <div class="bg-white rounded-lg p-2.5 border border-emerald-200">
+                    <div class="font-bold text-slate-800">Phosphorus (P)</div>
+                    <div class="text-slate-500 mt-0.5">Typically 12–45 kg/ha</div>
+                  </div>
+                  <div class="bg-white rounded-lg p-2.5 border border-emerald-200">
+                    <div class="font-bold text-slate-800">Potassium (K)</div>
+                    <div class="text-slate-500 mt-0.5">Typically 180–420 kg/ha</div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- MODE 3: "I Don't Have a Soil Card" (Easy Mode — Default for Village Farmers) -->
+            <div id="soilPanelEasy" class="space-y-4">
+              <!-- Visual Interactive Soil Swatches -->
+              <div>
+                <label class="block text-sm font-bold text-slate-800 mb-2" data-i18n="soilTypeLabel">
+                  Select Your Soil Type *
+                </label>
+                <div id="soilVisualTiles" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                  <button type="button" data-soil="Black Cotton Soil" class="soil-tile-btn p-2.5 rounded-xl border-2 border-[#15803D] bg-emerald-50 text-left flex items-center gap-2 transition cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-[#3B332E] border border-slate-400 shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-900 leading-tight">काली मिट्टी<br/><span class="text-[10px] font-medium text-slate-500">Black Soil</span></span>
+                  </button>
+                  <button type="button" data-soil="Alluvial Loam" class="soil-tile-btn p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left flex items-center gap-2 transition cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-[#92400E] border border-amber-300 shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-900 leading-tight">जलोढ़ दोमट<br/><span class="text-[10px] font-medium text-slate-500">Brown Loam</span></span>
+                  </button>
+                  <button type="button" data-soil="Red-Yellow" class="soil-tile-btn p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left flex items-center gap-2 transition cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-[#C2410C] border border-orange-300 shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-900 leading-tight">लाल-पीली<br/><span class="text-[10px] font-medium text-slate-500">Red-Yellow</span></span>
+                  </button>
+                  <button type="button" data-soil="Sandy Loam" class="soil-tile-btn p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left flex items-center gap-2 transition cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-[#D97706] border border-amber-200 shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-900 leading-tight">बलुई दोमट<br/><span class="text-[10px] font-medium text-slate-500">Sandy Soil</span></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="easySoilType" class="block text-xs font-semibold text-slate-500 mb-1">
+                    Or pick soil from list
+                  </label>
+                  <select id="easySoilType" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+                    <option value="Black Cotton Soil">🌑 Black Soil / काली मिट्टी</option>
+                    <option value="Alluvial Loam">🌾 Brown Alluvial / जलोढ़ मिट्टी</option>
+                    <option value="Loamy">🌱 Loamy Soil / दोमट मिट्टी</option>
+                    <option value="Red-Yellow">🧱 Red-Yellow / लाल-पीली मिट्टी</option>
+                    <option value="Sandy Loam">🏜️ Sandy Soil / बलुई मिट्टी</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="easyPrevCrop" class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="prevCropLabel">
+                    Previous Crop Grown *
+                  </label>
+                  <select id="easyPrevCrop" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+                    <optgroup label="🫘 Pulses &amp; Legumes / दलहन (Nitrogen Boosting)">
+                      <option value="Soybean">Soybean (सोयाबीन)</option>
+                      <option value="Chickpea">Chickpea / Chana (चना)</option>
+                      <option value="Pigeon Pea">Pigeon Pea / Arhar (अरहर / तुअर)</option>
+                      <option value="Mung Bean">Mung Bean / Moong (मूंग)</option>
+                      <option value="Black Gram">Black Gram / Urad (उड़द)</option>
+                      <option value="Lentil">Lentil / Masoor (मसूर)</option>
+                      <option value="Green Peas">Green Peas / Matar (मटर)</option>
+                      <option value="Groundnut">Groundnut / Peanut (मूंगफली)</option>
+                      <option value="Moth Beans">Moth Beans (मोठ)</option>
+                      <option value="Kidney Beans">Kidney Beans / Rajma (राजमा)</option>
+                    </optgroup>
+                    <optgroup label="🌾 Cereals &amp; Millets / अनाज व मोटा अनाज">
+                      <option value="Wheat">Wheat (गेहूँ)</option>
+                      <option value="Paddy / Rice">Paddy / Rice (धान)</option>
+                      <option value="Maize">Maize (मक्का)</option>
+                      <option value="Sorghum / Jowar">Sorghum / Jowar (ज्वार)</option>
+                      <option value="Pearl Millet / Bajra">Pearl Millet / Bajra (बाजरा)</option>
+                      <option value="Barley / Jau">Barley / Jau (जौ)</option>
+                      <option value="Kodo / Kutki Millet">Kodo / Kutki Millet (कोदो / कुटकी)</option>
+                    </optgroup>
+                    <optgroup label="🌼 Oilseeds &amp; Cash Crops / तिलहन व नकदी">
+                      <option value="Mustard">Mustard / Rai (सरसों)</option>
+                      <option value="Cotton">Cotton (कपास)</option>
+                      <option value="Sugarcane">Sugarcane (गन्ना)</option>
+                      <option value="Sesame / Til">Sesame / Til (तिल)</option>
+                      <option value="Linseed / Alsi">Linseed / Alsi (अलसी)</option>
+                      <option value="Sunflower">Sunflower (सूरजमुखी)</option>
+                    </optgroup>
+                    <optgroup label="🧄 Vegetables, Spices &amp; Melons / सब्जियां व मसाले">
+                      <option value="Garlic">Garlic / Lahsun (लहसुन)</option>
+                      <option value="Onion">Onion / Pyaz (प्याज़)</option>
+                      <option value="Potato">Potato / Aloo (आलू)</option>
+                      <option value="Tomato">Tomato / Tamatar (टमाटर)</option>
+                      <option value="Coriander">Coriander / Dhaniya (धनिया)</option>
+                      <option value="Chilli">Chilli / Mirch (मिर्च)</option>
+                      <option value="Watermelon / Muskmelon">Watermelon / Muskmelon (तरबूज / खरबूज)</option>
+                    </optgroup>
+                    <optgroup label="🌿 Green Manure &amp; Fallow / हरी खाद व परती">
+                      <option value="Green Manure">Green Manure / Dhaincha (हरी खाद / ढैंचा)</option>
+                      <option value="Fallow">Fallow / No Crop (परती / खाली खेत)</option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+
+              <div id="easyBaselineSummary" class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Optional Crop Focus (Collapsed cleanly so farmers aren't overwhelmed) -->
+            <details class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <summary class="cursor-pointer text-xs font-bold text-slate-700 flex items-center justify-between select-none" data-i18n="cropGoalPrompt">
+                <span>🎯 Optional: Choose Crop Type (Grains, Pulses, Fruits...)</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-2">
+                <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer">
+                  <input id="includeAllSeasonsCheck" type="checkbox" class="w-4 h-4 accent-[#15803D] rounded" checked />
+                  <span data-i18n="showFruitsCashLabel">Show Fruits &amp; Cash Crops too</span>
+                </label>
+                <div id="cropGoalPills" class="flex flex-wrap gap-1.5">
+                  <button type="button" data-goal="All" data-i18n="catAll" class="crop-goal-btn px-3 py-1.5 rounded-lg border-2 border-[#15803D] bg-emerald-100 text-[#15803D] text-xs font-bold">All Crops</button>
+                  <button type="button" data-goal="Cereals" data-i18n="catGrains" class="crop-goal-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">🌾 Grains</button>
+                  <button type="button" data-goal="Pulses & Oilseeds" data-i18n="catPulses" class="crop-goal-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">🫘 Pulses &amp; Oilseeds</button>
+                  <button type="button" data-goal="Cash & Spices" data-i18n="catCash" class="crop-goal-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">💰 Cash &amp; Spices</button>
+                  <button type="button" data-goal="Horticulture & Fruits" data-i18n="catFruits" class="crop-goal-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">🍊 Fruits &amp; Veg</button>
+                </div>
+              </div>
+            </details>
+
+            <!-- Strict Input Validation Gate: Red Quarantine Alert Box -->
+            <div id="soilQuarantineAlert" class="hidden p-4 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-900 space-y-1.5" role="alert">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="font-extrabold text-xs sm:text-sm uppercase tracking-wide">Validation Quarantine Gate</span>
+                <code id="soilErrorCode" class="px-2 py-0.5 rounded bg-rose-200 text-rose-900 font-mono text-xs font-bold">ERR_VALIDATION</code>
+                <code id="soilRequestId" class="hidden px-2 py-0.5 rounded bg-white border border-rose-300 text-rose-700 font-mono text-[11px]"></code>
+              </div>
+              <p id="soilErrorMsg" class="text-xs sm:text-sm font-medium"></p>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <p class="text-xs text-slate-500" data-i18n="tab1FooterNote">
+                Evaluates 22+ regional & global crops using your exact N-P-K, pH, district & irrigation.
+              </p>
+              <button
+                id="saveSoilAndRecommendBtn"
+                type="submit"
+                class="btn-touch px-6 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm sm:text-base shadow-sm"
+              >
+                <span data-i18n="tab1SubmitBtn">Save Soil Profile & Get AI Crops →</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 2: CHOOSE CROP (CLEAN FARMER-FRIENDLY RECOMMENDATIONS)      -->
+      <!-- =============================================================== -->
+      <section id="tabPanel2" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="tab2Heading">
+              2. Choose Best Crop for Your Farm
+            </h1>
+            <p class="text-sm text-slate-600" data-i18n="tab2Subheading">
+              Simple crop options suited to your soil, water, and expected farm profit.
+            </p>
+          </div>
+          <div id="tab2ContextPill" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 self-start">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Clean Filter & Sort Bar (Zero Technical Jargon) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div id="tab2CategoryFilters" class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-category="All" data-i18n="catAll" class="tab2-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#15803D] text-white">All Crops</button>
+              <button type="button" data-category="Cereals" data-i18n="catGrains" class="tab2-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🌾 Grains</button>
+              <button type="button" data-category="Pulses & Oilseeds" data-i18n="catPulses" class="tab2-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🫘 Pulses &amp; Oilseeds</button>
+              <button type="button" data-category="Cash & Spices" data-i18n="catCash" class="tab2-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">💰 Cash &amp; Spices</button>
+              <button type="button" data-category="Horticulture & Fruits" data-i18n="catFruits" class="tab2-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🍊 Fruits &amp; Veg</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="tab2ResultCountBadge" class="text-xs font-bold text-slate-500"></span>
+              <select id="tab2SortSelect" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#15803D]">
+                <option value="confidence" data-i18n="sortMatch">Sort: Best Match (%)</option>
+                <option value="profit" data-i18n="sortProfit">Sort: Highest Profit (₹/ha)</option>
+                <option value="cost" data-i18n="sortCost">Sort: Lowest Expense</option>
+                <option value="water" data-i18n="sortWater">Sort: Less Water Needed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="cropRecommendationsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div id="tab2ShowMoreWrap" class="hidden flex justify-center">
+          <button id="tab2ShowMoreBtn" type="button" onclick="toggleTab2ShowAll()" class="btn-touch px-6 py-2.5 rounded-xl border-2 border-[#15803D] bg-white hover:bg-emerald-50 text-[#15803D] font-bold text-sm">
+            + See More Crops
+          </button>
+        </div>
+
+        <!-- Optional Technical AI Controls (Collapsed by Default for Farmers, Openable for Teachers/Jury) -->
+        <details class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <summary class="cursor-pointer text-xs font-bold text-slate-600 flex items-center justify-between select-none">
+            <span>⚙️ Technical AI Options &amp; Model Accuracy (For Jury / Experts)</span>
+            <span class="text-[11px] font-semibold text-[#15803D]">Click to expand</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-[#15803D] text-xs font-extrabold">DUAL-MODEL AI</span>
+                <span class="text-xs font-semibold text-slate-700">Crop AI Model:</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="cropModelSelect" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-50">
+                  <option value="ensemble">Hybrid Crop AI (Random Forest + Boosting)</option>
+                  <option value="random_forest">Random Forest Classifier (Primary)</option>
+                  <option value="xgboost">XGBoost Classifier</option>
+                  <option value="decision_tree">Decision Tree (Baseline)</option>
+                </select>
+                <button id="toggleLeaderboardBtn" type="button" class="px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-[#15803D] text-xs font-bold hover:bg-emerald-100 transition">
+                  Model Accuracy
+                </button>
+              </div>
+            </div>
+            <div id="globalTop3Strip" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
+              <!-- Populated by app.js -->
+            </div>
+            <div id="modelLeaderboardCard" class="hidden pt-2 space-y-2">
+              <div>
+                <h2 class="text-sm font-extrabold text-slate-900">Core Crop Recommendation Model Accuracy</h2>
+                <p id="benchmarkDatasetSummary" class="text-xs text-slate-500">Comparing Random Forest, Hybrid Ensemble, XGBoost &amp; Decision Tree.</p>
+              </div>
+              <div id="modelLeaderboardTable" class="overflow-x-auto">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 3: STAGE-WISE CROP ADVISORY                                 -->
+      <!-- =============================================================== -->
+      <section id="tabPanel3" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="tab3Heading">
+              3. Stage-Wise Crop Advisory
+            </h1>
+            <p class="text-sm text-slate-600" data-i18n="tab3Subheading">
+              Interactive cultivation timeline customized for your selected crop and district conditions.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start">
+            <button type="button" onclick="speakTabGuide(3)" class="btn-touch px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-[#15803D] text-xs font-bold">
+              <span>🔊</span>
+              <span data-i18n="listenBtn">Listen / सुनें</span>
+            </button>
+            <div id="advisoryProgressBadge" class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#15803D]">
+              0 / 4 Stages Completed
+            </div>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+          <div id="advisoryProgressBarFill" class="h-full bg-[#15803D] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Prompt if no crop selected -->
+        <div id="tab3NoCropAlert" class="hidden p-5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-amber-900 text-sm" data-i18n="noCropTitle">No Crop Selected Yet</h3>
+            <p class="text-xs sm:text-sm text-amber-800" data-i18n="tab3NoCropDesc">Please choose a crop in Step 2 to view sowing and fertilizer advice.</p>
+          </div>
+          <button type="button" onclick="switchTab(2)" data-i18n="goChooseCropBtn" class="btn-touch px-4 py-2 rounded-xl bg-[#D97706] hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shrink-0">
+            Go to Best Crops →
+          </button>
+        </div>
+
+        <!-- Live District Weather Report & 5-Day Forecast -->
+        <div id="liveWeatherReportCard" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <span id="weatherMainIcon">🌤️</span>
+                <span id="weatherTitle">Live District Weather Report</span>
+              </h2>
+              <p id="weatherMetaLine" class="text-xs text-slate-500">Fetching live weather & 5-day forecast...</p>
+            </div>
+            <button id="refreshWeatherBtn" type="button" data-i18n="refreshWeatherBtn" class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-800 text-xs font-bold hover:bg-sky-100 transition self-start">
+              ↻ Refresh Weather
+            </button>
+          </div>
+          <div id="liveWeatherBody" class="space-y-3">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <div id="advisoryCardsContainer" class="space-y-4">
+          <!-- Populated dynamically by app.js (4 stage cards including highlighted District Weather & Pest Risk Alert) -->
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="switchTab(2)" data-i18n="backToCropsBtn" class="btn-touch px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm">
+            ← Back to Best Crops
+          </button>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="switchTab(4)" data-i18n="nextLeafBtn" class="btn-touch px-5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 text-[#15803D] font-bold text-xs sm:text-sm">
+              Next: 4. Leaf Doctor →
+            </button>
+            <button type="button" onclick="switchTab(5)" data-i18n="nextProfitBtn" class="btn-touch px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm shadow-sm">
+              Next: 5. Harvest Profit →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 4: LEAF DISEASE & PEST DETECTION                            -->
+      <!-- =============================================================== -->
+      <section id="tabPanel4" class="tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="tab4Heading">
+            4. Leaf Disease & Pest Detection
+          </h1>
+          <p class="text-sm text-slate-600" data-i18n="tab4Subheading">
+            Upload a clear leaf photo (JPEG/PNG) or test with sample images. Predictions below 60% confidence are safely gated.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Uploader + Sample Cards -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Strict File Dropzone -->
+            <div class="ks-card p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h2 class="font-bold text-base text-slate-900" data-i18n="leafUploadTitle">Upload Leaf Photo</h2>
+                <select id="leafCropSelect" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#15803D]">
+                  <option value="Soybean">Soybean (सोयाबीन)</option>
+                  <option value="Wheat">Wheat (गेहूँ)</option>
+                  <option value="Maize">Maize (मक्का)</option>
+                  <option value="Rice">Rice (धान)</option>
+                  <option value="Chickpea">Chickpea (चना)</option>
+                  <option value="Mustard">Mustard (सरसों)</option>
+                  <option value="Pigeon Pea">Pigeon Pea (अरहर)</option>
+                  <option value="Cotton">Cotton (कपास)</option>
+                  <option value="Black Gram">Black Gram / Urad (उड़द)</option>
+                  <option value="Mung Bean">Mung Bean / Moong (मूंग)</option>
+                  <option value="Lentil">Lentil / Masoor (मसूर)</option>
+                  <option value="Garlic">Garlic / Lahsun (लहसुन)</option>
+                  <option value="Onion">Onion / Pyaz (प्याज़)</option>
+                  <option value="Banana">Banana (केला)</option>
+                  <option value="Orange">Orange (संतरा)</option>
+                  <option value="Pomegranate">Pomegranate (अनार)</option>
+                  <option value="Mango">Mango (आम)</option>
+                </select>
+              </div>
+              <div id="leafDropzone" class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center bg-slate-50/70 cursor-pointer transition-colors">
+                <input id="leafFileInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="hidden" />
+                <div class="mx-auto w-12 h-12 rounded-full bg-emerald-100 text-[#15803D] flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                  </svg>
+                </div>
+                <p class="font-semibold text-sm text-slate-800" data-i18n="leafDropText">
+                  Drag & drop leaf image here, or tap to upload
+                </p>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="leafDropHint">
+                  Strictly JPEG or PNG only. PDFs, .exe, and 0-byte files are rejected.
+                </p>
+                <button id="browseLeafBtn" type="button" data-i18n="browseLeafBtn" class="mt-3 btn-touch min-h-[42px] px-4 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-100">
+                  Select JPEG / PNG File
+                </button>
+              </div>
+
+              <!-- File Rejection Warning Banner -->
+              <div id="leafFileErrorBanner" class="hidden p-3.5 rounded-xl bg-rose-50 border-2 border-rose-300 text-rose-900 text-xs sm:text-sm font-medium flex items-start gap-2.5" role="alert">
+                <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                </svg>
+                <div>
+                  <div class="font-bold" id="leafFileErrorTitle">Invalid File Rejected</div>
+                  <div id="leafFileErrorMsg"></div>
+                </div>
+              </div>
+
+              <!-- Uploaded Image Preview & Analyze Action -->
+              <div id="leafUploadPreviewBox" class="hidden p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-center gap-4">
+                <img id="leafPreviewImg" alt="Uploaded Leaf Preview" class="w-28 h-28 object-cover rounded-xl border border-slate-300 bg-white shrink-0" />
+                <div class="flex-1 min-w-0 space-y-2 w-full">
+                  <p id="leafFileName" class="text-sm font-bold text-slate-800 truncate"></p>
+                  <p id="leafFileMeta" class="text-xs text-slate-500"></p>
+                  <button id="analyzeUploadedLeafBtn" type="button" class="w-full sm:w-auto btn-touch min-h-[42px] px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold">
+                    🔬 Analyze Uploaded Leaf
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Clickable Sample Leaf Test Cards -->
+            <div class="ks-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-base text-slate-900" data-i18n="sampleLeafTitle">Quick Sample Leaf Tests</h2>
+                <span class="text-xs text-slate-500">Tap any card</span>
+              </div>
+              <div id="sampleLeafGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Populated dynamically with SVG previews -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Diagnosis & Confidence Gate Result -->
+          <div class="lg:col-span-6">
+            <div id="diseaseResultContainer" class="ks-card p-6 h-full flex flex-col justify-center">
+              <div class="text-center py-8 space-y-3">
+                <div class="mx-auto w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <h3 class="font-bold text-base text-slate-800" data-i18n="diseaseEmptyTitle">Ready for Leaf Inspection</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto" data-i18n="diseaseEmptyDesc">
+                  Upload a leaf photo or click one of the 4 sample test cards on the left. Results with confidence &lt; 60% will trigger a safe retake warning.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="switchTab(3)" data-i18n="backToCareBtn" class="btn-touch px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm">
+            ← Back to Crop Care
+          </button>
+          <button type="button" onclick="switchTab(5)" data-i18n="nextProfitBtn" class="btn-touch px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm shadow-sm">
+            Next: 5. Harvest Profit →
+          </button>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 5: YIELD & HARVEST PREDICTION                               -->
+      <!-- =============================================================== -->
+      <section id="tabPanel5" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="tab5Heading">
+              5. Yield & Harvest Prediction
+            </h1>
+            <p class="text-sm text-slate-600" data-i18n="tab5Subheading">
+              Expected harvest volume, quality grade, and net profit forecast for your plot.
+            </p>
+          </div>
+        </div>
+
+        <div id="tab5NoCropAlert" class="hidden p-5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-amber-900 text-sm" data-i18n="noCropTitle">No Crop Selected Yet</h3>
+            <p class="text-xs sm:text-sm text-amber-800" data-i18n="tab5NoCropDesc">Choose a crop in Step 2 to see harvest quintals and expected profit.</p>
+          </div>
+          <button type="button" onclick="switchTab(2)" data-i18n="goChooseCropBtn" class="btn-touch px-4 py-2 rounded-xl bg-[#D97706] hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shrink-0">
+            Go to Best Crops →
+          </button>
+        </div>
+
+        <div id="yieldPredictionContent" class="space-y-6">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 6: e-MANDI CROP PRICES (KHETIWADI-STYLE MP MANDI BHAV)      -->
+      <!-- =============================================================== -->
+      <section id="tabPanel6" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="tab6Heading">
+              6. e-Mandi Bhav (MP Crop Prices)
+            </h1>
+            <p class="text-sm text-slate-600" data-i18n="tab6Subheading">
+              Daily Madhya Pradesh mandi crop prices (Min, Max & Modal ₹/Quintal), multi-mandi rate comparison, and 7-day trends.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#15803D] self-start">
+            <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+            <span id="mandiLiveDateBadge">MP Mandi Bhav • Updated Today</span>
+          </span>
+        </div>
+
+        <!-- KHETIWADI-STYLE MP MANDI BHAV DIRECTORY & DAILY TABLE -->
+        <div class="ks-card overflow-hidden">
+          <!-- Green Header Strip -->
+          <div class="bg-gradient-to-r from-[#15803D] to-[#166534] text-white px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2" data-i18n="mpBhavBannerTitle">
+                🏛️ मध्य प्रदेश ताजा मंडी भाव (Madhya Pradesh Daily Mandi Rates)
+              </h2>
+              <p class="text-xs text-emerald-100 mt-0.5" data-i18n="mpBhavBannerSub">
+                Select a mandi below to view Minimum, Maximum, Modal prices (₹/Quintal) & Arrival volumes
+              </p>
+            </div>
+            <div class="flex items-center gap-2 text-xs bg-white/15 px-3 py-1.5 rounded-xl self-start md:self-auto">
+              <span>📍 Active Mandi:</span>
+              <strong id="activeBhavMandiLabel">Indore Mandi</strong>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-6 space-y-5">
+            <!-- Mandi Selector Pills (Indore, Neemuch, Mandsaur, Ujjain, Sehore, Bhopal, Guna, Pipliya) -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="selectMandiLabel">
+                Select MP Mandi (मंडी चुनें)
+              </label>
+              <div id="mandiPillsContainer" class="flex flex-wrap gap-2">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <!-- Search & Commodity Quick Filter Chips -->
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between pt-1 border-t border-slate-100">
+              <div class="relative flex-1 max-w-md">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input
+                  id="mandiCropSearchInput"
+                  type="text"
+                  placeholder="Search crop / फसल खोजें (e.g., Soybean, Wheat, Garlic, Chana)..."
+                  class="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-slate-300 text-sm bg-white"
+                />
+              </div>
+              <div id="commodityFilterChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <!-- Khetiwadi-Style Responsive Mandi Bhav Table -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] sm:text-xs font-bold uppercase tracking-wide text-slate-600">
+                    <th class="py-3 px-4">फसल व किस्म (Crop & Variety)</th>
+                    <th class="py-3 px-3 text-right">न्यूनतम (Min ₹/qtl)</th>
+                    <th class="py-3 px-3 text-right">अधिकतम (Max ₹/qtl)</th>
+                    <th class="py-3 px-3 text-right text-[#15803D]">मॉडल भाव (Modal ₹/qtl)</th>
+                    <th class="py-3 px-3 text-right">आवक (Arrival)</th>
+                    <th class="py-3 px-3 text-center">तेजी/मंदी (Trend)</th>
+                    <th class="py-3 px-4 text-right">भाव तुलना</th>
+                  </tr>
+                </thead>
+                <tbody id="mpBhavTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm bg-white">
+                  <!-- Populated dynamically by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- भाव तुलना (Compare Rates Across Mandis) & 7-Day Trend Graph -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div id="mandiCompareCard" class="lg:col-span-7 ks-card p-5 sm:p-6 space-y-4">
+            <!-- Populated dynamically by app.js -->
+          </div>
+          <div id="mandiTrendChartCard" class="lg:col-span-5 ks-card p-5 sm:p-6 space-y-4">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Sticky Bottom Navigation Bar (for touch accessibility) -->
+    <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-1 py-1.5 flex items-center justify-around shadow-[0_-2px_10px_rgba(15,23,42,0.06)]" aria-label="Mobile Tab Bar">
+      <!-- Rendered dynamically by app.js -->
+    </nav>
+  </div>
+
+  <!-- Admin Overview Modal -->
+  <div id="adminDashboardModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-4xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-5 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">🛡️ KrishiSahayak Admin Overview</h3>
+          <p class="text-xs text-slate-500">Live SQLite telemetry: predictions, quarantine rejections & harvest feedback</p>
+        </div>
+        <button id="closeAdminModalBtn" type="button" class="w-9 h-9 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <div id="adminMetricsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-center"></div>
+      <div id="adminLogsContainer" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261219g"></script>
+</body>
+</html>

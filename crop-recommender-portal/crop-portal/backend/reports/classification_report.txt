@@ -1,0 +1,18 @@
+              precision    recall  f1-score   support
+
+      Cotton      0.848     0.933     0.889        30
+      Garlic      0.906     0.967     0.935        30
+        Gram      1.000     1.000     1.000        30
+       Maize      0.769     0.667     0.714        30
+     Mustard      1.000     0.967     0.983        30
+        Okra      0.906     0.967     0.935        30
+       Onion      0.900     0.900     0.900        30
+  Pigeon_Pea      0.900     0.900     0.900        30
+      Potato      1.000     1.000     1.000        30
+     Soybean      0.724     0.700     0.712        30
+      Tomato      0.867     0.867     0.867        30
+       Wheat      1.000     0.967     0.983        30
+
+    accuracy                          0.903       360
+   macro avg      0.902     0.903     0.902       360
+weighted avg      0.902     0.903     0.902       360

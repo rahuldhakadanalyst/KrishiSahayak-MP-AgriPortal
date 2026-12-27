@@ -1,0 +1,76 @@
+MODEL: Random Forest | feature set 'paper' | inputs: ['N', 'P', 'K', 'pH', 'Temperature', 'Rainfall', 'Season']
+Settings: {'n_estimators': 200, 'max_depth': 18, 'min_samples_leaf': 2, 'max_features': 'sqrt'} | split sizes: {'train': 1680, 'val': 360, 'test': 360}
+
+1. TEST-SET RESULTS (held out; never used to make any choice)
+   accuracy          0.9111
+   precision_macro   0.9124
+   recall_macro      0.9111
+   f1_macro          0.9110
+   Per-class precision / recall / F1:
+              precision    recall  f1-score   support
+
+      Cotton      0.938     1.000     0.968        30
+      Garlic      0.844     0.900     0.871        30
+        Gram      0.967     0.967     0.967        30
+       Maize      0.903     0.933     0.918        30
+     Mustard      0.903     0.933     0.918        30
+        Okra      0.967     0.967     0.967        30
+       Onion      0.812     0.867     0.839        30
+  Pigeon_Pea      0.933     0.933     0.933        30
+      Potato      0.966     0.933     0.949        30
+     Soybean      0.926     0.833     0.877        30
+      Tomato      0.963     0.867     0.912        30
+       Wheat      0.828     0.800     0.814        30
+
+    accuracy                          0.911       360
+   macro avg      0.912     0.911     0.911       360
+weighted avg      0.912     0.911     0.911       360
+
+   Most frequent confusions (true crop -> predicted crop: count):
+      Tomato -> Onion: 3
+      Wheat -> Mustard: 3
+      Garlic -> Onion: 2
+      Maize -> Soybean: 2
+      Mustard -> Wheat: 2
+
+2. OVERFITTING CHECK
+   train 0.9863 | validation 0.9333 | test 0.9111
+   train - test gap +0.0752 is above the 0.05 guideline in config.py.
+   A forest always fits its own training rows closely, so a gap is expected; what matters
+   is that the cross-validation and test scores agree with each other (next line).
+   5-fold CV on training rows: 0.9143 +/- 0.0127 (folds: [0.935, 0.902, 0.902, 0.911, 0.923])
+
+3. LEAKAGE CHECKS
+   test rows that also appear exactly in train: 0  (should be 0)
+   scaler means equal the TRAINING means: True  (True = test rows did not leak into scaling)
+   largest class-share difference, train vs test: 0.0000  (small = stratification worked)
+
+4. BASELINES (is the forest doing real work, or is one feature doing everything?)
+   model                                           accuracy  macro F1
+   Majority class (guess the most common crop)       0.0833    0.0128
+   Season only, Random Forest                        0.2194    0.1153
+   Logistic regression, same inputs                  0.9278    0.9271
+   Random Forest (this model)                        0.9111    0.9110
+
+5. FEATURE IMPORTANCE
+   Impurity (computed on training rows; one-hot columns added back to their feature):
+      P              0.2167
+      N              0.1880
+      Temperature    0.1638
+      pH             0.1564
+      K              0.1443
+      Season         0.0803
+      Rainfall       0.0505
+   Permutation (shuffle one column of the TEST rows; the accuracy drop is the importance):
+      P              0.3122
+      N              0.2386
+      Season         0.2208
+      Temperature    0.1864
+      K              0.1333
+      pH             0.1214
+      Rainfall       0.0086
+
+6. READ THIS BEFORE QUOTING THE ACCURACY
+   The rows are SYNTHETIC. Each crop was drawn from assumed mean/SD values, and the generator's
+   overlap settings were tuned to land near 94-98%. This number shows that the pipeline works;
+   it does not show how the model would do on real Soil Health Card or farm records.

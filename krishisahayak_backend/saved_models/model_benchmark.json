@@ -1,0 +1,283 @@
+{
+  "datasets": {
+    "mp_regional": {
+      "rows": 3150,
+      "crops": 6,
+      "file": "datasets/mp_crop_dataset.csv"
+    },
+    "global_kaggle": {
+      "rows": 2200,
+      "crops": 22,
+      "file": "datasets/Crop_recommendation.csv"
+    },
+    "unified_total": {
+      "rows": 5350,
+      "crops": 25,
+      "file": "datasets/unified_crop_dataset.csv"
+    }
+  },
+  "mp_regional_benchmark": [
+    {
+      "key": "naive_bayes",
+      "name": "Gaussian Naive Bayes",
+      "accuracy": 94.44,
+      "macro_f1": 94.44,
+      "precision": 94.5,
+      "recall": 94.44,
+      "train_ms": 1.6,
+      "latency_ms_per_sample": 0.001
+    },
+    {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "accuracy": 93.65,
+      "macro_f1": 93.67,
+      "precision": 93.7,
+      "recall": 93.65,
+      "train_ms": 46.7,
+      "latency_ms_per_sample": 0.0
+    },
+    {
+      "key": "svm",
+      "name": "SVM (RBF Kernel)",
+      "accuracy": 93.33,
+      "macro_f1": 93.36,
+      "precision": 93.41,
+      "recall": 93.33,
+      "train_ms": 213.6,
+      "latency_ms_per_sample": 0.031
+    },
+    {
+      "key": "extra_trees",
+      "name": "Extra Trees (150 Trees)",
+      "accuracy": 92.54,
+      "macro_f1": 92.5,
+      "precision": 92.53,
+      "recall": 92.54,
+      "train_ms": 157.2,
+      "latency_ms_per_sample": 0.045
+    },
+    {
+      "key": "ensemble",
+      "name": "Soft-Voting Meta-Ensemble (7 Models)",
+      "accuracy": 92.38,
+      "macro_f1": 92.38,
+      "precision": 92.39,
+      "recall": 92.38,
+      "train_ms": 8066.9,
+      "latency_ms_per_sample": 0.184
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest (150 Trees)",
+      "accuracy": 91.75,
+      "macro_f1": 91.75,
+      "precision": 91.82,
+      "recall": 91.75,
+      "train_ms": 237.3,
+      "latency_ms_per_sample": 0.045
+    },
+    {
+      "key": "knn",
+      "name": "K-Nearest Neighbors (k=7)",
+      "accuracy": 91.59,
+      "macro_f1": 91.58,
+      "precision": 91.67,
+      "recall": 91.59,
+      "train_ms": 3.0,
+      "latency_ms_per_sample": 0.089
+    },
+    {
+      "key": "xgboost",
+      "name": "XGBoost Classifier",
+      "accuracy": 91.43,
+      "macro_f1": 91.45,
+      "precision": 91.5,
+      "recall": 91.43,
+      "train_ms": 579.9,
+      "latency_ms_per_sample": 0.004
+    },
+    {
+      "key": "hist_gradient_boosting",
+      "name": "HistGradientBoosting",
+      "accuracy": 91.43,
+      "macro_f1": 91.42,
+      "precision": 91.46,
+      "recall": 91.43,
+      "train_ms": 1047.6,
+      "latency_ms_per_sample": 0.015
+    },
+    {
+      "key": "lightgbm",
+      "name": "LightGBM Classifier",
+      "accuracy": 91.11,
+      "macro_f1": 91.13,
+      "precision": 91.21,
+      "recall": 91.11,
+      "train_ms": 345.8,
+      "latency_ms_per_sample": 0.009
+    },
+    {
+      "key": "mlp",
+      "name": "MLP Neural Network",
+      "accuracy": 91.11,
+      "macro_f1": 91.09,
+      "precision": 91.12,
+      "recall": 91.11,
+      "train_ms": 6197.9,
+      "latency_ms_per_sample": 0.003
+    },
+    {
+      "key": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "accuracy": 90.79,
+      "macro_f1": 90.8,
+      "precision": 90.85,
+      "recall": 90.79,
+      "train_ms": 2458.8,
+      "latency_ms_per_sample": 0.005
+    },
+    {
+      "key": "decision_tree",
+      "name": "Decision Tree (CART)",
+      "accuracy": 86.98,
+      "macro_f1": 86.95,
+      "precision": 86.97,
+      "recall": 86.98,
+      "train_ms": 10.0,
+      "latency_ms_per_sample": 0.0
+    }
+  ],
+  "unified_global_benchmark": [
+    {
+      "key": "random_forest",
+      "name": "Random Forest (150 Trees)",
+      "accuracy": 96.26,
+      "macro_f1": 98.4,
+      "precision": 98.46,
+      "recall": 98.38,
+      "train_ms": 256.2,
+      "latency_ms_per_sample": 0.037
+    },
+    {
+      "key": "ensemble",
+      "name": "Soft-Voting Meta-Ensemble (7 Models)",
+      "accuracy": 96.17,
+      "macro_f1": 98.37,
+      "precision": 98.41,
+      "recall": 98.35,
+      "train_ms": 44523.2,
+      "latency_ms_per_sample": 0.669
+    },
+    {
+      "key": "extra_trees",
+      "name": "Extra Trees (150 Trees)",
+      "accuracy": 96.17,
+      "macro_f1": 98.11,
+      "precision": 98.13,
+      "recall": 98.18,
+      "train_ms": 190.8,
+      "latency_ms_per_sample": 0.036
+    },
+    {
+      "key": "mlp",
+      "name": "MLP Neural Network",
+      "accuracy": 95.33,
+      "macro_f1": 97.14,
+      "precision": 97.38,
+      "recall": 97.05,
+      "train_ms": 39333.7,
+      "latency_ms_per_sample": 0.004
+    },
+    {
+      "key": "xgboost",
+      "name": "XGBoost Classifier",
+      "accuracy": 95.23,
+      "macro_f1": 97.6,
+      "precision": 97.94,
+      "recall": 97.33,
+      "train_ms": 2985.6,
+      "latency_ms_per_sample": 0.016
+    },
+    {
+      "key": "lightgbm",
+      "name": "LightGBM Classifier",
+      "accuracy": 95.14,
+      "macro_f1": 97.74,
+      "precision": 97.89,
+      "recall": 97.64,
+      "train_ms": 6467.9,
+      "latency_ms_per_sample": 0.096
+    },
+    {
+      "key": "hist_gradient_boosting",
+      "name": "HistGradientBoosting",
+      "accuracy": 94.95,
+      "macro_f1": 97.83,
+      "precision": 97.81,
+      "recall": 97.89,
+      "train_ms": 13146.5,
+      "latency_ms_per_sample": 0.17
+    },
+    {
+      "key": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "accuracy": 94.86,
+      "macro_f1": 97.53,
+      "precision": 97.94,
+      "recall": 97.19,
+      "train_ms": 19558.7,
+      "latency_ms_per_sample": 0.055
+    },
+    {
+      "key": "svm",
+      "name": "SVM (RBF Kernel)",
+      "accuracy": 94.39,
+      "macro_f1": 95.27,
+      "precision": 95.37,
+      "recall": 95.56,
+      "train_ms": 1115.4,
+      "latency_ms_per_sample": 0.334
+    },
+    {
+      "key": "knn",
+      "name": "K-Nearest Neighbors (k=7)",
+      "accuracy": 92.06,
+      "macro_f1": 90.96,
+      "precision": 91.8,
+      "recall": 91.56,
+      "train_ms": 8.3,
+      "latency_ms_per_sample": 0.021
+    },
+    {
+      "key": "decision_tree",
+      "name": "Decision Tree (CART)",
+      "accuracy": 91.96,
+      "macro_f1": 96.03,
+      "precision": 96.16,
+      "recall": 96.1,
+      "train_ms": 36.8,
+      "latency_ms_per_sample": 0.0
+    },
+    {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "accuracy": 91.03,
+      "macro_f1": 90.87,
+      "precision": 90.46,
+      "recall": 91.71,
+      "train_ms": 612.8,
+      "latency_ms_per_sample": 0.001
+    },
+    {
+      "key": "naive_bayes",
+      "name": "Gaussian Naive Bayes",
+      "accuracy": 89.16,
+      "macro_f1": 94.34,
+      "precision": 93.87,
+      "recall": 95.9,
+      "train_ms": 6.2,
+      "latency_ms_per_sample": 0.004
+    }
+  ]
+}

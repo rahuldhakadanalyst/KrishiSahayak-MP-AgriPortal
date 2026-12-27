@@ -1,0 +1,507 @@
+crop,year,season,state,area,production,fertilizer,pesticide,yield,season_clean,state_clean,crop_clean,yield_qtl_per_ha
+Arhar/Tur,2015,Kharif     ,Andhra Pradesh,215323.0,128654,34001654.93,71056.59,0.579230769,Kharif,Andhra Pradesh,Pigeon Pea,5.79
+Arhar/Tur,2015,Rabi       ,Andhra Pradesh,4995.0,3472,788760.45,1648.35,0.643,Rabi,Andhra Pradesh,Pigeon Pea,6.43
+Cotton(lint),2015,Kharif     ,Andhra Pradesh,662671.0,1810621,104642377.6,218681.43,2.519230769,Kharif,Andhra Pradesh,Cotton,25.19
+Cotton(lint),2015,Rabi       ,Andhra Pradesh,3394.0,6662,535946.54,1120.02,2.23,Rabi,Andhra Pradesh,Cotton,22.3
+Gram,2015,Kharif     ,Andhra Pradesh,2.0,2,315.82,0.66,1.0,Kharif,Andhra Pradesh,Chickpea,10.0
+Gram,2015,Rabi       ,Andhra Pradesh,471129.0,499784,74395980.39,155472.57,1.478333333,Rabi,Andhra Pradesh,Chickpea,14.78
+Maize,2015,Kharif     ,Andhra Pradesh,75017.0,276205,11845934.47,24755.61,3.876923077,Kharif,Andhra Pradesh,Maize,38.77
+Maize,2015,Rabi       ,Andhra Pradesh,157628.0,1135482,24891037.48,52017.24,5.915384615,Rabi,Andhra Pradesh,Maize,59.15
+Rapeseed &Mustard,2015,Kharif     ,Andhra Pradesh,10.0,7,1579.1,3.3,0.7,Kharif,Andhra Pradesh,Mustard,7.0
+Rapeseed &Mustard,2015,Rabi       ,Andhra Pradesh,1426.0,764,225179.66,470.58,0.3975,Rabi,Andhra Pradesh,Mustard,3.98
+Rice,2015,Kharif     ,Andhra Pradesh,1398884.0,4115558,220897772.4,461631.72,3.091538462,Kharif,Andhra Pradesh,Rice,30.92
+Rice,2015,Rabi       ,Andhra Pradesh,761911.0,3402713,120313366.0,251430.63,3.671538462,Rabi,Andhra Pradesh,Rice,36.72
+Soyabean,2015,Kharif     ,Andhra Pradesh,1210.0,1786,191071.1,399.3,1.45,Kharif,Andhra Pradesh,Soybean,14.5
+Soyabean,2015,Rabi       ,Andhra Pradesh,66.0,107,10422.06,21.78,1.62,Rabi,Andhra Pradesh,Soybean,16.2
+Wheat,2015,Rabi       ,Andhra Pradesh,164.0,115,25897.24,54.12,0.696666667,Rabi,Andhra Pradesh,Wheat,6.97
+Cotton(lint),2015,Kharif     ,Puducherry,118.0,271,18633.38,38.94,1.795,Kharif,Puducherry,Cotton,17.95
+Rice,2015,Kharif     ,Puducherry,3817.0,12250,602742.47,1259.61,2.273333333,Kharif,Puducherry,Rice,22.73
+Rice,2015,Rabi       ,Puducherry,8505.0,19587,1343024.55,2806.65,2.47,Rabi,Puducherry,Rice,24.7
+Rice,2015,Summer     ,Puducherry,3941.0,12049,622323.31,1300.53,2.225,Summer,Puducherry,Rice,22.25
+Arhar/Tur,2015,Kharif     ,Assam,6366.0,5600,1005255.06,2100.78,0.868148148,Kharif,Assam,Pigeon Pea,8.68
+Cotton(lint),2015,Kharif     ,Assam,921.0,439,145435.11,303.93,0.536666667,Kharif,Assam,Cotton,5.37
+Gram,2015,Rabi       ,Assam,2193.0,1544,346296.63,723.69,0.649615385,Rabi,Assam,Chickpea,6.5
+Maize,2015,Kharif     ,Assam,28420.0,87175,4487802.2,9378.6,2.514074074,Kharif,Assam,Maize,25.14
+Rapeseed &Mustard,2015,Rabi       ,Assam,285677.0,199501,45111255.07,94273.41,0.647777778,Rabi,Assam,Mustard,6.48
+Rice,2015,Autumn     ,Assam,191322.0,256729,30211657.02,63136.26,1.398888889,Autumn,Assam,Rice,13.99
+Rice,2015,Summer     ,Assam,404982.0,1141336,63950707.62,133644.06,2.488076923,Summer,Assam,Rice,24.88
+Rice,2015,Winter     ,Assam,1888683.0,3727039,298241932.5,623265.39,1.965925926,Winter,Assam,Rice,19.66
+Wheat,2015,Rabi       ,Assam,20975.0,24489,3312162.25,6921.75,1.1756,Rabi,Assam,Wheat,11.76
+Arhar/Tur,2015,Kharif     ,Meghalaya,1153.0,1493,182070.23,380.49,1.114,Kharif,Meghalaya,Pigeon Pea,11.14
+Cotton(lint),2015,Kharif     ,Meghalaya,7295.0,8928,1151953.45,2407.35,1.176,Kharif,Meghalaya,Cotton,11.76
+Gram,2015,Rabi       ,Meghalaya,1824.0,1932,288027.84,601.92,1.07,Rabi,Meghalaya,Chickpea,10.7
+Maize,2015,Kharif     ,Meghalaya,18056.0,41242,2851222.96,5958.48,2.24,Kharif,Meghalaya,Maize,22.4
+Rapeseed &Mustard,2015,Rabi       ,Meghalaya,9786.0,9466,1545307.26,3229.38,0.953636364,Rabi,Meghalaya,Mustard,9.54
+Rice,2015,Autumn     ,Meghalaya,33136.0,77453,5232505.76,10934.88,2.551818182,Autumn,Meghalaya,Rice,25.52
+Rice,2015,Rabi       ,Meghalaya,13649.0,62901,2155313.59,4504.17,2.557272727,Rabi,Meghalaya,Rice,25.57
+Rice,2015,Winter     ,Meghalaya,63670.0,160722,10054129.7,21011.1,2.347272727,Winter,Meghalaya,Rice,23.47
+Soyabean,2015,Kharif     ,Meghalaya,1735.0,3439,273973.85,572.55,2.27,Kharif,Meghalaya,Soybean,22.7
+Wheat,2015,Rabi       ,Meghalaya,448.0,875,70743.68,147.84,1.646,Rabi,Meghalaya,Wheat,16.46
+Rice,2015,Kharif     ,Goa,27730.0,78489,4378844.3,9150.9,2.83,Kharif,Goa,Rice,28.3
+Rice,2015,Rabi       ,Goa,13614.0,36579,2149786.74,4492.62,2.76,Rabi,Goa,Rice,27.6
+Arhar/Tur,2015,Kharif     ,Karnataka,657354.0,241626,103802770.1,216926.82,0.41962963,Kharif,Karnataka,Pigeon Pea,4.2
+Cotton(lint),2015,Kharif     ,Karnataka,599083.0,1099880,94601196.53,197697.39,1.961666667,Kharif,Karnataka,Cotton,19.62
+Cotton(lint),2015,Rabi       ,Karnataka,41696.0,49826,6584215.36,13759.68,1.213636364,Rabi,Karnataka,Cotton,12.14
+Cotton(lint),2015,Summer     ,Karnataka,1105.0,2341,174490.55,364.65,2.101428571,Summer,Karnataka,Cotton,21.01
+Gram,2015,Rabi       ,Karnataka,1420431.0,552442,224300259.2,468742.23,0.440384615,Rabi,Karnataka,Chickpea,4.4
+Maize,2015,Kharif     ,Karnataka,1091587.0,2982667,172372503.2,360223.71,2.7225,Kharif,Karnataka,Maize,27.22
+Maize,2015,Rabi       ,Karnataka,103950.0,258320,16414744.5,34303.5,2.544285714,Rabi,Karnataka,Maize,25.44
+Maize,2015,Summer     ,Karnataka,24754.0,69486,3908904.14,8168.82,2.877407407,Summer,Karnataka,Maize,28.77
+Rapeseed &Mustard,2015,Kharif     ,Karnataka,1605.0,350,253445.55,529.65,0.18875,Kharif,Karnataka,Mustard,1.89
+Rice,2015,Kharif     ,Karnataka,977005.0,2641669,154278859.5,322411.65,2.525666667,Kharif,Karnataka,Rice,25.26
+Rice,2015,Rabi       ,Karnataka,29329.0,71420,4631342.39,9678.57,2.456428571,Rabi,Karnataka,Rice,24.56
+Rice,2015,Summer     ,Karnataka,103711.0,307524,16377004.01,34224.63,2.785769231,Summer,Karnataka,Rice,27.86
+Soyabean,2015,Kharif     ,Karnataka,257971.0,139890,40736200.61,85130.43,0.692222222,Kharif,Karnataka,Soybean,6.92
+Wheat,2015,Rabi       ,Karnataka,173856.0,128988,27453600.96,57372.48,0.854285714,Rabi,Karnataka,Wheat,8.54
+Arhar/Tur,2015,Whole Year ,Kerala,1431.0,1845,225969.21,472.23,1.193333333,Whole Year,Kerala,Pigeon Pea,11.93
+Cotton(lint),2015,Kharif     ,Kerala,109.0,196,17212.19,35.97,1.8,Kharif,Kerala,Cotton,18.0
+Maize,2015,Whole Year ,Kerala,59.0,74,9316.69,19.47,1.73,Whole Year,Kerala,Maize,17.3
+Rice,2015,Autumn     ,Kerala,60418.0,160894,9540606.38,19937.94,2.327692308,Autumn,Kerala,Rice,23.28
+Rice,2015,Summer     ,Kerala,47334.0,144706,7474511.94,15620.22,2.67,Summer,Kerala,Rice,26.7
+Rice,2015,Winter     ,Kerala,89118.0,243675,14072623.38,29408.94,2.370714286,Winter,Kerala,Rice,23.71
+Soyabean,2015,Whole Year ,Kerala,1.0,1,157.91,0.33,1.0,Whole Year,Kerala,Soybean,10.0
+Wheat,2015,Whole Year ,Kerala,2.0,3,315.82,0.66,1.5,Whole Year,Kerala,Wheat,15.0
+Cotton(lint),2015,Kharif     ,Tamil Nadu,102251.0,190658,16146455.41,33742.83,2.151851852,Kharif,Tamil Nadu,Cotton,21.52
+Cotton(lint),2015,Rabi       ,Tamil Nadu,45836.0,136001,7237962.76,15125.88,2.932857143,Rabi,Tamil Nadu,Cotton,29.33
+Gram,2015,Rabi       ,Tamil Nadu,4876.0,3176,769969.16,1609.08,0.6,Rabi,Tamil Nadu,Chickpea,6.0
+Maize,2015,Kharif     ,Tamil Nadu,201750.0,1483163,31858342.5,66577.5,7.782,Kharif,Tamil Nadu,Maize,77.82
+Maize,2015,Rabi       ,Tamil Nadu,153314.0,1049167,24209813.74,50593.62,6.849655172,Rabi,Tamil Nadu,Maize,68.5
+Rapeseed &Mustard,2015,Rabi       ,Tamil Nadu,351.0,83,55426.41,115.83,0.186,Rabi,Tamil Nadu,Mustard,1.86
+Rice,2015,Kharif     ,Tamil Nadu,2000212.0,7374681,315853476.9,660069.96,4.061290323,Kharif,Tamil Nadu,Rice,40.61
+Arhar/Tur,2016,Kharif     ,Andhra Pradesh,342883.0,129160,52546819.75,120009.05,0.493076923,Kharif,Andhra Pradesh,Pigeon Pea,4.93
+Arhar/Tur,2016,Rabi       ,Andhra Pradesh,6555.0,3818,1004553.75,2294.25,0.481818182,Rabi,Andhra Pradesh,Pigeon Pea,4.82
+Cotton(lint),2016,Kharif     ,Andhra Pradesh,463437.0,1544526,71021720.25,162202.95,2.633076923,Kharif,Andhra Pradesh,Cotton,26.33
+Cotton(lint),2016,Rabi       ,Andhra Pradesh,8092.0,19547,1240099.0,2832.2,2.201428571,Rabi,Andhra Pradesh,Cotton,22.01
+Gram,2016,Kharif     ,Andhra Pradesh,5.0,2,766.25,1.75,0.4,Kharif,Andhra Pradesh,Chickpea,4.0
+Gram,2016,Rabi       ,Andhra Pradesh,397083.0,381035,60852969.75,138979.05,1.21,Rabi,Andhra Pradesh,Chickpea,12.1
+Maize,2016,Kharif     ,Andhra Pradesh,85501.0,354764,13103028.25,29925.35,3.907692308,Kharif,Andhra Pradesh,Maize,39.08
+Maize,2016,Rabi       ,Andhra Pradesh,164778.0,1298137,25252228.5,57672.3,6.493846154,Rabi,Andhra Pradesh,Maize,64.94
+Rapeseed &Mustard,2016,Kharif     ,Andhra Pradesh,6.0,3,919.5,2.1,0.5,Kharif,Andhra Pradesh,Mustard,5.0
+Rapeseed &Mustard,2016,Rabi       ,Andhra Pradesh,5060.0,2086,775445.0,1771.0,0.348333333,Rabi,Andhra Pradesh,Mustard,3.48
+Rice,2016,Kharif     ,Andhra Pradesh,1519656.0,5233690,232887282.0,531879.6,3.361538462,Kharif,Andhra Pradesh,Rice,33.62
+Rice,2016,Rabi       ,Andhra Pradesh,585363.0,2768647,89706879.75,204877.05,3.727692308,Rabi,Andhra Pradesh,Rice,37.28
+Soyabean,2016,Kharif     ,Andhra Pradesh,1570.0,1448,240602.5,549.5,1.0175,Kharif,Andhra Pradesh,Soybean,10.18
+Soyabean,2016,Rabi       ,Andhra Pradesh,1.0,1,153.25,0.35,1.0,Rabi,Andhra Pradesh,Soybean,10.0
+Wheat,2016,Rabi       ,Andhra Pradesh,33.0,76,5057.25,11.55,2.155,Rabi,Andhra Pradesh,Wheat,21.55
+Cotton(lint),2016,Kharif     ,Puducherry,296.0,539,45362.0,103.6,1.785,Kharif,Puducherry,Cotton,17.85
+Rice,2016,Kharif     ,Puducherry,3693.0,13151,565952.25,1292.55,3.24,Kharif,Puducherry,Rice,32.4
+Rice,2016,Rabi       ,Puducherry,8412.0,23024,1289139.0,2944.2,3.436666667,Rabi,Puducherry,Rice,34.37
+Rice,2016,Summer     ,Puducherry,4100.0,15989,628325.0,1435.0,2.535,Summer,Puducherry,Rice,25.35
+Arhar/Tur,2016,Kharif     ,Assam,5721.0,4910,876743.25,2002.35,0.845925926,Kharif,Assam,Pigeon Pea,8.46
+Cotton(lint),2016,Kharif     ,Assam,882.0,427,135166.5,308.7,0.567272727,Kharif,Assam,Cotton,5.67
+Gram,2016,Rabi       ,Assam,2429.0,1582,372244.25,850.15,0.6056,Rabi,Assam,Chickpea,6.06
+Maize,2016,Kharif     ,Assam,31333.0,91219,4801782.25,10966.55,2.545925926,Kharif,Assam,Maize,25.46
+Rapeseed &Mustard,2016,Rabi       ,Assam,294018.0,189233,45058258.5,102906.3,0.623703704,Rabi,Assam,Mustard,6.24
+Rice,2016,Autumn     ,Assam,168044.0,228206,25752743.0,58815.4,1.405185185,Autumn,Assam,Rice,14.05
+Rice,2016,Summer     ,Assam,408132.0,1131872,62546229.0,142846.2,2.412692308,Summer,Assam,Rice,24.13
+Rice,2016,Winter     ,Assam,1890960.0,3767357,289789620.0,661836.0,1.996666667,Winter,Assam,Rice,19.97
+Wheat,2016,Rabi       ,Assam,17452.0,23459,2674519.0,6108.2,1.2684,Rabi,Assam,Wheat,12.68
+Arhar/Tur,2016,Kharif     ,Meghalaya,1173.0,1517,179762.25,410.55,1.118,Kharif,Meghalaya,Pigeon Pea,11.18
+Cotton(lint),2016,Kharif     ,Meghalaya,7255.0,8707,1111828.75,2539.25,1.156,Kharif,Meghalaya,Cotton,11.56
+Gram,2016,Rabi       ,Meghalaya,1850.0,1968,283512.5,647.5,1.078,Rabi,Meghalaya,Chickpea,10.78
+Maize,2016,Kharif     ,Meghalaya,18128.0,41543,2778116.0,6344.8,2.245454545,Kharif,Meghalaya,Maize,22.45
+Rapeseed &Mustard,2016,Rabi       ,Meghalaya,9852.0,9197,1509819.0,3448.2,0.889090909,Rabi,Meghalaya,Mustard,8.89
+Rice,2016,Autumn     ,Meghalaya,33646.0,78965,5156249.5,11776.1,2.552727273,Autumn,Meghalaya,Rice,25.53
+Rice,2016,Rabi       ,Meghalaya,13670.0,63373,2094927.5,4784.5,2.573636364,Rabi,Meghalaya,Rice,25.74
+Rice,2016,Winter     ,Meghalaya,63862.0,162180,9786851.5,22351.7,2.359090909,Winter,Meghalaya,Rice,23.59
+Soyabean,2016,Kharif     ,Meghalaya,1850.0,3502,283512.5,647.5,2.144545455,Kharif,Meghalaya,Soybean,21.45
+Wheat,2016,Rabi       ,Meghalaya,456.0,878,69882.0,159.6,1.632,Rabi,Meghalaya,Wheat,16.32
+Rice,2016,Kharif     ,Goa,27630.0,77109,4234297.5,9670.5,2.795,Kharif,Goa,Rice,27.95
+Rice,2016,Rabi       ,Goa,13193.0,36118,2021827.25,4617.55,2.745,Rabi,Goa,Rice,27.45
+Arhar/Tur,2016,Kharif     ,Karnataka,1213836.0,1212287,186020367.0,424842.6,0.686666667,Kharif,Karnataka,Pigeon Pea,6.87
+Cotton(lint),2016,Kharif     ,Karnataka,484953.0,1016054,74319047.25,169733.55,2.371304348,Kharif,Karnataka,Cotton,23.71
+Cotton(lint),2016,Rabi       ,Karnataka,24614.0,7868,3772095.5,8614.9,0.343,Rabi,Karnataka,Cotton,3.43
+Gram,2016,Rabi       ,Karnataka,1002932.0,592570,153699329.0,351026.2,0.450833333,Rabi,Karnataka,Chickpea,4.51
+Maize,2016,Kharif     ,Karnataka,1262641.0,2988982,193499733.3,441924.35,2.6025,Kharif,Karnataka,Maize,26.02
+Maize,2016,Rabi       ,Karnataka,87280.0,262415,13375660.0,30548.0,2.6956,Rabi,Karnataka,Maize,26.96
+Maize,2016,Summer     ,Karnataka,20282.0,62889,3108216.5,7098.7,3.482222222,Summer,Karnataka,Maize,34.82
+Rapeseed &Mustard,2016,Kharif     ,Karnataka,4573.0,840,700812.25,1600.55,0.196,Kharif,Karnataka,Mustard,1.96
+Rice,2016,Kharif     ,Karnataka,942025.0,2611754,144365331.3,329708.75,2.529666667,Kharif,Karnataka,Rice,25.3
+Rice,2016,Rabi       ,Karnataka,18686.0,49615,2863629.5,6540.1,2.525333333,Rabi,Karnataka,Rice,25.25
+Rice,2016,Summer     ,Karnataka,73832.0,212837,11314754.0,25841.2,2.852692308,Summer,Karnataka,Rice,28.53
+Soyabean,2016,Kharif     ,Karnataka,317870.0,237281,48713577.5,111254.5,0.872727273,Kharif,Karnataka,Soybean,8.73
+Wheat,2016,Rabi       ,Karnataka,168242.0,171429,25783086.5,58884.7,0.944285714,Rabi,Karnataka,Wheat,9.44
+Arhar/Tur,2016,Whole Year ,Kerala,176.0,278,26972.0,61.6,1.58,Whole Year,Kerala,Pigeon Pea,15.8
+Cotton(lint),2016,Whole Year ,Kerala,80.0,120,12260.0,28.0,1.5,Whole Year,Kerala,Cotton,15.0
+Maize,2016,Whole Year ,Kerala,65.0,68,9961.25,22.75,1.775,Whole Year,Kerala,Maize,17.75
+Rice,2016,Autumn     ,Kerala,56601.0,167181,8674103.25,19810.35,2.524615385,Autumn,Kerala,Rice,25.25
+Rice,2016,Summer     ,Kerala,42544.0,127905,6519868.0,14890.4,2.534285714,Summer,Kerala,Rice,25.34
+Rice,2016,Winter     ,Kerala,72253.0,141397,11072772.25,25288.55,2.102142857,Winter,Kerala,Rice,21.02
+Wheat,2016,Whole Year ,Kerala,1.0,1,153.25,0.35,1.0,Whole Year,Kerala,Wheat,10.0
+Arhar/Tur,2016,Kharif     ,Tamil Nadu,56560.0,37053,8667820.0,19796.0,0.591034483,Kharif,Tamil Nadu,Pigeon Pea,5.91
+Cotton(lint),2016,Kharif     ,Tamil Nadu,93679.0,121177,14356306.75,32787.65,1.335,Kharif,Tamil Nadu,Cotton,13.35
+Cotton(lint),2016,Rabi       ,Tamil Nadu,54532.0,80339,8357029.0,19086.2,1.55037037,Rabi,Tamil Nadu,Cotton,15.5
+Gram,2016,Rabi       ,Tamil Nadu,5227.0,3393,801037.75,1829.45,0.58,Rabi,Tamil Nadu,Chickpea,5.8
+Maize,2016,Kharif     ,Tamil Nadu,169144.0,770221,25921318.0,59200.4,4.682222222,Kharif,Tamil Nadu,Maize,46.82
+Maize,2016,Rabi       ,Tamil Nadu,145886.0,183156,22357029.5,51060.1,1.654827586,Rabi,Tamil Nadu,Maize,16.55
+Rapeseed &Mustard,2016,Rabi       ,Tamil Nadu,199.0,46,30496.75,69.65,0.186,Rabi,Tamil Nadu,Mustard,1.86
+Rice,2016,Kharif     ,Tamil Nadu,1442841.0,3554113,221115383.3,504994.35,3.068387097,Kharif,Tamil Nadu,Rice,30.68
+Arhar/Tur,2015,Kharif     ,Bihar,23543.0,37134,3717675.13,7769.19,1.595833333,Kharif,Bihar,Pigeon Pea,15.96
+Gram,2015,Rabi       ,Bihar,59367.0,58545,9374642.97,19591.11,1.020666667,Rabi,Bihar,Chickpea,10.21
+Maize,2015,Autumn     ,Bihar,270700.0,692696,42746237.0,89331.0,2.795263158,Autumn,Bihar,Maize,27.95
+Maize,2015,Rabi       ,Bihar,249982.0,1105141,39474657.62,82494.06,3.842352941,Rabi,Bihar,Maize,38.42
+Maize,2015,Summer     ,Bihar,184273.0,719263,29098549.43,60810.09,3.562972973,Summer,Bihar,Maize,35.63
+Rapeseed &Mustard,2015,Rabi       ,Bihar,89657.0,94392,14157736.87,29586.81,1.002894737,Rabi,Bihar,Mustard,10.03
+Rice,2015,Autumn     ,Bihar,549012.0,725206,86694484.92,181173.96,1.347142857,Autumn,Bihar,Rice,13.47
+Rice,2015,Summer     ,Bihar,81302.0,200983,12838398.82,26829.66,2.528333333,Summer,Bihar,Rice,25.28
+Rice,2015,Winter     ,Bihar,2602000.0,5876027,410881820.0,858660.0,2.166052632,Winter,Bihar,Rice,21.66
+Wheat,2015,Rabi       ,Bihar,2110750.0,4736448,333308532.5,696547.5,2.312631579,Rabi,Bihar,Wheat,23.13
+Arhar/Tur,2015,Kharif     ,Chhattisgarh,65109.0,30601,10281362.19,21485.97,0.482962963,Kharif,Chhattisgarh,Pigeon Pea,4.83
+Cotton(lint),2015,Whole Year ,Chhattisgarh,49.0,94,7737.59,16.17,2.0325,Whole Year,Chhattisgarh,Cotton,20.33
+Gram,2015,Rabi       ,Chhattisgarh,280929.0,218843,44361498.39,92706.57,0.778,Rabi,Chhattisgarh,Chickpea,7.78
+Maize,2015,Kharif     ,Chhattisgarh,126356.0,237676,19952875.96,41697.48,1.733333333,Kharif,Chhattisgarh,Maize,17.33
+Rapeseed &Mustard,2015,Rabi       ,Chhattisgarh,46280.0,25962,7308074.8,15272.4,0.541111111,Rabi,Chhattisgarh,Mustard,5.41
+Rice,2015,Kharif     ,Chhattisgarh,3959746.0,5154328,625283490.9,1306716.18,1.21962963,Kharif,Chhattisgarh,Rice,12.2
+Soyabean,2015,Kharif     ,Chhattisgarh,114985.0,40098,18157281.35,37945.05,0.532222222,Kharif,Chhattisgarh,Soybean,5.32
+Wheat,2015,Rabi       ,Chhattisgarh,105785.0,142329,16704509.35,34909.05,1.522,Rabi,Chhattisgarh,Wheat,15.22
+Arhar/Tur,2015,Kharif     ,Gujarat,229431.0,281835,36229449.21,75712.23,1.226785714,Kharif,Gujarat,Pigeon Pea,12.27
+Cotton(lint),2015,Kharif     ,Gujarat,2721598.0,7542431,429767540.2,898127.34,2.913333333,Kharif,Gujarat,Cotton,29.13
+Gram,2015,Rabi       ,Gujarat,114092.0,101143,18016267.72,37650.36,0.976875,Rabi,Gujarat,Chickpea,9.77
+Maize,2015,Kharif     ,Gujarat,297588.0,393828,46992121.08,98204.04,1.486818182,Kharif,Gujarat,Maize,14.87
+Maize,2015,Rabi       ,Gujarat,88311.0,201807,13945190.01,29142.63,2.075714286,Rabi,Gujarat,Maize,20.76
+Maize,2015,Summer     ,Gujarat,6022.0,12876,950934.02,1987.26,2.067272727,Summer,Gujarat,Maize,20.67
+Rapeseed &Mustard,2015,Rabi       ,Gujarat,190152.0,276213,30026902.32,62750.16,1.463333333,Rabi,Gujarat,Mustard,14.63
+Rice,2015,Kharif     ,Gujarat,741042.0,1584355,117017942.2,244543.86,1.895238095,Kharif,Gujarat,Rice,18.95
+Rice,2015,Summer     ,Gujarat,33140.0,107509,5233137.4,10936.2,3.201818182,Summer,Gujarat,Rice,32.02
+Soyabean,2015,Kharif     ,Gujarat,80354.0,61832,12688700.14,26516.82,0.732222222,Kharif,Gujarat,Soybean,7.32
+Wheat,2015,Rabi       ,Gujarat,857696.0,2315849,135438775.4,283039.68,2.6759375,Rabi,Gujarat,Wheat,26.76
+Arhar/Tur,2015,Kharif     ,Haryana,4400.0,5000,694804.0,1452.0,1.127272727,Kharif,Haryana,Pigeon Pea,11.27
+Cotton(lint),2015,Kharif     ,Haryana,615000.0,995000,97114650.0,202950.0,1.739285714,Kharif,Haryana,Cotton,17.39
+Gram,2015,Rabi       ,Haryana,42000.0,26000,6632220.0,13860.0,0.7025,Rabi,Haryana,Chickpea,7.02
+Maize,2015,Kharif     ,Haryana,5800.0,17900,915878.0,1914.0,2.93,Kharif,Haryana,Maize,29.3
+Rapeseed &Mustard,2015,Rabi       ,Haryana,509000.0,820000,80376190.0,167970.0,1.64,Rabi,Haryana,Mustard,16.4
+Rice,2015,Kharif     ,Haryana,1353000.0,4142000,213652230.0,446490.0,2.963,Kharif,Haryana,Rice,29.63
+Wheat,2015,Rabi       ,Haryana,2576000.0,11350000,406776160.0,850080.0,4.252857143,Rabi,Haryana,Wheat,42.53
+Arhar/Tur,2015,Kharif     ,Himachal Pradesh,45.0,15,7105.95,14.85,0.32,Kharif,Himachal Pradesh,Pigeon Pea,3.2
+Gram,2015,Rabi       ,Himachal Pradesh,358.0,354,56531.78,118.14,0.842222222,Rabi,Himachal Pradesh,Chickpea,8.42
+Maize,2015,Kharif     ,Himachal Pradesh,280811.0,708527,44342865.01,92667.63,2.868333333,Kharif,Himachal Pradesh,Maize,28.68
+Rapeseed &Mustard,2015,Rabi       ,Himachal Pradesh,8326.0,4405,1314758.66,2747.58,0.455454545,Rabi,Himachal Pradesh,Mustard,4.55
+Rice,2015,Kharif     ,Himachal Pradesh,71614.0,114670,11308566.74,23632.62,1.612727273,Kharif,Himachal Pradesh,Rice,16.13
+Soyabean,2015,Kharif     ,Himachal Pradesh,554.0,925,87482.14,182.82,1.657142857,Kharif,Himachal Pradesh,Soybean,16.57
+Wheat,2015,Rabi       ,Himachal Pradesh,342675.0,602287,54111809.25,113082.75,1.605,Rabi,Himachal Pradesh,Wheat,16.05
+Arhar/Tur,2015,Kharif     ,Madhya Pradesh,581000.0,643987,91745710.0,191730.0,0.976326531,Kharif,Madhya Pradesh,Pigeon Pea,9.76
+Cotton(lint),2015,Kharif     ,Madhya Pradesh,562000.0,714000,88745420.0,185460.0,1.224545455,Kharif,Madhya Pradesh,Cotton,12.25
+Gram,2015,Rabi       ,Madhya Pradesh,3018000.0,3364000,476572380.0,995940.0,1.092156863,Rabi,Madhya Pradesh,Chickpea,10.92
+Maize,2015,Kharif     ,Madhya Pradesh,1100000.0,3138000,173701000.0,363000.0,2.075416667,Kharif,Madhya Pradesh,Maize,20.75
+Rapeseed &Mustard,2015,Rabi       ,Madhya Pradesh,621000.0,667000,98062110.0,204930.0,0.935238095,Rabi,Madhya Pradesh,Mustard,9.35
+Rice,2015,Kharif     ,Madhya Pradesh,2027000.0,3546790,320083570.0,668910.0,1.701904762,Kharif,Madhya Pradesh,Rice,17.02
+Soyabean,2015,Kharif     ,Madhya Pradesh,5910000.0,4450000,933248100.0,1950300.0,0.812653061,Kharif,Madhya Pradesh,Soybean,8.13
+Wheat,2015,Rabi       ,Madhya Pradesh,5914000.0,18408000,933879740.0,1951620.0,2.961372549,Rabi,Madhya Pradesh,Wheat,29.61
+Arhar/Tur,2015,Kharif     ,Maharashtra,1236900.0,444200,195318879.0,408177.0,0.341470588,Kharif,Maharashtra,Pigeon Pea,3.41
+Cotton(lint),2015,Kharif     ,Maharashtra,4207200.0,3913930,664358952.0,1388376.0,0.8904,Kharif,Maharashtra,Cotton,8.9
+Gram,2015,Rabi       ,Maharashtra,1442020.0,776680,227709378.2,475866.6,0.561515152,Rabi,Maharashtra,Chickpea,5.62
+Maize,2015,Kharif     ,Maharashtra,789100.0,1159800,124606781.0,260403.0,1.200833333,Kharif,Maharashtra,Maize,12.01
+Maize,2015,Rabi       ,Maharashtra,248690.0,460920,39270637.9,82067.7,1.55962963,Rabi,Maharashtra,Maize,15.6
+Maize,2015,Summer     ,Maharashtra,29100.0,39150,4595181.0,9603.0,1.352608696,Summer,Maharashtra,Maize,13.53
+Rice,2015,Kharif     ,Maharashtra,1471400.0,2517100,232348774.0,485562.0,1.334583333,Kharif,Maharashtra,Rice,13.35
+Rice,2015,Summer     ,Maharashtra,31400.0,76000,4958374.0,10362.0,2.538888889,Summer,Maharashtra,Rice,25.39
+Soyabean,2015,Kharif     ,Maharashtra,3702000.0,1794590,584582820.0,1221660.0,0.668928571,Kharif,Maharashtra,Soybean,6.69
+Wheat,2015,Rabi       ,Maharashtra,910854.0,981351,143832955.1,300581.82,1.0278125,Rabi,Maharashtra,Wheat,10.28
+Arhar/Tur,2015,Kharif     ,Manipur,533.0,581,84166.03,175.89,1.088888889,Kharif,Manipur,Pigeon Pea,10.89
+Gram,2015,Rabi       ,Manipur,768.0,713,121274.88,253.44,0.926666667,Rabi,Manipur,Chickpea,9.27
+Maize,2015,Kharif     ,Manipur,19720.0,44380,3113985.2,6507.6,2.287777778,Kharif,Manipur,Maize,22.88
+Maize,2015,Rabi       ,Manipur,7000.0,17180,1105370.0,2310.0,2.462222222,Rabi,Manipur,Maize,24.62
+Rapeseed &Mustard,2015,Rabi       ,Manipur,29000.0,24520,4579390.0,9570.0,0.846666667,Rabi,Manipur,Mustard,8.47
+Rice,2015,Kharif     ,Manipur,237000.0,508140,37424670.0,78210.0,1.876666667,Kharif,Manipur,Rice,18.77
+Soyabean,2015,Kharif     ,Manipur,5105.0,4283,806130.55,1684.65,0.835555556,Kharif,Manipur,Soybean,8.36
+Wheat,2015,Rabi       ,Manipur,2250.0,5620,355297.5,742.5,2.503333333,Rabi,Manipur,Wheat,25.03
+Arhar/Tur,2015,Kharif     ,Mizoram,268.0,250,42319.88,88.44,1.038333333,Kharif,Mizoram,Pigeon Pea,10.38
+Cotton(lint),2015,Kharif     ,Mizoram,176.0,77,27792.16,58.08,0.612,Kharif,Mizoram,Cotton,6.12
+Maize,2015,Kharif     ,Mizoram,5672.0,9868,895665.52,1871.76,1.94625,Kharif,Mizoram,Maize,19.46
+Maize,2015,Rabi       ,Mizoram,205.0,427,32371.55,67.65,2.57,Rabi,Mizoram,Maize,25.7
+Rapeseed &Mustard,2015,Rabi       ,Mizoram,743.0,694,117327.13,245.19,0.86625,Rabi,Mizoram,Mustard,8.66
+Rice,2015,Autumn     ,Mizoram,19851.0,24343,3134671.41,6550.83,1.22375,Autumn,Mizoram,Rice,12.24
+Rice,2015,Kharif     ,Mizoram,16804.0,36471,2653519.64,5545.32,2.16,Kharif,Mizoram,Rice,21.6
+Rice,2015,Rabi       ,Mizoram,498.0,1275,78639.18,164.34,2.515,Rabi,Mizoram,Rice,25.15
+Soyabean,2015,Kharif     ,Mizoram,1048.0,1613,165489.68,345.84,1.43625,Kharif,Mizoram,Soybean,14.36
+Arhar/Tur,2015,Kharif     ,Nagaland,3050.0,2750,481625.5,1006.5,0.887272727,Kharif,Nagaland,Pigeon Pea,8.87
+Cotton(lint),2015,Kharif     ,Nagaland,130.0,80,20528.3,42.9,0.615,Kharif,Nagaland,Cotton,6.15
+Gram,2015,Rabi       ,Nagaland,770.0,650,121590.7,254.1,0.821818182,Rabi,Nagaland,Chickpea,8.22
+Maize,2015,Kharif     ,Nagaland,63640.0,125920,10049392.4,21001.2,1.978181818,Kharif,Nagaland,Maize,19.78
+Maize,2015,Rabi       ,Nagaland,5270.0,10440,832185.7,1739.1,1.981666667,Rabi,Nagaland,Maize,19.82
+Rapeseed &Mustard,2015,Rabi       ,Nagaland,27540.0,27840,4348841.4,9088.2,1.01,Rabi,Nagaland,Mustard,10.1
+Rice,2015,Kharif     ,Nagaland,176790.0,427240,27916908.9,58340.7,2.41,Kharif,Nagaland,Rice,24.1
+Rice,2015,Rabi       ,Nagaland,4520.0,12220,713753.2,1491.6,2.703333333,Rabi,Nagaland,Rice,27.03
+Soyabean,2015,Kharif     ,Nagaland,24860.0,31170,3925642.6,8203.8,1.238181818,Kharif,Nagaland,Soybean,12.38
+Wheat,2015,Rabi       ,Nagaland,3250.0,5950,513207.5,1072.5,1.828888889,Rabi,Nagaland,Wheat,18.29
+Arhar/Tur,2015,Kharif     ,Punjab,2600.0,2630,410566.0,858.0,1.00625,Kharif,Punjab,Pigeon Pea,10.06
+Cotton(lint),2015,Kharif     ,Punjab,339000.0,393000,53531490.0,111870.0,1.264444444,Kharif,Punjab,Cotton,12.64
+Gram,2015,Rabi       ,Punjab,1700.0,2180,268447.0,561.0,1.2575,Rabi,Punjab,Chickpea,12.58
+Maize,2015,Kharif     ,Punjab,115000.0,424000,18159650.0,37950.0,3.759230769,Kharif,Punjab,Maize,37.59
+Rapeseed &Mustard,2015,Rabi       ,Punjab,31000.0,41800,4895210.0,10230.0,1.329411765,Rabi,Punjab,Mustard,13.29
+Rice,2015,Kharif     ,Punjab,2975000.0,11823000,469782250.0,981750.0,3.923181818,Kharif,Punjab,Rice,39.23
+Wheat,2015,Rabi       ,Punjab,3508000.0,16077000,553948280.0,1157640.0,4.552272727,Rabi,Punjab,Wheat,45.52
+Arhar/Tur,2015,Kharif     ,Telangana,247514.0,103903,39084935.74,81679.62,0.496666667,Kharif,Telangana,Pigeon Pea,4.97
+Arhar/Tur,2015,Rabi       ,Telangana,1415.0,937,223442.65,466.95,0.5225,Rabi,Telangana,Pigeon Pea,5.22
+Cotton(lint),2015,Kharif     ,Telangana,1773256.0,3733072,280014855.0,585174.48,1.973333333,Kharif,Telangana,Cotton,19.73
+Gram,2015,Rabi       ,Telangana,69846.0,50357,11029381.86,23049.18,0.917777778,Rabi,Telangana,Chickpea,9.18
+Maize,2015,Kharif     ,Telangana,454308.0,1161260,71739776.28,149921.64,2.983333333,Kharif,Telangana,Maize,29.83
+Maize,2015,Rabi       ,Telangana,118486.0,589814,18710124.26,39100.38,4.658888889,Rabi,Telangana,Maize,46.59
+Rapeseed &Mustard,2015,Rabi       ,Telangana,1365.0,1665,215547.15,450.45,1.023333333,Rabi,Telangana,Mustard,10.23
+Rice,2015,Kharif     ,Telangana,748713.0,2197030,118229269.8,247075.29,2.822222222,Kharif,Telangana,Rice,28.22
+Rice,2015,Rabi       ,Telangana,297475.0,850259,46974277.25,98166.75,2.785555556,Rabi,Telangana,Rice,27.86
+Soyabean,2015,Kharif     ,Telangana,242802.0,251597,38340863.82,80124.66,1.063333333,Kharif,Telangana,Soybean,10.63
+Soyabean,2015,Rabi       ,Telangana,394.0,420,62216.54,130.02,1.055,Rabi,Telangana,Soybean,10.55
+Wheat,2015,Rabi       ,Telangana,4952.0,16902,781970.32,1634.16,2.9475,Rabi,Telangana,Wheat,29.48
+Arhar/Tur,2015,Kharif     ,Tripura,4200.0,2885,663222.0,1386.0,0.6925,Kharif,Tripura,Pigeon Pea,6.92
+Cotton(lint),2015,Kharif     ,Tripura,904.0,1365,142750.64,298.32,1.49125,Kharif,Tripura,Cotton,14.91
+Gram,2015,Rabi       ,Tripura,250.0,195,39477.5,82.5,0.78625,Rabi,Tripura,Chickpea,7.86
+Maize,2015,Kharif     ,Tripura,7334.0,10101,1158111.94,2420.22,1.385,Kharif,Tripura,Maize,13.85
+Maize,2015,Rabi       ,Tripura,1412.0,2076,222968.92,465.96,1.4625,Rabi,Tripura,Maize,14.62
+Rapeseed &Mustard,2015,Rabi       ,Tripura,6418.0,5166,1013466.38,2117.94,0.8,Rabi,Tripura,Mustard,8.0
+Rice,2015,Kharif     ,Tripura,199818.0,575826,31553260.38,65939.94,2.895,Kharif,Tripura,Rice,28.95
+Rice,2015,Summer     ,Tripura,69975.0,219022,11049752.25,23091.75,3.04625,Summer,Tripura,Rice,30.46
+Soyabean,2015,Kharif     ,Tripura,268.0,234,42319.88,88.44,0.87625,Kharif,Tripura,Soybean,8.76
+Wheat,2015,Rabi       ,Tripura,182.0,407,28739.62,60.06,2.221428571,Rabi,Tripura,Wheat,22.21
+Arhar/Tur,2015,Kharif     ,Uttar Pradesh,264746.0,182359,41806040.86,87366.18,0.721666667,Kharif,Uttar Pradesh,Pigeon Pea,7.22
+Cotton(lint),2015,Kharif     ,Uttar Pradesh,7688.0,2658,1214012.08,2537.04,0.307692308,Kharif,Uttar Pradesh,Cotton,3.08
+Gram,2015,Rabi       ,Uttar Pradesh,267629.0,163409,42261295.39,88317.57,0.708461538,Rabi,Uttar Pradesh,Chickpea,7.08
+Maize,2015,Kharif     ,Uttar Pradesh,605036.0,1118656,95541234.76,199661.88,1.640133333,Kharif,Uttar Pradesh,Maize,16.4
+Maize,2015,Rabi       ,Uttar Pradesh,10620.0,23341,1677004.2,3504.6,2.162391304,Rabi,Uttar Pradesh,Maize,21.62
+Maize,2015,Summer     ,Uttar Pradesh,87544.0,161869,13824073.04,28889.52,1.851754386,Summer,Uttar Pradesh,Maize,18.52
+Rapeseed &Mustard,2015,Rabi       ,Uttar Pradesh,593351.0,602616,93696056.41,195805.83,0.8876,Rabi,Uttar Pradesh,Mustard,8.88
+Rice,2015,Kharif     ,Uttar Pradesh,5837445.0,12434053,921790939.9,1926356.85,2.096133333,Kharif,Uttar Pradesh,Rice,20.96
+Rice,2015,Summer     ,Uttar Pradesh,24595.0,67107,3883796.45,8116.35,2.295,Summer,Uttar Pradesh,Rice,22.95
+Soyabean,2015,Kharif     ,Uttar Pradesh,35542.0,6221,5612437.22,11728.86,0.1775,Kharif,Uttar Pradesh,Soybean,1.78
+Wheat,2015,Rabi       ,Uttar Pradesh,9644838.0,26874361,1523016369.0,3182796.54,2.768,Rabi,Uttar Pradesh,Wheat,27.68
+Arhar/Tur,2015,Kharif     ,Uttarakhand,3334.0,2740,526471.94,1100.22,0.750769231,Kharif,Uttarakhand,Pigeon Pea,7.51
+Gram,2015,Rabi       ,Uttarakhand,646.0,540,102009.86,213.18,0.794,Rabi,Uttarakhand,Chickpea,7.94
+Maize,2015,Kharif     ,Uttarakhand,22123.0,38135,3493442.93,7300.59,1.593076923,Kharif,Uttarakhand,Maize,15.93
+Maize,2015,Summer     ,Uttarakhand,43.0,73,6790.13,14.19,1.32,Summer,Uttarakhand,Maize,13.2
+Rapeseed &Mustard,2015,Rabi       ,Uttarakhand,12275.0,11611,1938345.25,4050.75,0.71,Rabi,Uttarakhand,Mustard,7.1
+Rice,2015,Kharif     ,Uttarakhand,252163.0,591755,39819059.33,83213.79,1.795384615,Kharif,Uttarakhand,Rice,17.95
+Rice,2015,Summer     ,Uttarakhand,13043.0,50137,2059620.13,4304.19,3.81,Summer,Uttarakhand,Rice,38.1
+Soyabean,2015,Kharif     ,Uttarakhand,11940.0,15950,1885445.4,3940.2,0.994615385,Kharif,Uttarakhand,Soybean,9.95
+Wheat,2015,Rabi       ,Uttarakhand,342650.0,790370,54107861.5,113074.5,1.675384615,Rabi,Uttarakhand,Wheat,16.75
+Arhar/Tur,2015,Rabi       ,Jharkhand,26938.0,31910,4253779.58,8889.54,1.520909091,Rabi,Jharkhand,Pigeon Pea,15.21
+Gram,2015,Rabi       ,Jharkhand,36163.0,30442,5710499.33,11933.79,0.88,Rabi,Jharkhand,Chickpea,8.8
+Maize,2015,Autumn     ,Jharkhand,118741.0,115121,18750391.31,39184.53,1.133333333,Autumn,Jharkhand,Maize,11.33
+Rapeseed &Mustard,2015,Rabi       ,Jharkhand,37130.0,31636,5863198.3,12252.9,0.920454545,Rabi,Jharkhand,Mustard,9.2
+Rice,2015,Autumn     ,Jharkhand,145866.0,88110,23033700.06,48135.78,0.606956522,Autumn,Jharkhand,Rice,6.07
+Rice,2015,Winter     ,Jharkhand,1016623.0,674135,160534937.9,335485.59,0.6625,Winter,Jharkhand,Rice,6.62
+Wheat,2015,Rabi       ,Jharkhand,71027.0,113701,11215873.57,23438.91,1.456666667,Rabi,Jharkhand,Wheat,14.57
+Arhar/Tur,2015,Rabi       ,West Bengal,2837.0,2480,447990.67,936.21,0.842727273,Rabi,West Bengal,Pigeon Pea,8.43
+Cotton(lint),2015,Kharif     ,West Bengal,451.0,1326,71217.41,148.83,2.94,Kharif,West Bengal,Cotton,29.4
+Gram,2015,Rabi       ,West Bengal,30792.0,24564,4862364.72,10161.36,0.9,Rabi,West Bengal,Chickpea,9.0
+Maize,2015,Autumn     ,West Bengal,45635.0,122780,7206222.85,15059.55,2.642307692,Autumn,West Bengal,Maize,26.42
+Maize,2015,Rabi       ,West Bengal,52130.0,284572,8231848.3,17202.9,3.6,Rabi,West Bengal,Maize,36.0
+Maize,2015,Summer     ,West Bengal,55352.0,255082,8740634.32,18266.16,3.279444444,Summer,West Bengal,Maize,32.79
+Rapeseed &Mustard,2015,Rabi       ,West Bengal,457832.0,490219,72296251.12,151084.56,0.887222222,Rabi,West Bengal,Mustard,8.87
+Rice,2015,Autumn     ,West Bengal,235970.0,612966,37262022.7,77870.1,2.48,Autumn,West Bengal,Rice,24.8
+Rice,2015,Summer     ,West Bengal,1310585.0,4424392,206954477.4,432493.05,3.155,Summer,West Bengal,Rice,31.55
+Rice,2015,Winter     ,West Bengal,3977400.0,10910896,628071234.0,1312542.0,2.670555556,Winter,West Bengal,Rice,26.71
+Soyabean,2015,Kharif     ,West Bengal,600.0,436,94746.0,198.0,0.62,Kharif,West Bengal,Soybean,6.2
+Wheat,2015,Rabi       ,West Bengal,339851.0,788503,53665871.41,112150.83,2.191111111,Rabi,West Bengal,Wheat,21.91
+Arhar/Tur,2016,Kharif     ,Arunachal Pradesh,790.0,643,121067.5,276.5,0.761428571,Kharif,Arunachal Pradesh,Pigeon Pea,7.61
+Maize,2016,Kharif     ,Arunachal Pradesh,50300.0,75450,7708475.0,17605.0,1.584,Kharif,Arunachal Pradesh,Maize,15.84
+Rapeseed &Mustard,2016,Rabi       ,Arunachal Pradesh,27986.0,28514,4288854.5,9795.1,1.233157895,Rabi,Arunachal Pradesh,Mustard,12.33
+Rice,2016,Kharif     ,Arunachal Pradesh,131000.0,220000,20075750.0,45850.0,1.606,Kharif,Arunachal Pradesh,Rice,16.06
+Soyabean,2016,Kharif     ,Arunachal Pradesh,3098.0,4398,474768.5,1084.3,2.085263158,Kharif,Arunachal Pradesh,Soybean,20.85
+Wheat,2016,Rabi       ,Arunachal Pradesh,3910.0,7700,599207.5,1368.5,2.105,Rabi,Arunachal Pradesh,Wheat,21.05
+Arhar/Tur,2016,Kharif     ,Bihar,20980.0,33173,3215185.0,7343.0,1.667714286,Kharif,Bihar,Pigeon Pea,16.68
+Gram,2016,Rabi       ,Bihar,59364.0,66502,9097533.0,20777.4,1.098,Rabi,Bihar,Chickpea,10.98
+Maize,2016,Autumn     ,Bihar,241450.0,624300,37002212.5,84507.5,2.579459459,Autumn,Bihar,Maize,25.79
+Maize,2016,Rabi       ,Bihar,284883.0,2131513,43658319.75,99709.05,6.058181818,Rabi,Bihar,Maize,60.58
+Maize,2016,Summer     ,Bihar,194577.0,1089887,29818925.25,68101.95,4.561666667,Summer,Bihar,Maize,45.62
+Rapeseed &Mustard,2016,Rabi       ,Bihar,82770.0,97684,12684502.5,28969.5,1.115263158,Rabi,Bihar,Mustard,11.15
+Rice,2016,Autumn     ,Bihar,556827.0,949371,85333737.75,194889.45,1.736153846,Autumn,Bihar,Rice,17.36
+Rice,2016,Summer     ,Bihar,84323.0,224329,12922499.75,29513.05,2.493333333,Summer,Bihar,Rice,24.93
+Rice,2016,Winter     ,Bihar,2698627.0,7065073,413564587.8,944519.45,2.571052632,Winter,Bihar,Rice,25.71
+Wheat,2016,Rabi       ,Bihar,2105811.0,5985841,322715535.8,737033.85,2.781315789,Rabi,Bihar,Wheat,27.81
+Arhar/Tur,2016,Kharif     ,Chhattisgarh,63505.0,39056,9732141.25,22226.75,0.592962963,Kharif,Chhattisgarh,Pigeon Pea,5.93
+Cotton(lint),2016,Whole Year ,Chhattisgarh,79.0,147,12106.75,27.65,2.162,Whole Year,Chhattisgarh,Cotton,21.62
+Gram,2016,Rabi       ,Chhattisgarh,290655.0,338322,44542878.75,101729.25,1.172,Rabi,Chhattisgarh,Chickpea,11.72
+Maize,2016,Kharif     ,Chhattisgarh,120547.0,309324,18473827.75,42191.45,2.348518519,Kharif,Chhattisgarh,Maize,23.49
+Rapeseed &Mustard,2016,Rabi       ,Chhattisgarh,42918.0,18433,6577183.5,15021.3,0.458148148,Rabi,Chhattisgarh,Mustard,4.58
+Rice,2016,Kharif     ,Chhattisgarh,4052587.0,8793273,621058957.8,1418405.45,2.076666667,Kharif,Chhattisgarh,Rice,20.77
+Soyabean,2016,Kharif     ,Chhattisgarh,96241.0,76127,14748933.25,33684.35,1.375333333,Kharif,Chhattisgarh,Soybean,13.75
+Wheat,2016,Rabi       ,Chhattisgarh,102114.0,151078,15648970.5,35739.9,1.660769231,Rabi,Chhattisgarh,Wheat,16.61
+Arhar/Tur,2016,Kharif     ,Gujarat,348245.0,394108,53368546.25,121885.75,1.145454545,Kharif,Gujarat,Pigeon Pea,11.45
+Cotton(lint),2016,Kharif     ,Gujarat,2390944.0,5155549,366412168.0,836830.4,2.946333333,Kharif,Gujarat,Cotton,29.46
+Gram,2016,Rabi       ,Gujarat,164412.0,184887,25196139.0,57544.2,1.025454545,Rabi,Gujarat,Chickpea,10.25
+Maize,2016,Kharif     ,Gujarat,321379.0,539081,49251331.75,112482.65,1.789545455,Kharif,Gujarat,Maize,17.9
+Maize,2016,Rabi       ,Gujarat,117169.0,277521,17956149.25,41009.15,2.16,Rabi,Gujarat,Maize,21.6
+Maize,2016,Summer     ,Gujarat,11311.0,24059,1733410.75,3958.85,2.081428571,Summer,Gujarat,Maize,20.81
+Rapeseed &Mustard,2016,Rabi       ,Gujarat,200062.0,354388,30659501.5,70021.7,1.72375,Rabi,Gujarat,Mustard,17.24
+Rice,2016,Kharif     ,Gujarat,792207.0,1808275,121405722.8,277272.45,2.0745,Kharif,Gujarat,Rice,20.74
+Rice,2016,Summer     ,Gujarat,55403.0,180196,8490509.75,19391.05,3.133333333,Summer,Gujarat,Rice,31.33
+Soyabean,2016,Kharif     ,Gujarat,120222.0,105981,18424021.5,42077.7,0.940555556,Kharif,Gujarat,Soybean,9.41
+Wheat,2016,Rabi       ,Gujarat,999370.0,2757755,153153452.5,349779.5,2.7428125,Rabi,Gujarat,Wheat,27.43
+Arhar/Tur,2016,Kharif     ,Haryana,5600.0,4160,858200.0,1960.0,0.84,Kharif,Haryana,Pigeon Pea,8.4
+Cotton(lint),2016,Kharif     ,Haryana,571100.0,2046300,87521075.0,199885.0,3.212941176,Kharif,Haryana,Cotton,32.13
+Gram,2016,Rabi       ,Haryana,36900.0,43200,5654925.0,12915.0,1.24,Rabi,Haryana,Chickpea,12.4
+Maize,2016,Kharif     ,Haryana,6300.0,19500,965475.0,2205.0,3.132222222,Kharif,Haryana,Maize,31.32
+Rapeseed &Mustard,2016,Rabi       ,Haryana,504000.0,933100,77238000.0,176400.0,1.702857143,Rabi,Haryana,Mustard,17.03
+Rice,2016,Kharif     ,Haryana,1384700.0,4451000,212205275.0,484645.0,2.9505,Kharif,Haryana,Rice,29.5
+Wheat,2016,Rabi       ,Haryana,2542100.0,12310000,389576825.0,889735.0,4.744761905,Rabi,Haryana,Wheat,47.45
+Arhar/Tur,2016,Kharif     ,Himachal Pradesh,11.0,2,1685.75,3.85,0.37,Kharif,Himachal Pradesh,Pigeon Pea,3.7
+Cotton(lint),2016,Kharif     ,Himachal Pradesh,30.0,12,4597.5,10.5,0.37,Kharif,Himachal Pradesh,Cotton,3.7
+Gram,2016,Rabi       ,Himachal Pradesh,467.0,204,71567.75,163.45,0.35,Rabi,Himachal Pradesh,Chickpea,3.5
+Maize,2016,Kharif     ,Himachal Pradesh,262595.0,483441,40242683.75,91908.25,2.094166667,Kharif,Himachal Pradesh,Maize,20.94
+Rapeseed &Mustard,2016,Rabi       ,Himachal Pradesh,7129.0,1692,1092519.25,2495.15,0.3,Rabi,Himachal Pradesh,Mustard,3.0
+Rice,2016,Kharif     ,Himachal Pradesh,70855.0,103557,10858528.75,24799.25,1.559090909,Kharif,Himachal Pradesh,Rice,15.59
+Soyabean,2016,Kharif     ,Himachal Pradesh,512.0,915,78464.0,179.2,1.522857143,Kharif,Himachal Pradesh,Soybean,15.23
+Wheat,2016,Rabi       ,Himachal Pradesh,325910.0,331303,49945707.5,114068.5,1.0275,Rabi,Himachal Pradesh,Wheat,10.28
+Arhar/Tur,2016,Kharif     ,Madhya Pradesh,692000.0,871000,106049000.0,242200.0,1.214324324,Kharif,Madhya Pradesh,Pigeon Pea,12.14
+Cotton(lint),2016,Kharif     ,Madhya Pradesh,600000.0,947000,91950000.0,210000.0,1.417,Kharif,Madhya Pradesh,Cotton,14.17
+Gram,2016,Rabi       ,Madhya Pradesh,3223000.0,4546000,493924750.0,1128050.0,1.435098039,Rabi,Madhya Pradesh,Chickpea,14.35
+Maize,2016,Kharif     ,Madhya Pradesh,1264000.0,4300000,193708000.0,442400.0,2.479130435,Kharif,Madhya Pradesh,Maize,24.79
+Rapeseed &Mustard,2016,Rabi       ,Madhya Pradesh,711000.0,920987,108960750.0,248850.0,1.045294118,Rabi,Madhya Pradesh,Mustard,10.45
+Rice,2016,Kharif     ,Madhya Pradesh,2260000.0,5400540,346345000.0,791000.0,2.040294118,Kharif,Madhya Pradesh,Rice,20.4
+Soyabean,2016,Kharif     ,Madhya Pradesh,5402000.0,6650000,827856500.0,1890700.0,1.172222222,Kharif,Madhya Pradesh,Soybean,11.72
+Wheat,2016,Rabi       ,Madhya Pradesh,6423000.0,21916000,984324750.0,2248050.0,3.294509804,Rabi,Madhya Pradesh,Wheat,32.95
+Arhar/Tur,2016,Kharif     ,Maharashtra,1435643.0,2089252,220012289.8,502475.05,1.184411765,Kharif,Maharashtra,Pigeon Pea,11.84
+Cotton(lint),2016,Kharif     ,Maharashtra,4212480.0,10754986,645562560.0,1474368.0,2.6268,Kharif,Maharashtra,Cotton,26.27
+Gram,2016,Rabi       ,Maharashtra,1929130.0,1940925,295639172.5,675195.5,0.9825,Rabi,Maharashtra,Chickpea,9.83
+Maize,2016,Kharif     ,Maharashtra,658330.0,2136362,100889072.5,230415.5,2.413448276,Kharif,Maharashtra,Maize,24.13
+Maize,2016,Rabi       ,Maharashtra,344895.0,1084699,52855158.75,120713.25,2.637857143,Rabi,Maharashtra,Maize,26.38
+Maize,2016,Summer     ,Maharashtra,50200.0,107630,7693150.0,17570.0,1.8748,Summer,Maharashtra,Maize,18.75
+Rapeseed &Mustard,2016,Rabi       ,Maharashtra,9233.0,3317,1414957.25,3231.55,0.369615385,Rabi,Maharashtra,Mustard,3.7
+Rice,2016,Kharif     ,Maharashtra,1465730.0,3419021,224623122.5,513005.5,1.664444444,Kharif,Maharashtra,Rice,16.64
+Rice,2016,Summer     ,Maharashtra,69640.0,161900,10672330.0,24374.0,2.369166667,Summer,Maharashtra,Rice,23.69
+Soyabean,2016,Kharif     ,Maharashtra,3840840.0,4586715,588608730.0,1344294.0,1.27,Kharif,Maharashtra,Soybean,12.7
+Wheat,2016,Rabi       ,Maharashtra,1272006.0,2214012,194934919.5,445202.1,1.73483871,Rabi,Maharashtra,Wheat,17.35
+Arhar/Tur,2016,Kharif     ,Manipur,533.0,603,81682.25,186.55,1.128888889,Kharif,Manipur,Pigeon Pea,11.29
+Gram,2016,Rabi       ,Manipur,791.0,738,121220.75,276.85,0.93,Rabi,Manipur,Chickpea,9.3
+Maize,2016,Kharif     ,Manipur,19740.0,41800,3025155.0,6909.0,2.102222222,Kharif,Manipur,Maize,21.02
+Maize,2016,Rabi       ,Manipur,7060.0,17000,1081945.0,2471.0,2.412222222,Rabi,Manipur,Maize,24.12
+Rapeseed &Mustard,2016,Rabi       ,Manipur,29130.0,24900,4464172.5,10195.5,0.853333333,Rabi,Manipur,Mustard,8.53
+Rice,2016,Kharif     ,Manipur,244000.0,645600,37393000.0,85400.0,2.313333333,Kharif,Manipur,Rice,23.13
+Soyabean,2016,Kharif     ,Manipur,5100.0,4326,781575.0,1785.0,0.845555556,Kharif,Manipur,Soybean,8.46
+Wheat,2016,Rabi       ,Manipur,2250.0,5620,344812.5,787.5,2.503333333,Rabi,Manipur,Wheat,25.03
+Arhar/Tur,2016,Kharif     ,Mizoram,272.0,266,41684.0,95.2,1.191428571,Kharif,Mizoram,Pigeon Pea,11.91
+Arhar/Tur,2016,Rabi       ,Mizoram,46.0,41,7049.5,16.1,0.89,Rabi,Mizoram,Pigeon Pea,8.9
+Cotton(lint),2016,Kharif     ,Mizoram,71.0,24,10880.75,24.85,0.426666667,Kharif,Mizoram,Cotton,4.27
+Maize,2016,Kharif     ,Mizoram,5481.0,8443,839963.25,1918.35,1.665,Kharif,Mizoram,Maize,16.65
+Maize,2016,Rabi       ,Mizoram,298.0,468,45668.5,104.3,1.73,Rabi,Mizoram,Maize,17.3
+Rapeseed &Mustard,2016,Rabi       ,Mizoram,326.0,327,49959.5,114.1,0.91,Rabi,Mizoram,Mustard,9.1
+Rice,2016,Autumn     ,Mizoram,19602.0,23665,3004006.5,6860.7,1.21125,Autumn,Mizoram,Rice,12.11
+Rice,2016,Kharif     ,Mizoram,16862.0,36979,2584101.5,5901.7,2.2325,Kharif,Mizoram,Rice,22.32
+Rice,2016,Rabi       ,Mizoram,394.0,872,60380.5,137.9,2.21,Rabi,Mizoram,Rice,22.1
+Soyabean,2016,Kharif     ,Mizoram,1019.0,1604,156161.75,356.65,1.4825,Kharif,Mizoram,Soybean,14.82
+Arhar/Tur,2016,Kharif     ,Nagaland,3200.0,2890,490400.0,1120.0,0.901818182,Kharif,Nagaland,Pigeon Pea,9.02
+Cotton(lint),2016,Kharif     ,Nagaland,130.0,80,19922.5,45.5,0.615,Kharif,Nagaland,Cotton,6.15
+Gram,2016,Rabi       ,Nagaland,750.0,620,114937.5,262.5,0.818181818,Rabi,Nagaland,Chickpea,8.18
+Maize,2016,Kharif     ,Nagaland,63660.0,126040,9755895.0,22281.0,1.98,Kharif,Nagaland,Maize,19.8
+Maize,2016,Rabi       ,Nagaland,5300.0,10500,812225.0,1855.0,1.978333333,Rabi,Nagaland,Maize,19.78
+Rapeseed &Mustard,2016,Rabi       ,Nagaland,27400.0,27760,4199050.0,9590.0,1.012727273,Rabi,Nagaland,Mustard,10.13
+Rice,2016,Kharif     ,Nagaland,201860.0,491660,30935045.0,70651.0,2.391818182,Kharif,Nagaland,Rice,23.92
+Rice,2016,Rabi       ,Nagaland,4800.0,13400,735600.0,1680.0,2.79,Rabi,Nagaland,Rice,27.9
+Soyabean,2016,Kharif     ,Nagaland,24980.0,31410,3828185.0,8743.0,1.245454545,Kharif,Nagaland,Soybean,12.45
+Wheat,2016,Rabi       ,Nagaland,3380.0,6220,517985.0,1183.0,1.838888889,Rabi,Nagaland,Wheat,18.39
+Arhar/Tur,2016,Kharif     ,Punjab,5700.0,4900,873525.0,1995.0,0.902857143,Kharif,Punjab,Pigeon Pea,9.03
+Cotton(lint),2016,Kharif     ,Punjab,285000.0,1267000,43676250.0,99750.0,4.2325,Kharif,Punjab,Cotton,42.32
+Gram,2016,Rabi       ,Punjab,1600.0,2200,245200.0,560.0,1.404285714,Rabi,Punjab,Chickpea,14.04
+Maize,2016,Kharif     ,Punjab,116000.0,445000,17777000.0,40600.0,3.600769231,Kharif,Punjab,Maize,36.01
+Rapeseed &Mustard,2016,Rabi       ,Punjab,31700.0,44800,4858025.0,11095.0,1.461818182,Rabi,Punjab,Mustard,14.62
+Rice,2016,Kharif     ,Punjab,3046000.0,12638000,466799500.0,1066100.0,4.066818182,Kharif,Punjab,Rice,40.67
+Wheat,2016,Rabi       ,Punjab,3495000.0,17636000,535608750.0,1223250.0,4.975,Rabi,Punjab,Wheat,49.75
+Arhar/Tur,2016,Kharif     ,Telangana,386156.0,261118,59178407.0,135154.6,0.711,Kharif,Telangana,Pigeon Pea,7.11
+Arhar/Tur,2016,Rabi       ,Telangana,1289.0,1118,197539.25,451.15,0.728235294,Rabi,Telangana,Pigeon Pea,7.28
+Cotton(lint),2016,Kharif     ,Telangana,1408760.0,3444408,215892470.0,493066.0,2.445666667,Kharif,Telangana,Cotton,24.46
+Gram,2016,Rabi       ,Telangana,101431.0,131781,15544300.75,35500.85,1.324827586,Rabi,Telangana,Chickpea,13.25
+Maize,2016,Kharif     ,Telangana,636407.0,1756790,97529372.75,222742.45,3.304333333,Kharif,Telangana,Maize,33.04
+Maize,2016,Rabi       ,Telangana,165415.0,1125685,25349848.75,57895.25,6.661666667,Rabi,Telangana,Maize,66.62
+Rice,2016,Kharif     ,Telangana,889351.0,3028634,136293040.8,311272.85,3.229666667,Kharif,Telangana,Rice,32.3
+Rice,2016,Rabi       ,Telangana,939223.0,3570445,143935924.8,328728.05,3.585,Rabi,Telangana,Rice,35.85
+Soyabean,2016,Kharif     ,Telangana,276543.0,322395,42380214.75,96790.05,1.270714286,Kharif,Telangana,Soybean,12.71
+Soyabean,2016,Rabi       ,Telangana,33.0,32,5057.25,11.55,0.985,Rabi,Telangana,Soybean,9.85
+Wheat,2016,Rabi       ,Telangana,5409.0,7413,828929.25,1893.15,1.223571429,Rabi,Telangana,Wheat,12.24
+Arhar/Tur,2016,Kharif     ,Tripura,5350.0,3772,819887.5,1872.5,0.70875,Kharif,Tripura,Pigeon Pea,7.09
+Cotton(lint),2016,Kharif     ,Tripura,870.0,1358,133327.5,304.5,1.55125,Kharif,Tripura,Cotton,15.51
+Gram,2016,Rabi       ,Tripura,250.0,150,38312.5,87.5,0.60375,Rabi,Tripura,Chickpea,6.04
+Maize,2016,Kharif     ,Tripura,12196.0,16608,1869037.0,4268.6,1.38375,Kharif,Tripura,Maize,13.84
+Maize,2016,Rabi       ,Tripura,2500.0,3887,383125.0,875.0,1.56,Rabi,Tripura,Maize,15.6
+Rapeseed &Mustard,2016,Rabi       ,Tripura,7500.0,6188,1149375.0,2625.0,0.8175,Rabi,Tripura,Mustard,8.18
+Rice,2016,Autumn     ,Tripura,38136.0,101574,5844342.0,13347.6,2.5475,Autumn,Tripura,Rice,25.48
+Rice,2016,Kharif     ,Tripura,16843.0,18190,2581189.75,5895.05,1.05875,Kharif,Tripura,Rice,10.59
+Rice,2016,Summer     ,Tripura,71877.0,231509,11015150.25,25156.95,3.145,Summer,Tripura,Rice,31.45
+Rice,2016,Winter     ,Tripura,150250.0,463371,23025812.5,52587.5,3.05375,Winter,Tripura,Rice,30.54
+Soyabean,2016,Rabi       ,Tripura,300.0,264,45975.0,105.0,0.85875,Rabi,Tripura,Soybean,8.59
+Wheat,2016,Rabi       ,Tripura,200.0,460,30650.0,70.0,2.25625,Rabi,Tripura,Wheat,22.56
+Arhar/Tur,2016,Kharif     ,Uttar Pradesh,337711.0,362858,51754210.75,118198.85,1.052222222,Kharif,Uttar Pradesh,Pigeon Pea,10.52
+Cotton(lint),2016,Kharif     ,Uttar Pradesh,5635.0,2018,863563.75,1972.25,0.357272727,Kharif,Uttar Pradesh,Cotton,3.57
+Gram,2016,Rabi       ,Uttar Pradesh,561686.0,626294,86078379.5,196590.1,1.237164179,Rabi,Uttar Pradesh,Chickpea,12.37
+Maize,2016,Kharif     ,Uttar Pradesh,727231.0,1364579,111448150.8,254530.85,1.737808219,Kharif,Uttar Pradesh,Maize,17.38
+Maize,2016,Rabi       ,Uttar Pradesh,12320.0,34521,1888040.0,4312.0,2.64037037,Rabi,Uttar Pradesh,Maize,26.4
+Maize,2016,Summer     ,Uttar Pradesh,66929.0,125558,10256869.25,23425.15,1.884827586,Summer,Uttar Pradesh,Maize,18.85
+Rapeseed &Mustard,2016,Rabi       ,Uttar Pradesh,689174.0,857813,105615915.5,241210.9,1.165866667,Rabi,Uttar Pradesh,Mustard,11.66
+Rice,2016,Kharif     ,Uttar Pradesh,5965657.0,14396168,914236935.3,2087979.95,2.3668,Kharif,Uttar Pradesh,Rice,23.67
+Rice,2016,Summer     ,Uttar Pradesh,26051.0,74184,3992315.75,9117.85,2.484117647,Summer,Uttar Pradesh,Rice,24.84
+Soyabean,2016,Kharif     ,Uttar Pradesh,10520.0,7081,1612190.0,3682.0,0.692307692,Kharif,Uttar Pradesh,Soybean,6.92
+Wheat,2016,Rabi       ,Uttar Pradesh,9884913.0,34971381,1514862917.0,3459719.55,3.558666667,Rabi,Uttar Pradesh,Wheat,35.59
+Arhar/Tur,2016,Kharif     ,Uttarakhand,2488.0,2253,381286.0,870.8,0.722,Kharif,Uttarakhand,Pigeon Pea,7.22
+Gram,2016,Rabi       ,Uttarakhand,743.0,598,113864.75,260.05,0.687,Rabi,Uttarakhand,Chickpea,6.87
+Maize,2016,Kharif     ,Uttarakhand,21692.0,36649,3324299.0,7592.2,1.57,Kharif,Uttarakhand,Maize,15.7
+Maize,2016,Summer     ,Uttarakhand,90.0,133,13792.5,31.5,1.705,Summer,Uttarakhand,Maize,17.05
+Rapeseed &Mustard,2016,Rabi       ,Uttarakhand,13503.0,11534,2069334.75,4726.05,0.738461538,Rabi,Uttarakhand,Mustard,7.38
+Rice,2016,Kharif     ,Uttarakhand,251498.0,582720,38542068.5,88024.3,1.779230769,Kharif,Uttarakhand,Rice,17.79
+Rice,2016,Summer     ,Uttarakhand,14703.0,55577,2253234.75,5146.05,3.77,Summer,Uttarakhand,Rice,37.7
+Soyabean,2016,Kharif     ,Uttarakhand,11431.0,13612,1751800.75,4000.85,0.904166667,Kharif,Uttarakhand,Soybean,9.04
+Wheat,2016,Rabi       ,Uttarakhand,339572.0,891700,52039409.0,118850.2,1.962307692,Rabi,Uttarakhand,Wheat,19.62
+Arhar/Tur,2016,Rabi       ,Jharkhand,38099.0,79082,5838671.75,13334.65,1.691363636,Rabi,Jharkhand,Pigeon Pea,16.91
+Gram,2016,Rabi       ,Jharkhand,52054.0,58317,7977275.5,18218.9,1.09625,Rabi,Jharkhand,Chickpea,10.96
+Maize,2016,Autumn     ,Jharkhand,124673.0,270738,19106137.25,43635.55,2.102608696,Autumn,Jharkhand,Maize,21.03
+Rapeseed &Mustard,2016,Rabi       ,Jharkhand,64371.0,60199,9864855.75,22529.85,0.967826087,Rabi,Jharkhand,Mustard,9.68
+Rice,2016,Autumn     ,Jharkhand,137925.0,154026,21137006.25,48273.75,0.912,Autumn,Jharkhand,Rice,9.12
+Rice,2016,Winter     ,Jharkhand,1204133.0,2621003,184533382.3,421446.55,2.251666667,Winter,Jharkhand,Rice,22.52
+Wheat,2016,Rabi       ,Jharkhand,112109.0,226854,17180704.25,39238.15,2.145416667,Rabi,Jharkhand,Wheat,21.45
+Arhar/Tur,2016,Rabi       ,West Bengal,2962.0,3700,453926.5,1036.7,1.272857143,Rabi,West Bengal,Pigeon Pea,12.73
+Cotton(lint),2016,Kharif     ,West Bengal,275.0,872,42143.75,96.25,3.17,Kharif,West Bengal,Cotton,31.7
+Gram,2016,Rabi       ,West Bengal,28122.0,28498,4309696.5,9842.7,1.035,Rabi,West Bengal,Chickpea,10.35
+Maize,2016,Autumn     ,West Bengal,46431.0,124996,7115550.75,16250.85,2.783333333,Autumn,West Bengal,Maize,27.83
+Maize,2016,Rabi       ,West Bengal,56211.0,317798,8614335.75,19673.85,3.726666667,Rabi,West Bengal,Maize,37.27
+Maize,2016,Summer     ,West Bengal,60813.0,310486,9319592.25,21284.55,3.493333333,Summer,West Bengal,Maize,34.93
+Rapeseed &Mustard,2016,Rabi       ,West Bengal,459105.0,494671,70357841.25,160686.75,0.867727273,Rabi,West Bengal,Mustard,8.68
+Rice,2016,Autumn     ,West Bengal,247978.0,642310,38002628.5,86792.3,2.493809524,Autumn,West Bengal,Rice,24.94
+Rice,2016,Summer     ,West Bengal,1185381.0,4005685,181659638.3,414883.35,3.244285714,Summer,West Bengal,Rice,32.44
+Rice,2016,Winter     ,West Bengal,3963495.0,10996579,607405608.8,1387223.25,2.691363636,Winter,West Bengal,Rice,26.91
+Soyabean,2016,Kharif     ,West Bengal,605.0,443,92716.25,211.75,0.6275,Kharif,West Bengal,Soybean,6.28
+Wheat,2016,Rabi       ,West Bengal,321621.0,862712,49288418.25,112567.35,2.394545455,Rabi,West Bengal,Wheat,23.95
+Gram,2015,Rabi       ,Delhi,25.0,53,3947.75,8.25,2.12,Rabi,Delhi,Chickpea,21.2
+Maize,2015,Kharif     ,Delhi,34.0,174,5368.94,11.22,5.12,Kharif,Delhi,Maize,51.2
+Rice,2015,Kharif     ,Delhi,5884.0,16837,929142.44,1941.72,2.86,Kharif,Delhi,Rice,28.6
+Wheat,2015,Rabi       ,Delhi,19050.0,83419,3008185.5,6286.5,4.38,Rabi,Delhi,Wheat,43.8
+Cotton(lint),2015,Kharif     ,Jammu and Kashmir,2.0,1,315.82,0.66,0.5,Kharif,Jammu and Kashmir,Cotton,5.0
+Maize,2015,Kharif     ,Jammu and Kashmir,293858.0,523609,46403116.78,96973.14,1.5905,Kharif,Jammu and Kashmir,Maize,15.9
+Rapeseed &Mustard,2015,Rabi       ,Jammu and Kashmir,50594.0,31026,7989298.54,16696.02,0.583,Rabi,Jammu and Kashmir,Mustard,5.83
+Rice,2015,Kharif     ,Jammu and Kashmir,304503.0,646362,48084068.73,100485.99,2.05,Kharif,Jammu and Kashmir,Rice,20.5
+Wheat,2015,Rabi       ,Jammu and Kashmir,281870.0,544889,44510091.7,93017.1,1.332857143,Rabi,Jammu and Kashmir,Wheat,13.33
+Gram,2016,Rabi       ,Delhi,25.0,53,3831.25,8.75,2.12,Rabi,Delhi,Chickpea,21.2
+Maize,2016,Kharif     ,Delhi,34.0,174,5210.5,11.9,5.12,Kharif,Delhi,Maize,51.2
+Rice,2016,Kharif     ,Delhi,5973.0,17260,915362.25,2090.55,2.89,Kharif,Delhi,Rice,28.9
+Wheat,2016,Rabi       ,Delhi,19622.0,87182,3007071.5,6867.7,4.44,Rabi,Delhi,Wheat,44.4
+Cotton(lint),2016,Kharif     ,Jammu and Kashmir,4.0,2,613.0,1.4,0.5,Kharif,Jammu and Kashmir,Cotton,5.0
+Maize,2016,Kharif     ,Jammu and Kashmir,295174.0,541120,45235415.5,103310.9,1.6325,Kharif,Jammu and Kashmir,Maize,16.32
+Rapeseed &Mustard,2016,Rabi       ,Jammu and Kashmir,47611.0,25025,7296385.75,16663.85,0.605263158,Rabi,Jammu and Kashmir,Mustard,6.05
+Rice,2016,Kharif     ,Jammu and Kashmir,283443.0,572213,43437639.75,99205.05,2.0255,Kharif,Jammu and Kashmir,Rice,20.26
+Wheat,2016,Rabi       ,Jammu and Kashmir,290301.0,548542,44488628.25,101605.35,1.416428571,Rabi,Jammu and Kashmir,Wheat,14.16
+Maize,2015,Kharif     ,Sikkim,38955.0,68310,6151384.05,12855.15,1.72,Kharif,Sikkim,Maize,17.2
+Rapeseed &Mustard,2015,Rabi       ,Sikkim,3658.0,3120,577634.78,1207.14,0.8275,Rabi,Sikkim,Mustard,8.28
+Rice,2015,Kharif     ,Sikkim,10669.0,19687,1684741.79,3520.77,1.7925,Kharif,Sikkim,Rice,17.92
+Soyabean,2015,Kharif     ,Sikkim,3278.0,3190,517628.98,1081.74,0.9475,Kharif,Sikkim,Soybean,9.48
+Wheat,2015,Rabi       ,Sikkim,323.0,346,51004.93,106.59,1.0375,Rabi,Sikkim,Wheat,10.38
+Maize,2016,Kharif     ,Sikkim,38498.0,67992,5899818.5,13474.3,1.73,Kharif,Sikkim,Maize,17.3
+Rapeseed &Mustard,2016,Rabi       ,Sikkim,3553.0,3111,544497.25,1243.55,0.8475,Rabi,Sikkim,Mustard,8.48
+Rice,2016,Kharif     ,Sikkim,10481.0,19453,1606213.25,3668.35,1.8075,Kharif,Sikkim,Rice,18.08
+Soyabean,2016,Kharif     ,Sikkim,3175.0,3094,486568.75,1111.25,0.9525,Kharif,Sikkim,Soybean,9.52
+Wheat,2016,Rabi       ,Sikkim,265.0,286,40611.25,92.75,1.046666667,Rabi,Sikkim,Wheat,10.47
+Maize,2015,Kharif     ,Arunachal Pradesh,48800.0,75226,7706008.0,16104.0,1.687,Kharif,Arunachal Pradesh,Maize,16.87
+Rice,2015,Kharif     ,Arunachal Pradesh,128800.0,204001,20338808.0,42504.0,2.0875,Kharif,Arunachal Pradesh,Rice,20.88
+Wheat,2015,Rabi       ,Arunachal Pradesh,3910.0,7700,617428.1,1290.3,2.105,Rabi,Arunachal Pradesh,Wheat,21.05
+Maize,2015,Autumn     ,Odisha,52843.0,103999,8344438.13,17438.19,1.629130435,Autumn,Odisha,Maize,16.29
+Maize,2015,Summer     ,Odisha,2489.0,6521,393037.99,821.37,1.936111111,Summer,Odisha,Maize,19.36
+Maize,2015,Winter     ,Odisha,255.0,458,40267.05,84.15,2.528,Winter,Odisha,Maize,25.28
+Rapeseed &Mustard,2015,Winter     ,Odisha,7308.0,1497,1154006.28,2411.64,0.206785714,Winter,Odisha,Mustard,2.07
+Rice,2015,Autumn     ,Odisha,541000.0,390000,85429310.0,178530.0,0.864583333,Autumn,Odisha,Rice,8.65
+Rice,2015,Summer     ,Odisha,234000.0,782000,36950940.0,77220.0,2.619090909,Summer,Odisha,Rice,26.19
+Rice,2015,Winter     ,Odisha,3167000.0,4702000,500100970.0,1045110.0,1.417666667,Winter,Odisha,Rice,14.18
+Wheat,2015,Summer     ,Odisha,367.0,494,57952.97,121.11,1.2675,Summer,Odisha,Wheat,12.68
+Maize,2016,Autumn     ,Odisha,68457.0,195388,10491035.25,23959.95,1.746521739,Autumn,Odisha,Maize,17.47
+Maize,2016,Summer     ,Odisha,2589.0,7542,396764.25,906.15,1.770769231,Summer,Odisha,Maize,17.71
+Maize,2016,Winter     ,Odisha,1344.0,1736,205968.0,470.4,1.541818182,Winter,Odisha,Maize,15.42
+Rapeseed &Mustard,2016,Winter     ,Odisha,9698.0,3354,1486218.5,3394.3,0.293214286,Winter,Odisha,Mustard,2.93
+Rice,2016,Autumn     ,Odisha,511550.0,657520,78395037.5,179042.5,1.444074074,Autumn,Odisha,Rice,14.44
+Rice,2016,Summer     ,Odisha,224780.0,793690,34447535.0,78673.0,2.745333333,Summer,Odisha,Rice,27.45
+Rice,2016,Winter     ,Odisha,3226450.0,8343100,494453462.5,1129257.5,2.543,Winter,Odisha,Rice,25.43
+Wheat,2016,Summer     ,Odisha,57.0,80,8735.25,19.95,0.95,Summer,Odisha,Wheat,9.5

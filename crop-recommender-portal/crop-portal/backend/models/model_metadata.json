@@ -1,0 +1,49 @@
+{
+  "created": "2026-11-27T18:00:32",
+  "sklearn_version": "1.9.1",
+  "feature_set": "paper",
+  "numeric": [
+    "N",
+    "P",
+    "K",
+    "pH",
+    "Temperature",
+    "Rainfall"
+  ],
+  "categorical": [
+    "Season"
+  ],
+  "classes": [
+    "Cotton",
+    "Garlic",
+    "Gram",
+    "Maize",
+    "Mustard",
+    "Okra",
+    "Onion",
+    "Pigeon_Pea",
+    "Potato",
+    "Soybean",
+    "Tomato",
+    "Wheat"
+  ],
+  "rf_params": {
+    "n_estimators": 200,
+    "max_depth": 18,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "tuned": false,
+  "tuned_cv_accuracy": null,
+  "data_path": "/home/claude/crop-portal/backend/datasets/mp_master_crop_dataset.csv",
+  "rows_loaded": 2400,
+  "rows_used": 2400,
+  "rows_quarantined": 0,
+  "split_sizes": {
+    "train": 1680,
+    "val": 360,
+    "test": 360
+  },
+  "train_accuracy": 0.994,
+  "val_accuracy": 0.9083
+}

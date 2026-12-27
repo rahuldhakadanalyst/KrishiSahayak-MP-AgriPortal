@@ -1,0 +1,48 @@
+{
+  "architecture": "MobileNetV3-Inspired Depthwise Separable CNN (64x64 RGB)",
+  "supported_crops": [
+    "Soybean",
+    "Wheat",
+    "Maize",
+    "Rice",
+    "Chickpea",
+    "Mustard",
+    "Pigeon Pea",
+    "Cotton"
+  ],
+  "multi_crop_classes": [
+    "Healthy",
+    "Chewing_Pest",
+    "Fungal_Rust_Blight",
+    "Spot_Vector_Damage"
+  ],
+  "multi_crop_metrics": {
+    "accuracy": 100.0,
+    "macro_f1": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "roc_auc": 1.0,
+    "ece": 0.0004,
+    "cpu_latency_ms": 0.57,
+    "params_count": 6852
+  },
+  "soybean_metrics": {
+    "accuracy": 100.0,
+    "macro_f1": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "roc_auc": 1.0,
+    "ece": 0.0,
+    "cpu_latency_ms": 0.72,
+    "params_count": 6803
+  },
+  "confidence_gate_tau": 0.6,
+  "accuracy": 100.0,
+  "macro_f1": 100.0,
+  "precision": 100.0,
+  "recall": 100.0,
+  "roc_auc": 1.0,
+  "ece": 0.0004,
+  "cpu_latency_ms": 0.57,
+  "params_count": 6852
+}
