@@ -326,8 +326,9 @@ const I18N = {
     tab5NoCropDesc: "Choose a crop in Step 2 to see harvest quintals and expected profit.",
     goChooseCropBtn: "Go to Best Crops →",
     refreshWeatherBtn: "↻ Refresh Weather",
-    listenBtn: "Listen / सुनें",
+    listenBtn: "Listen (Voice)",
     farmerMitraName: "Kisan Mitra",
+    farmerVoiceLangLabel: "English Voice",
     farmerTapToListen: "Tap to Listen",
     farmerSpeaking: "Speaking...",
     stopVoiceBtn: "⏹ Stop",
@@ -467,6 +468,7 @@ const I18N = {
     refreshWeatherBtn: "↻ मौसम ताज़ा करें",
     listenBtn: "सुनें (आवाज़)",
     farmerMitraName: "किसान मित्र",
+    farmerVoiceLangLabel: "हिंदी आवाज़",
     farmerTapToListen: "सुनने के लिए दबाएं",
     farmerSpeaking: "बोल रहे हैं...",
     stopVoiceBtn: "⏹ रोकें",
@@ -606,6 +608,7 @@ const I18N = {
     refreshWeatherBtn: "↻ Mausam Refresh Karein",
     listenBtn: "Sunein (Voice)",
     farmerMitraName: "Kisan Mitra",
+    farmerVoiceLangLabel: "Hinglish Voice",
     farmerTapToListen: "Sunne ke liye tap karein",
     farmerSpeaking: "Bol rahe hain...",
     stopVoiceBtn: "⏹ Rokein",
@@ -1536,6 +1539,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (savedLang && I18N[savedLang]) state.lang = savedLang;
   } catch (_) {}
   populateAllMpDistricts();
+  initVoiceEngine();
   initMultiModelControls();
   const refW = document.getElementById("refreshWeatherBtn");
   if (refW) {
@@ -1712,8 +1716,177 @@ function syncSoilVisualTiles(soilVal) {
 }
 
 let _farmerTalkTimer = null;
+let _farmerSpeakDebounceTimer = null;
+let _farmerSpeakSeq = 0;
 let _farmerIsSpeaking = false;
 let _farmerSpeakStartTime = 0;
+let _cachedVoices = [];
+let _activeFarmerUtterances = [];
+
+function initVoiceEngine() {
+  if (!("speechSynthesis" in window)) return;
+  const refreshVoices = () => {
+    try {
+      const v = window.speechSynthesis.getVoices();
+      if (Array.isArray(v) && v.length > 0) {
+        _cachedVoices = v;
+      }
+    } catch (_) {}
+  };
+  refreshVoices();
+  if (typeof window.speechSynthesis.addEventListener === "function") {
+    window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+  } else {
+    window.speechSynthesis.onvoiceschanged = refreshVoices;
+  }
+}
+
+function getAvailableVoices() {
+  try {
+    const live = window.speechSynthesis && window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    if (Array.isArray(live) && live.length > 0) {
+      _cachedVoices = live;
+    }
+  } catch (_) {}
+  return _cachedVoices;
+}
+
+function pickBestVoice(langOrder, preferredNames) {
+  const voices = getAvailableVoices();
+  if (!voices.length) return null;
+
+  for (const prefix of langOrder) {
+    const matching = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+    if (!matching.length) continue;
+    for (const hint of preferredNames) {
+      const hit = matching.find((v) => (v.name || "").toLowerCase().includes(hint));
+      if (hit) return hit;
+    }
+    const localFirst = matching.find((v) => v.localService !== false);
+    return localFirst || matching[0];
+  }
+  return null;
+}
+
+function resolveSpeechConfig(langMode, displayText, spokenOverrideText) {
+  const hiVoice = pickBestVoice(
+    ["hi-in", "hi"],
+    ["swara", "madhur", "google", "hemant", "kalpana", "lekha", "natural", "online"]
+  );
+  const enVoice = pickBestVoice(
+    ["en-in", "en-gb", "en-us", "en-au", "en"],
+    ["neerja", "prabhat", "ravi", "heera", "google", "aria", "jenny", "sonia", "libby", "ryan", "natural"]
+  );
+
+  if (langMode === "hi") {
+    return {
+      voice: hiVoice,
+      lang: (hiVoice && hiVoice.lang) || "hi-IN",
+      rate: 0.93,
+      isEnglishVoice: false,
+      text: spokenOverrideText || displayText,
+    };
+  }
+
+  if (langMode === "hinglish") {
+    // If hi-IN voice is installed, use Devanagari Hinglish spoken script so hi-IN pronounces
+    // both Hindi and English loanwords naturally instead of choking on Romanized ASCII text.
+    if (hiVoice && spokenOverrideText) {
+      return {
+        voice: hiVoice,
+        lang: hiVoice.lang || "hi-IN",
+        rate: 0.95,
+        isEnglishVoice: false,
+        text: spokenOverrideText,
+      };
+    }
+    return {
+      voice: enVoice,
+      lang: (enVoice && enVoice.lang) || "en-IN",
+      rate: 0.95,
+      isEnglishVoice: true,
+      text: displayText,
+    };
+  }
+
+  // English mode: strictly prefer Indian/standard English voice with clean English text
+  return {
+    voice: enVoice,
+    lang: (enVoice && enVoice.lang) || "en-IN",
+    rate: 0.96,
+    isEnglishVoice: true,
+    text: displayText,
+  };
+}
+
+function sanitizeTextForSpeech(rawText, isEnglishVoice) {
+  let txt = String(rawText || "").trim();
+  if (!txt) return "";
+
+  if (isEnglishVoice) {
+    // Remove parenthetical Devanagari like "(गेरुआ रोग)" or "(सोयाबीन)" and stray Hindi script
+    txt = txt.replace(/\s*\([^\x00-\x7F]+\)/g, "");
+    txt = txt.replace(/[\u0900-\u097F]+/g, " ");
+    txt = txt
+      .replace(/₹/g, " rupees ")
+      .replace(/%/g, " percent ")
+      .replace(/°C/gi, " degrees Celsius ")
+      .replace(/\bkg\/ha\b/gi, " kg per hectare")
+      .replace(/\/ha\b/gi, " per hectare")
+      .replace(/\/qtl\b/gi, " per quintal")
+      .replace(/\/L\b/gi, " per litre")
+      .replace(/@/g, " at ")
+      .replace(/>=/g, " at least ")
+      .replace(/<=/g, " up to ")
+      .replace(/>/g, " more than ")
+      .replace(/</g, " less than ")
+      .replace(/\s*&\s*/g, " and ")
+      .replace(/\s*\/\s*/g, " or ");
+  } else {
+    txt = txt
+      .replace(/₹/g, " रुपये ")
+      .replace(/%/g, " प्रतिशत ")
+      .replace(/°C/gi, " डिग्री सेल्सियस ")
+      .replace(/\bkg\/ha\b/gi, " किलो प्रति हेक्टेयर")
+      .replace(/\/ha\b/gi, " प्रति हेक्टेयर")
+      .replace(/\/qtl\b/gi, " प्रति क्विंटल");
+  }
+
+  return txt
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .replace(/\.{2,}/g, ".")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function splitSpeechChunks(text, maxLen = 175) {
+  if (text.length <= maxLen) return [text];
+  const sentences = text.split(/(?<=[।.!?])\s+/).filter(Boolean);
+  const chunks = [];
+  let buf = "";
+  for (const s of sentences) {
+    if (!buf) {
+      buf = s;
+    } else if (buf.length + 1 + s.length <= maxLen) {
+      buf += " " + s;
+    } else {
+      chunks.push(buf);
+      buf = s;
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks.length ? chunks : [text];
+}
+
+function spokenCropLabel(crop, useHindiScript) {
+  if (!crop) return "";
+  if (useHindiScript) {
+    return crop.hindiName || crop.shortName || crop.name || "";
+  }
+  const raw = crop.shortName || crop.name || "";
+  return raw.replace(/\s*\([^\x00-\x7F]+\)/g, "").replace(/[\u0900-\u097F]+/g, "").trim();
+}
 
 function stopFarmerTalkAnimationOnly() {
   _farmerIsSpeaking = false;
@@ -1755,10 +1928,10 @@ function startFarmerTalkAnimation(text) {
   if (sub) sub.textContent = uiText("farmerSpeaking");
   if (mic) mic.textContent = "🎙️";
 
-  const estMs = Math.min(18000, Math.max(4500, (text ? text.length : 40) * 68));
+  const estMs = Math.min(22000, Math.max(4500, (text ? text.length : 40) * 72));
   const checkEnd = () => {
     if (!_farmerIsSpeaking) return;
-    if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+    if ("speechSynthesis" in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
       _farmerTalkTimer = setTimeout(checkEnd, 900);
     } else {
       stopFarmerTalkAnimationOnly();
@@ -1768,6 +1941,12 @@ function startFarmerTalkAnimation(text) {
 }
 
 function stopFarmerVoice() {
+  _farmerSpeakSeq++;
+  if (_farmerSpeakDebounceTimer) {
+    clearTimeout(_farmerSpeakDebounceTimer);
+    _farmerSpeakDebounceTimer = null;
+  }
+  _activeFarmerUtterances = [];
   try {
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
@@ -1791,115 +1970,165 @@ window.toggleFarmerVoiceGuide = toggleFarmerVoiceGuide;
 function speakCurrentTabGuide() {
   const portalVisible = !document.getElementById("portalShell").classList.contains("hidden");
   if (!portalVisible) {
-    const msg = state.lang === "hi"
-      ? "नमस्ते किसान भाई! कृषि सहायक में आपका स्वागत है। शुरू करने के लिए हरा डेमो बटन दबाएं या अपना मोबाइल नंबर डालें।"
-      : state.lang === "hinglish"
-        ? "Namaste Kisan Bhai! KrishiSahayak me swagat hai. Shuru karne ke liye hara Demo button dabayein ya mobile number dalein."
-        : "Namaste! Welcome to KrishiSahayak. Tap the green 1-Tap Demo button or log in with your mobile number to begin.";
-    speakFarmerText(msg);
-    return;
+    const enMsg = "Namaste! Welcome to KrishiSahayak. Tap the green 1-Tap Demo button or log in with your mobile number to begin.";
+    const hiMsg = "नमस्ते किसान भाई! कृषि सहायक में आपका स्वागत है। शुरू करने के लिए हरा डेमो बटन दबाएं या अपना मोबाइल नंबर डालें।";
+    const hinglishDisplay = "Namaste Kisan Bhai! KrishiSahayak me swagat hai. Shuru karne ke liye hara Demo button dabayein ya mobile number dalein.";
+    const hinglishSpoken = "नमस्ते किसान भाई! कृषि सहायक में आपका स्वागत है। शुरू करने के लिए हरा डेमो बटन दबाएं या अपना मोबाइल नंबर डालें।";
+    if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+    if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+    return speakFarmerText(enMsg, enMsg);
   }
 
   const tab = state.activeTab || 1;
-  if (tab === 1 || tab === 3) {
-    speakTabGuide(tab);
-    return;
-  }
-  const cropName = state.selectedCrop ? (state.selectedCrop.hindiName || state.selectedCrop.shortName || state.selectedCrop.name) : "";
-  if (tab === 2) {
-    const count = (state.expandedRecommendations || state.recommendations || []).length;
-    const msg = state.lang === "hi"
-      ? `चरण दो: आपके खेत के लिए ${count} अच्छी फसलें तैयार हैं। हर कार्ड पर मुनाफा देखें और पसंदीदा फसल चुनें।`
-      : state.lang === "hinglish"
-        ? `Step 2: Aapke khet ke liye ${count} best fasalein taiyar hain. Munafa dekhein aur apni fasal chunein.`
-        : `Step 2: Here are ${count} recommended crops for your farm. Compare expected profit and tap Choose This Crop.`;
-    speakFarmerText(msg);
-    return;
-  }
-  if (tab === 4) {
-    const msg = state.lang === "hi"
-      ? "चरण चार: पत्ती डॉक्टर। खराब पत्ती की फोटो डालें या नीचे दिए सैंपल फोटो पर दबाकर तुरंत रोग और देशी उपाय जानें।"
-      : state.lang === "hinglish"
-        ? "Step 4: Patti Doctor. Kharab patti ki photo dalein ya sample card par click karke turant rog aur upay dekhein."
-        : "Step 4: Leaf Doctor. Upload a leaf photo or tap any sample leaf card below for instant disease diagnosis and treatment.";
-    speakFarmerText(msg);
-    return;
-  }
-  if (tab === 5) {
-    const msg = state.lang === "hi"
-      ? `चरण पांच: ${cropName || "आपकी चुनी हुई फसल"} से होने वाली कुल पैदावार, गुणवत्ता ग्रेड और शुद्ध मुनाफा यहाँ देखें।`
-      : state.lang === "hinglish"
-        ? `Step 5: ${cropName || "Chuni gayi fasal"} se hone wali kul upaj aur shuddh munafa yahan dekhein.`
-        : `Step 5: View your predicted total harvest quintals, expected quality grade, and net profit for ${cropName || "your selected crop"}.`;
-    speakFarmerText(msg);
-    return;
-  }
-  const msg = state.lang === "hi"
-    ? "चरण छह: आज के मध्य प्रदेश मंडी भाव। अपनी नजदीकी मंडी चुनें, भाव तुलना देखें और 7 दिन का रुझान समझें।"
-    : state.lang === "hinglish"
-      ? "Step 6: Aaj ka MP Mandi Bhav. Apni nazdiki mandi chunein, rate compare karein aur 7 din ka trend dekhein."
-      : "Step 6: Live Madhya Pradesh e-Mandi prices. Pick your mandi to view today's rates, cross-mandi comparison, and 7-day trend.";
-  speakFarmerText(msg);
+  return speakTabGuide(tab);
 }
 window.speakCurrentTabGuide = speakCurrentTabGuide;
 
-function speakFarmerText(text) {
-  startFarmerTalkAnimation(text);
+function speakFarmerText(displayText, spokenOverrideText = null) {
+  const seq = ++_farmerSpeakSeq;
+  if (_farmerSpeakDebounceTimer) {
+    clearTimeout(_farmerSpeakDebounceTimer);
+    _farmerSpeakDebounceTimer = null;
+  }
+
+  startFarmerTalkAnimation(displayText);
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
     return;
   }
+
+  const cfg = resolveSpeechConfig(state.lang, displayText, spokenOverrideText);
+  const cleaned = sanitizeTextForSpeech(cfg.text, cfg.isEnglishVoice);
+  if (!cleaned) return;
+  const chunks = splitSpeechChunks(cleaned);
+
   try {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    const isHindiSpeech = state.lang === "hi" || state.lang === "hinglish";
-    utter.lang = isHindiSpeech ? "hi-IN" : "en-IN";
-    utter.rate = 0.94;
-    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    const matchVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(isHindiSpeech ? "hi" : "en-in"))
-      || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(isHindiSpeech ? "hi" : "en"));
-    if (matchVoice) utter.voice = matchVoice;
-    utter.onend = () => {
-      // Ignore instant 0ms-end fires from muted/headless speechSynthesis engines so animation still plays
-      if (Date.now() - _farmerSpeakStartTime > 1200) {
-        stopFarmerTalkAnimationOnly();
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+    }
+  } catch (_) {}
+
+  // Small 65ms delay prevents Chromium/Windows SAPI bug where cancel() kills the next speak()
+  _farmerSpeakDebounceTimer = setTimeout(() => {
+    if (seq !== _farmerSpeakSeq) return;
+    try {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
       }
-    };
-    utter.onerror = () => {
-      // Keep visual animation timer running if TTS engine failed silently
-    };
-    window.speechSynthesis.speak(utter);
-  } catch (_) {
-    // Visual farmer speech bubble remains active
-  }
+      _activeFarmerUtterances = [];
+      chunks.forEach((chunk, idx) => {
+        const utter = new SpeechSynthesisUtterance(chunk);
+        utter.lang = cfg.lang;
+        utter.rate = cfg.rate;
+        utter.pitch = 1.0;
+        if (cfg.voice) utter.voice = cfg.voice;
+
+        if (idx === chunks.length - 1) {
+          utter.onend = () => {
+            if (seq === _farmerSpeakSeq && Date.now() - _farmerSpeakStartTime > 1200) {
+              stopFarmerTalkAnimationOnly();
+            }
+          };
+        }
+        utter.onerror = () => {
+          // Keep visual speech bubble running gracefully if TTS fails silently
+        };
+        _activeFarmerUtterances.push(utter);
+        window.speechSynthesis.speak(utter);
+      });
+    } catch (_) {
+      // Visual farmer speech bubble remains active
+    }
+  }, 65);
 }
 
 function speakTabGuide(tabNum) {
   const district = (state.soilProfile && state.soilProfile.district) || "Indore";
   const area = (state.soilProfile && state.soilProfile.plotArea) || 2.5;
-  const cropName = state.selectedCrop ? (state.selectedCrop.hindiName || state.selectedCrop.shortName || state.selectedCrop.name) : "";
+  const cropEn = spokenCropLabel(state.selectedCrop, false);
+  const cropHi = spokenCropLabel(state.selectedCrop, true);
+
   if (tabNum === 1) {
-    const msg = state.lang === "hi"
-      ? `चरण एक: अपने खेत की जानकारी भरें। अभी जिला ${district} और खेत ${area} हेक्टेयर चुना गया है। अपनी मिट्टी चुनें और हरी बटन दबाकर अच्छी फसलें देखें।`
-      : state.lang === "hinglish"
-        ? `Step 1: Apne khet ki jankari bharein. Abhi zila ${district} aur khet ${area} hectare set hai. Apni mitti chunein aur hara button dabayein.`
-        : `Step 1: Enter your farm details. Currently ${district} district and ${area} hectares are selected. Pick your soil type below and tap Find Best Crops.`;
-    speakFarmerText(msg);
-    return;
+    const enMsg = `Step 1: Enter your farm details. Currently ${district} district and ${area} hectares are selected. Pick your soil type below and tap Find Best Crops.`;
+    const hiMsg = `चरण एक: अपने खेत की जानकारी भरें। अभी जिला ${district} और खेत ${area} हेक्टेयर चुना गया है। अपनी मिट्टी चुनें और हरी बटन दबाकर अच्छी फसलें देखें।`;
+    const hinglishDisplay = `Step 1: Apne khet ki jankari bharein. Abhi zila ${district} aur khet ${area} hectare set hai. Apni mitti chunein aur hara button dabayein.`;
+    const hinglishSpoken = `स्टेप एक: अपने खेत की जानकारी भरें। अभी डिस्ट्रिक्ट ${district} और खेत ${area} हेक्टेयर सेट है। अपनी मिट्टी चुनें और हरा बटन दबाएं।`;
+    if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+    if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+    return speakFarmerText(enMsg, enMsg);
   }
+
+  if (tabNum === 2) {
+    const count = (state.expandedRecommendations || state.recommendations || []).length;
+    const enMsg = `Step 2: Here are ${count} recommended crops for your farm in ${district}. Compare expected profit and tap Choose This Crop.`;
+    const hiMsg = `चरण दो: ${district} के आपके खेत के लिए ${count} अच्छी फसलें तैयार हैं। हर कार्ड पर मुनाफा देखें और पसंदीदा फसल चुनें।`;
+    const hinglishDisplay = `Step 2: ${district} me aapke khet ke liye ${count} best fasalein taiyar hain. Profit dekhein aur apni fasal chunein.`;
+    const hinglishSpoken = `स्टेप दो: ${district} में आपके खेत के लिए ${count} बेस्ट फसलें तैयार हैं। प्रॉफिट देखें और अपनी फसल चुनें।`;
+    if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+    if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+    return speakFarmerText(enMsg, enMsg);
+  }
+
   if (tabNum === 3) {
-    const msg = state.lang === "hi"
-      ? (cropName
-          ? `चरण तीन: ${cropName} फसल के लिए मौसम और खाद की सलाह। नीचे दिए चरण पूरे होने पर टिक लगाएं।`
-          : `चरण तीन: मौसम और खाद सलाह देखने के लिए पहले चरण दो से अपनी फसल चुनें।`)
-      : state.lang === "hinglish"
-        ? (cropName
-            ? `Step 3: ${cropName} fasal ki sinchai aur khad salah dekhein. Kaam poora hone par tick lagayein.`
-            : `Step 3: Fasal salah dekhne ke liye pehle Step 2 se fasal chunein.`)
-        : (cropName
-            ? `Step 3: Care schedule and live weather for ${cropName}. Check off each stage as you complete it on your farm.`
-            : `Step 3: Please choose a crop in Step 2 first to unlock your stage-wise care schedule.`);
-    speakFarmerText(msg);
+    const w = state._lastWeather;
+    const weatherEn = w && w.current ? ` Live weather is ${Math.round(w.current.temp_c)} degrees Celsius, ${w.current.condition}.` : "";
+    const weatherHi = w && w.current ? ` अभी तापमान ${Math.round(w.current.temp_c)} डिग्री सेल्सियस है।` : "";
+    const weatherHinglish = w && w.current ? ` Abhi mausam ${Math.round(w.current.temp_c)} degree hai.` : "";
+
+    const enMsg = cropEn
+      ? `Step 3: Care schedule and weather advisory for ${cropEn}.${weatherEn} Check off each stage as you complete it on your farm.`
+      : `Step 3: Please choose a crop in Step 2 first to unlock your stage-wise care schedule.${weatherEn}`;
+    const hiMsg = cropHi
+      ? `चरण तीन: ${cropHi} फसल के लिए मौसम और खाद की सलाह।${weatherHi} नीचे दिए चरण पूरे होने पर टिक लगाएं।`
+      : `चरण तीन: मौसम और खाद सलाह देखने के लिए पहले चरण दो से अपनी फसल चुनें।${weatherHi}`;
+    const hinglishDisplay = cropEn
+      ? `Step 3: ${cropEn} fasal ki sinchai aur khad salah dekhein.${weatherHinglish} Kaam poora hone par tick lagayein.`
+      : `Step 3: Fasal salah dekhne ke liye pehle Step 2 se fasal chunein.${weatherHinglish}`;
+    const hinglishSpoken = cropHi
+      ? `स्टेप तीन: ${cropHi} फसल की सिंचाई और खाद सलाह देखें।${weatherHi} काम पूरा होने पर टिक लगाएं।`
+      : `स्टेप तीन: फसल सलाह देखने के लिए पहले स्टेप दो से अपनी फसल चुनें।${weatherHi}`;
+
+    if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+    if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+    return speakFarmerText(enMsg, enMsg);
   }
+
+  if (tabNum === 4) {
+    if (window._lastDiseaseResult) {
+      return speakDiseaseResult();
+    }
+    const enMsg = "Step 4: Leaf Doctor. Upload a clear leaf photo or tap any sample leaf card below for instant disease diagnosis and treatment.";
+    const hiMsg = "चरण चार: पत्ती डॉक्टर। खराब पत्ती की फोटो डालें या नीचे दिए सैंपल फोटो पर दबाकर तुरंत रोग और देशी उपाय जानें।";
+    const hinglishDisplay = "Step 4: Patti Doctor. Kharab patti ki photo upload karein ya sample card par tap karke turant rog aur upay dekhein.";
+    const hinglishSpoken = "स्टेप चार: पत्ती डॉक्टर। खराब पत्ती की फोटो अपलोड करें या सैंपल कार्ड पर टैप करके तुरंत रोग और उपाय देखें।";
+    if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+    if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+    return speakFarmerText(enMsg, enMsg);
+  }
+
+  if (tabNum === 5) {
+    const yp = state.yieldPrediction;
+    const yieldEn = yp && yp.totalYieldQtl ? ` Expected harvest is ${yp.totalYieldQtl} quintals with net profit of ${Math.round(yp.netProfit || 0)} rupees.` : "";
+    const yieldHi = yp && yp.totalYieldQtl ? ` अनुमानित पैदावार ${yp.totalYieldQtl} क्विंटल और शुद्ध मुनाफा ${Math.round(yp.netProfit || 0)} रुपये है।` : "";
+    const yieldHinglish = yp && yp.totalYieldQtl ? ` Anumanit upaj ${yp.totalYieldQtl} quintal aur net munafa ${Math.round(yp.netProfit || 0)} rupaye hai.` : "";
+
+    const enMsg = `Step 5: Harvest and profit forecast for ${cropEn || "your selected crop"}.${yieldEn}`;
+    const hiMsg = `चरण पांच: ${cropHi || "आपकी चुनी हुई फसल"} से होने वाली कुल पैदावार, ग्रेड और शुद्ध मुनाफा यहाँ देखें।${yieldHi}`;
+    const hinglishDisplay = `Step 5: ${cropEn || "Chuni gayi fasal"} ki kul upaj aur net profit yahan dekhein.${yieldHinglish}`;
+    const hinglishSpoken = `स्टेप पांच: ${cropHi || "चुनी गई फसल"} की कुल उपज और नेट प्रॉफिट यहां देखें।${yieldHi}`;
+
+    if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+    if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+    return speakFarmerText(enMsg, enMsg);
+  }
+
+  const mandi = state.bhavMandiKey || district;
+  const enMsg = `Step 6: Live Madhya Pradesh e-Mandi prices. Currently showing ${mandi} mandi rates, cross-mandi comparison, and 7-day trend.`;
+  const hiMsg = `चरण छह: आज के मध्य प्रदेश मंडी भाव। अभी ${mandi} मंडी के रेट, दूसरी मंडियों से तुलना और 7 दिन का रुझान देख रहे हैं।`;
+  const hinglishDisplay = `Step 6: Aaj ka MP Mandi Bhav. Abhi ${mandi} mandi ke rates, rate comparison aur 7 din ka trend dekh rahe hain.`;
+  const hinglishSpoken = `स्टेप छह: आज का एमपी मंडी भाव। अभी ${mandi} मंडी के रेट्स, रेट कम्पैरिजन और सात दिन का ट्रेंड देख रहे हैं।`;
+  if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+  if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+  return speakFarmerText(enMsg, enMsg);
 }
 window.speakTabGuide = speakTabGuide;
 
@@ -1911,13 +2140,17 @@ function speakCropSummary(cropId) {
   if (!crop) return;
   const ha = state.soilProfile.plotArea || 1;
   const totalProfit = Math.round((crop.estimatedNetProfitPerHa || 0) * ha);
-  const name = state.lang === "hi" ? (crop.hindiName || crop.shortName) : (crop.shortName || crop.name);
-  const msg = state.lang === "hi"
-    ? `${name} आपके खेत के लिए ${crop.confidence} प्रतिशत उपयुक्त है। अनुमानित मुनाफा ${crop.estimatedNetProfitPerHa} रुपये प्रति हेक्टेयर, यानी आपके ${ha} हेक्टेयर खेत से लगभग ${totalProfit} रुपये मुनाफा।`
-    : state.lang === "hinglish"
-      ? `${name} aapke khet ke liye ${crop.confidence} percent sahi hai. Isse lagbhag ${crop.estimatedNetProfitPerHa} rupaye prati hectare munafa mil sakta hai.`
-      : `${name} is a ${crop.confidence} percent match for your farm. Expected net profit is ${crop.estimatedNetProfitPerHa} rupees per hectare, or about ${totalProfit} rupees total for ${ha} hectares.`;
-  speakFarmerText(msg);
+  const nameEn = spokenCropLabel(crop, false);
+  const nameHi = spokenCropLabel(crop, true);
+
+  const enMsg = `${nameEn} is a ${crop.confidence} percent match for your farm. Expected net profit is ${crop.estimatedNetProfitPerHa} rupees per hectare, or about ${totalProfit} rupees total for ${ha} hectares.`;
+  const hiMsg = `${nameHi} आपके खेत के लिए ${crop.confidence} प्रतिशत उपयुक्त है। अनुमानित मुनाफा ${crop.estimatedNetProfitPerHa} रुपये प्रति हेक्टेयर, यानी आपके ${ha} हेक्टेयर खेत से लगभग ${totalProfit} रुपये मुनाफा।`;
+  const hinglishDisplay = `${nameEn} aapke khet ke liye ${crop.confidence} percent best match hai. Net munafa lagbhag ${crop.estimatedNetProfitPerHa} rupaye per hectare, yaani total ${totalProfit} rupaye mil sakta hai.`;
+  const hinglishSpoken = `${nameHi} आपके खेत के लिए ${crop.confidence} प्रतिशत बेस्ट मैच है। नेट मुनाफा लगभग ${crop.estimatedNetProfitPerHa} रुपये प्रति हेक्टेयर, यानी टोटल ${totalProfit} रुपये मिल सकता है।`;
+
+  if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+  if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+  return speakFarmerText(enMsg, enMsg);
 }
 window.speakCropSummary = speakCropSummary;
 
@@ -1925,18 +2158,32 @@ function speakDiseaseResult() {
   const res = window._lastDiseaseResult;
   if (!res) return;
   if (res.status === "uncertain" || !res.passedGate || res.confidence < CONFIDENCE_THRESHOLD) {
-    const msg = state.lang === "hi"
-      ? "फोटो धुंधली या कम रोशनी में है। कृपया एक ही पत्ती की साफ और अच्छी रोशनी वाली फोटो दोबारा लें।"
-      : "Photo is unclear. Please capture a sharp, well-lit photo of a single leaf.";
-    speakFarmerText(msg);
-    return;
+    const enMsg = "Photo is unclear or too dark. Please capture a sharp, well-lit photo of a single leaf.";
+    const hiMsg = "फोटो धुंधली या कम रोशनी में है। कृपया एक ही पत्ती की साफ और अच्छी रोशनी वाली फोटो दोबारा लें।";
+    const hinglishDisplay = "Photo thodi dhundhli ya dark hai. Please ek single patti ki clear aur achhi light me photo dobara lein.";
+    const hinglishSpoken = "फोटो थोड़ी धुंधली या डार्क है। प्लीज एक सिंगल पत्ती की क्लियर और अच्छी लाइट में फोटो दोबारा लें।";
+    if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+    if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+    return speakFarmerText(enMsg, enMsg);
   }
-  const organic = (res.organicAdvisory || [])[0] || "";
-  const chem = (res.chemicalAdvisory || [])[0] || "";
-  const msg = state.lang === "hi"
-    ? `पत्ती जांच परिणाम: ${res.detectedClass}। देशी उपाय: ${organic}। आवश्यकता होने पर रासायनिक उपाय: ${chem}`
-    : `${res.detectedClass}, confidence ${Math.round(res.confidence * 100)} percent. First organic step: ${organic}`;
-  speakFarmerText(msg);
+  const pct = Math.round((res.confidence || 0) * 100);
+  const stripTrailingDot = (s) => String(s || "").trim().replace(/[.।]+$/g, "");
+  const organic = stripTrailingDot((res.organicAdvisory || [])[0] || "");
+  const chem = stripTrailingDot((res.chemicalAdvisory || [])[0] || "");
+  const cleanClassEn = sanitizeTextForSpeech(res.detectedClass || "Leaf diagnosis", true);
+  const cleanOrganicEn = sanitizeTextForSpeech(organic, true);
+  const cleanChemEn = sanitizeTextForSpeech(chem, true);
+
+  const enMsg = `${cleanClassEn}, with ${pct} percent confidence. Organic treatment: ${cleanOrganicEn}.${cleanChemEn ? ` If needed: ${cleanChemEn}.` : ""}`;
+  const hiMsg = `पत्ती जांच परिणाम: ${res.detectedClass} (${pct} प्रतिशत विश्वास)। देशी उपाय: ${organic}।${chem ? ` आवश्यकता होने पर रासायनिक उपाय: ${chem}।` : ""}`;
+  const hinglishDisplay = `Leaf scan result: ${cleanClassEn}, confidence ${pct} percent. Organic upay: ${cleanOrganicEn}.${cleanChemEn ? ` Zaroorat padne par spray: ${cleanChemEn}.` : ""}`;
+
+  if (state.lang === "hi") return speakFarmerText(hiMsg, hiMsg);
+  if (state.lang === "hinglish") {
+    // Advisories come in English from the backend, so let en-IN/en voice read the Hinglish diagnosis smoothly
+    return speakFarmerText(hinglishDisplay, null);
+  }
+  return speakFarmerText(enMsg, enMsg);
 }
 window.speakDiseaseResult = speakDiseaseResult;
 
@@ -2101,6 +2348,16 @@ function applyLanguage() {
   try {
     localStorage.setItem("krishisahayak_lang", state.lang);
   } catch (_) {}
+
+  // Stop any previous-language voice playback cleanly on language switch
+  if (_farmerIsSpeaking) {
+    stopFarmerVoice();
+  }
+
+  const voicePill = document.getElementById("farmerVoiceLangPill");
+  if (voicePill && dict.farmerVoiceLangLabel) {
+    voicePill.textContent = dict.farmerVoiceLangLabel;
+  }
 
   document.querySelectorAll("#langSwitcher .lang-btn").forEach((btn) => {
     const active = btn.getAttribute("data-lang") === state.lang;
@@ -3559,7 +3816,7 @@ function renderDiseaseResult(res) {
                 <p class="font-extrabold text-sm sm:text-base text-amber-950">${retakeText}</p>
               </div>
             </div>
-            <button type="button" onclick="speakDiseaseResult()" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-bold shrink-0 cursor-pointer">🔊 ${uiText("listenBtn")}</button>
+            <button type="button" onclick="speakDiseaseResult()" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-bold shrink-0 cursor-pointer">🔊 <span data-i18n="listenBtn">${uiText("listenBtn")}</span></button>
           </div>
 
           <div class="space-y-1.5 pt-2">
@@ -3605,7 +3862,7 @@ function renderDiseaseResult(res) {
         <div class="text-right space-y-1">
           <div class="text-2xl font-extrabold text-[#15803D]">${pct}%</div>
           <div class="text-[11px] font-semibold text-slate-500">Confidence (≥ 60% Gate)</div>
-          <button type="button" onclick="speakDiseaseResult()" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-[#15803D] text-xs font-bold cursor-pointer">🔊 ${uiText("listenBtn")}</button>
+          <button type="button" onclick="speakDiseaseResult()" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-[#15803D] text-xs font-bold cursor-pointer">🔊 <span data-i18n="listenBtn">${uiText("listenBtn")}</span></button>
         </div>
       </div>
 
