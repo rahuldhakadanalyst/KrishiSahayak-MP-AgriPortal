@@ -103,10 +103,15 @@
       <!-- Left Hero Context Card (Simple 3-Step Visual Guide for Farmers) -->
       <section class="lg:col-span-5 bg-gradient-to-br from-[#15803D] to-[#115E2D] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-emerald-50 text-xs font-semibold mb-4">
-            <span class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
-            <span data-i18n="authBadge">Madhya Pradesh Kisan Portal</span>
-          </span>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-emerald-50 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
+              <span data-i18n="authBadge">Madhya Pradesh Kisan Portal</span>
+            </span>
+            <button type="button" onclick="speakSection('auth_hero')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer transition">
+              🔊 <span data-i18n="listenShortBtn">Listen</span>
+            </button>
+          </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-3" data-i18n="authHeroTitle">
             Right Crop, Leaf Care &amp; Today's Mandi Price — In Easy Steps
           </h1>
@@ -153,16 +158,21 @@
             <p class="text-xs font-bold uppercase tracking-wider text-[#15803D]" data-i18n="demoQuickLabel">Easy Start (No Typing Needed)</p>
             <p class="text-sm font-semibold text-slate-800" data-i18n="demoQuickDesc">Tap once to open Demo Farmer account</p>
           </div>
-          <button
-            id="demoLoginBtn"
-            type="button"
-            class="btn-touch px-5 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm shadow-sm shrink-0"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            <span data-i18n="demoLoginBtn">1-Tap Farmer Demo (Ramesh Patel)</span>
-          </button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="speakSection('auth_form')" class="px-2.5 py-2.5 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-[#15803D] text-xs font-bold cursor-pointer transition">
+              🔊 <span data-i18n="listenShortBtn">Listen</span>
+            </button>
+            <button
+              id="demoLoginBtn"
+              type="button"
+              class="btn-touch px-5 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm shadow-sm shrink-0"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span data-i18n="demoLoginBtn">1-Tap Farmer Demo (Ramesh Patel)</span>
+            </button>
+          </div>
         </div>
 
         <!-- Auth Mode Tabs: Login | New Registration -->
@@ -458,10 +468,15 @@
         <form id="soilProfileForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Left: Farm Basics -->
           <div class="lg:col-span-5 ks-card p-5 sm:p-6 space-y-4 self-start">
-            <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-[#15803D] flex items-center justify-center text-sm font-bold">A</span>
-              <span data-i18n="farmDetailsTitle">Farm & Season Details</span>
-            </h2>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-[#15803D] flex items-center justify-center text-sm font-bold">A</span>
+                <span data-i18n="farmDetailsTitle">Farm & Season Details</span>
+              </h2>
+              <button type="button" onclick="speakSection('tab1_farm')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold shrink-0 cursor-pointer transition">
+                🔊 <span data-i18n="listenShortBtn">Listen</span>
+              </button>
+            </div>
 
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
@@ -546,10 +561,15 @@
 
           <!-- Right: 3 Farmer-Friendly Soil Input Modes -->
           <div class="lg:col-span-7 ks-card p-5 sm:p-6 space-y-5">
-            <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-[#15803D] flex items-center justify-center text-sm font-bold">B</span>
-              <span data-i18n="soilMethodTitle">Soil Nutrition Input Mode</span>
-            </h2>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-[#15803D] flex items-center justify-center text-sm font-bold">B</span>
+                <span data-i18n="soilMethodTitle">Soil Nutrition Input Mode</span>
+              </h2>
+              <button type="button" onclick="speakSection('tab1_soil')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold shrink-0 cursor-pointer transition">
+                🔊 <span data-i18n="listenShortBtn">Listen</span>
+              </button>
+            </div>
 
             <!-- 3-Option Mode Switcher (Simple Easy Mode First for Village Farmers) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="tablist">
@@ -852,8 +872,14 @@
               Simple crop options suited to your soil, water, and expected farm profit.
             </p>
           </div>
-          <div id="tab2ContextPill" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 self-start">
-            <!-- Populated dynamically -->
+          <div class="flex items-center gap-2 self-start flex-wrap">
+            <button type="button" onclick="speakTabGuide(2)" class="btn-touch px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-[#15803D] text-xs font-bold cursor-pointer">
+              <span>🔊</span>
+              <span data-i18n="listenBtn">Listen (Voice)</span>
+            </button>
+            <div id="tab2ContextPill" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+              <!-- Populated dynamically -->
+            </div>
           </div>
         </div>
 
@@ -875,6 +901,9 @@
                 <option value="cost" data-i18n="sortCost">Sort: Lowest Expense</option>
                 <option value="water" data-i18n="sortWater">Sort: Less Water Needed</option>
               </select>
+              <button type="button" onclick="speakSection('tab2_filters')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold shrink-0 cursor-pointer transition">
+                🔊 <span data-i18n="listenShortBtn">Listen</span>
+              </button>
             </div>
           </div>
         </div>
@@ -901,7 +930,7 @@
                 <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-[#15803D] text-xs font-extrabold">DUAL-MODEL AI</span>
                 <span class="text-xs font-semibold text-slate-700">Crop AI Model:</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <select id="cropModelSelect" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-50">
                   <option value="ensemble">Hybrid Crop AI (Random Forest + Boosting)</option>
                   <option value="random_forest">Random Forest Classifier (Primary)</option>
@@ -910,6 +939,9 @@
                 </select>
                 <button id="toggleLeaderboardBtn" type="button" class="px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-[#15803D] text-xs font-bold hover:bg-emerald-100 transition">
                   Model Accuracy
+                </button>
+                <button type="button" onclick="speakSection('tab2_ai_models')" class="px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer transition">
+                  🔊 <span data-i18n="listenShortBtn">Listen</span>
                 </button>
               </div>
             </div>
@@ -977,9 +1009,14 @@
               </h2>
               <p id="weatherMetaLine" class="text-xs text-slate-500">Fetching live weather & 5-day forecast...</p>
             </div>
-            <button id="refreshWeatherBtn" type="button" data-i18n="refreshWeatherBtn" class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-800 text-xs font-bold hover:bg-sky-100 transition self-start">
-              ↻ Refresh Weather
-            </button>
+            <div class="flex items-center gap-2 self-start">
+              <button type="button" onclick="speakSection('tab3_weather')" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer transition">
+                🔊 <span data-i18n="listenShortBtn">Listen</span>
+              </button>
+              <button id="refreshWeatherBtn" type="button" data-i18n="refreshWeatherBtn" class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-800 text-xs font-bold hover:bg-sky-100 transition">
+                ↻ Refresh Weather
+              </button>
+            </div>
           </div>
           <div id="liveWeatherBody" class="space-y-3">
             <!-- Populated dynamically by app.js -->
@@ -1009,13 +1046,19 @@
       <!-- TAB 4: LEAF DISEASE & PEST DETECTION                            -->
       <!-- =============================================================== -->
       <section id="tabPanel4" class="tab-panel hidden space-y-6">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="tab4Heading">
-            4. Leaf Disease & Pest Detection
-          </h1>
-          <p class="text-sm text-slate-600" data-i18n="tab4Subheading">
-            Upload a clear leaf photo (JPEG/PNG) or test with sample images. Predictions below 60% confidence are safely gated.
-          </p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="tab4Heading">
+              4. Leaf Disease & Pest Detection
+            </h1>
+            <p class="text-sm text-slate-600" data-i18n="tab4Subheading">
+              Upload a clear leaf photo (JPEG/PNG) or test with sample images. Predictions below 60% confidence are safely gated.
+            </p>
+          </div>
+          <button type="button" onclick="speakTabGuide(4)" class="btn-touch px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-[#15803D] text-xs font-bold self-start shrink-0 cursor-pointer">
+            <span>🔊</span>
+            <span data-i18n="listenBtn">Listen (Voice)</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1024,7 +1067,12 @@
             <!-- Strict File Dropzone -->
             <div class="ks-card p-5 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h2 class="font-bold text-base text-slate-900" data-i18n="leafUploadTitle">Upload Leaf Photo</h2>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-bold text-base text-slate-900" data-i18n="leafUploadTitle">Upload Leaf Photo</h2>
+                  <button type="button" onclick="speakSection('tab4_upload')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-[11px] font-bold cursor-pointer transition">
+                    🔊 <span data-i18n="listenShortBtn">Listen</span>
+                  </button>
+                </div>
                 <select id="leafCropSelect" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#15803D]">
                   <option value="Soybean">Soybean (सोयाबीन)</option>
                   <option value="Wheat">Wheat (गेहूँ)</option>
@@ -1089,9 +1137,11 @@
 
             <!-- 4 Clickable Sample Leaf Test Cards -->
             <div class="ks-card p-5 space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <h2 class="font-bold text-base text-slate-900" data-i18n="sampleLeafTitle">Quick Sample Leaf Tests</h2>
-                <span class="text-xs text-slate-500">Tap any card</span>
+                <button type="button" onclick="speakSection('tab4_samples')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer transition">
+                  🔊 <span data-i18n="listenShortBtn">Listen</span>
+                </button>
               </div>
               <div id="sampleLeafGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Populated dynamically with SVG previews -->
@@ -1112,6 +1162,9 @@
                 <p class="text-sm text-slate-500 max-w-md mx-auto" data-i18n="diseaseEmptyDesc">
                   Upload a leaf photo or click one of the 4 sample test cards on the left. Results with confidence &lt; 60% will trigger a safe retake warning.
                 </p>
+                <button type="button" onclick="speakSection('tab4_result_empty')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer transition">
+                  🔊 <span data-i18n="listenShortBtn">Listen</span>
+                </button>
               </div>
             </div>
           </div>
@@ -1140,6 +1193,10 @@
               Expected harvest volume, quality grade, and net profit forecast for your plot.
             </p>
           </div>
+          <button type="button" onclick="speakTabGuide(5)" class="btn-touch px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-[#15803D] text-xs font-bold self-start shrink-0 cursor-pointer">
+            <span>🔊</span>
+            <span data-i18n="listenBtn">Listen (Voice)</span>
+          </button>
         </div>
 
         <div id="tab5NoCropAlert" class="hidden p-5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -1170,10 +1227,16 @@
               Daily Madhya Pradesh mandi crop prices (Min, Max & Modal ₹/Quintal), multi-mandi rate comparison, and 7-day trends.
             </p>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#15803D] self-start">
-            <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
-            <span id="mandiLiveDateBadge">MP Mandi Bhav • Updated Today</span>
-          </span>
+          <div class="flex items-center gap-2 self-start flex-wrap">
+            <button type="button" onclick="speakTabGuide(6)" class="btn-touch px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-[#15803D] text-xs font-bold cursor-pointer">
+              <span>🔊</span>
+              <span data-i18n="listenBtn">Listen (Voice)</span>
+            </button>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#15803D]">
+              <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+              <span id="mandiLiveDateBadge">MP Mandi Bhav • Updated Today</span>
+            </span>
+          </div>
         </div>
 
         <!-- KHETIWADI-STYLE MP MANDI BHAV DIRECTORY & DAILY TABLE -->
@@ -1188,9 +1251,14 @@
                 Select a mandi below to view Minimum, Maximum, Modal prices (₹/Quintal) & Arrival volumes
               </p>
             </div>
-            <div class="flex items-center gap-2 text-xs bg-white/15 px-3 py-1.5 rounded-xl self-start md:self-auto">
-              <span>📍 Active Mandi:</span>
-              <strong id="activeBhavMandiLabel">Indore Mandi</strong>
+            <div class="flex items-center gap-2 flex-wrap self-start md:self-auto">
+              <div class="flex items-center gap-2 text-xs bg-white/15 px-3 py-1.5 rounded-xl">
+                <span>📍 Active Mandi:</span>
+                <strong id="activeBhavMandiLabel">Indore Mandi</strong>
+              </div>
+              <button type="button" onclick="speakSection('tab6_rates')" class="px-2.5 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold cursor-pointer transition">
+                🔊 <span data-i18n="listenShortBtn">Listen</span>
+              </button>
             </div>
           </div>
 
@@ -1272,13 +1340,18 @@
           <h3 class="font-extrabold text-lg text-slate-900">🛡️ KrishiSahayak Admin Overview</h3>
           <p class="text-xs text-slate-500">Live SQLite telemetry: predictions, quarantine rejections & harvest feedback</p>
         </div>
-        <button id="closeAdminModalBtn" type="button" class="w-9 h-9 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="speakSection('admin_overview')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer transition">
+            🔊 <span data-i18n="listenShortBtn">Listen</span>
+          </button>
+          <button id="closeAdminModalBtn" type="button" class="w-9 h-9 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+        </div>
       </div>
       <div id="adminMetricsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-center"></div>
       <div id="adminLogsContainer" class="space-y-4"></div>
     </div>
   </div>
 
-  <script src="app.js?v=20261228h"></script>
+  <script src="app.js?v=20261228i"></script>
 </body>
 </html>

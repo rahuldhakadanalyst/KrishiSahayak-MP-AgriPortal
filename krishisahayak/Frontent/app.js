@@ -327,6 +327,7 @@ const I18N = {
     goChooseCropBtn: "Go to Best Crops →",
     refreshWeatherBtn: "↻ Refresh Weather",
     listenBtn: "Listen (Voice)",
+    listenShortBtn: "Listen",
     farmerMitraName: "Kisan Mitra",
     farmerVoiceLangLabel: "English Voice",
     farmerTapToListen: "Tap to Listen",
@@ -467,6 +468,7 @@ const I18N = {
     goChooseCropBtn: "फसल चुनने जाएं →",
     refreshWeatherBtn: "↻ मौसम ताज़ा करें",
     listenBtn: "सुनें (आवाज़)",
+    listenShortBtn: "सुनें",
     farmerMitraName: "किसान मित्र",
     farmerVoiceLangLabel: "हिंदी आवाज़",
     farmerTapToListen: "सुनने के लिए दबाएं",
@@ -607,6 +609,7 @@ const I18N = {
     goChooseCropBtn: "Best Fasalein Dekhein →",
     refreshWeatherBtn: "↻ Mausam Refresh Karein",
     listenBtn: "Sunein (Voice)",
+    listenShortBtn: "Sunein",
     farmerMitraName: "Kisan Mitra",
     farmerVoiceLangLabel: "Hinglish Voice",
     farmerTapToListen: "Sunne ke liye tap karein",
@@ -1992,6 +1995,10 @@ function speakFarmerText(displayText, spokenOverrideText = null) {
   }
 
   startFarmerTalkAnimation(displayText);
+  const portalEl = document.getElementById("portalShell");
+  if (portalEl && portalEl.classList.contains("hidden")) {
+    showToast(`🔊 ${displayText}`, "info");
+  }
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
     return;
   }
@@ -2070,9 +2077,10 @@ function speakTabGuide(tabNum) {
 
   if (tabNum === 3) {
     const w = state._lastWeather;
-    const weatherEn = w && w.current ? ` Live weather is ${Math.round(w.current.temp_c)} degrees Celsius, ${w.current.condition}.` : "";
-    const weatherHi = w && w.current ? ` अभी तापमान ${Math.round(w.current.temp_c)} डिग्री सेल्सियस है।` : "";
-    const weatherHinglish = w && w.current ? ` Abhi mausam ${Math.round(w.current.temp_c)} degree hai.` : "";
+    const tempVal = w && w.current ? Math.round(w.current.tempC ?? w.current.temp_c ?? 25) : null;
+    const weatherEn = tempVal !== null ? ` Live weather is ${tempVal} degrees Celsius, ${w.current.condition}.` : "";
+    const weatherHi = tempVal !== null ? ` अभी तापमान ${tempVal} डिग्री सेल्सियस है।` : "";
+    const weatherHinglish = tempVal !== null ? ` Abhi mausam ${tempVal} degree hai.` : "";
 
     const enMsg = cropEn
       ? `Step 3: Care schedule and weather advisory for ${cropEn}.${weatherEn} Check off each stage as you complete it on your farm.`
@@ -2107,9 +2115,10 @@ function speakTabGuide(tabNum) {
 
   if (tabNum === 5) {
     const yp = state.yieldPrediction;
-    const yieldEn = yp && yp.totalYieldQtl ? ` Expected harvest is ${yp.totalYieldQtl} quintals with net profit of ${Math.round(yp.netProfit || 0)} rupees.` : "";
-    const yieldHi = yp && yp.totalYieldQtl ? ` अनुमानित पैदावार ${yp.totalYieldQtl} क्विंटल और शुद्ध मुनाफा ${Math.round(yp.netProfit || 0)} रुपये है।` : "";
-    const yieldHinglish = yp && yp.totalYieldQtl ? ` Anumanit upaj ${yp.totalYieldQtl} quintal aur net munafa ${Math.round(yp.netProfit || 0)} rupaye hai.` : "";
+    const netVal = yp ? Math.round(yp.projectedNetProfit ?? yp.netProfit ?? 0) : 0;
+    const yieldEn = yp && yp.totalYieldQtl ? ` Expected harvest is ${yp.totalYieldQtl} quintals with net profit of ${netVal} rupees.` : "";
+    const yieldHi = yp && yp.totalYieldQtl ? ` अनुमानित पैदावार ${yp.totalYieldQtl} क्विंटल और शुद्ध मुनाफा ${netVal} रुपये है।` : "";
+    const yieldHinglish = yp && yp.totalYieldQtl ? ` Anumanit upaj ${yp.totalYieldQtl} quintal aur net munafa ${netVal} rupaye hai.` : "";
 
     const enMsg = `Step 5: Harvest and profit forecast for ${cropEn || "your selected crop"}.${yieldEn}`;
     const hiMsg = `चरण पांच: ${cropHi || "आपकी चुनी हुई फसल"} से होने वाली कुल पैदावार, ग्रेड और शुद्ध मुनाफा यहाँ देखें।${yieldHi}`;
@@ -2131,6 +2140,248 @@ function speakTabGuide(tabNum) {
   return speakFarmerText(enMsg, enMsg);
 }
 window.speakTabGuide = speakTabGuide;
+
+function speakSection(sectionKey, extraId = null) {
+  const sp = state.soilProfile || {};
+  const district = sp.district || "Indore";
+  const area = sp.plotArea || 2.5;
+  const bigha = Math.round(area * 40) / 10;
+  const season = sp.season || "Kharif";
+  const irrigation = sp.irrigation || "Tubewell";
+  const cropEn = spokenCropLabel(state.selectedCrop, false) || "your crop";
+  const cropHi = spokenCropLabel(state.selectedCrop, true) || "आपकी फसल";
+
+  const say = (en, hi, hinglishDisplay, hinglishSpoken) => {
+    if (state.lang === "hi") return speakFarmerText(hi, hi);
+    if (state.lang === "hinglish") return speakFarmerText(hinglishDisplay, hinglishSpoken);
+    return speakFarmerText(en, en);
+  };
+
+  switch (sectionKey) {
+    case "auth_hero":
+      return say(
+        "KrishiSahayak helps Madhya Pradesh farmers in 3 simple steps: first enter your farm and soil details, second get best crop and leaf care advice, and third check live daily mandi prices.",
+        "कृषि सहायक मध्य प्रदेश के किसानों को 3 आसान चरणों में मदद करता है: पहले खेत और मिट्टी की जानकारी भरें, फिर सही फसल और पत्ती देखभाल पाएं, और रोजाना मंडी भाव देखें।",
+        "KrishiSahayak MP ke kisanon ko 3 aasan steps me madad karta hai: pehle khet aur mitti ki jankari dalein, fir best fasal aur patti salah paayein, aur rozana mandi bhav dekhein.",
+        "कृषि सहायक एमपी के किसानों को तीन आसान स्टेप्स में मदद करता है: पहले खेत और मिट्टी की जानकारी डालें, फिर बेस्ट फसल और पत्ती सलाह पाएं, और रोजाना मंडी भाव देखें।"
+      );
+
+    case "auth_form":
+      return say(
+        "Tap the green 1-Tap Farmer Demo button to enter instantly without typing, or log in using your mobile number and password.",
+        "बिना टाइप किए तुरंत अंदर जाने के लिए हरा 1-टैप किसान डेमो बटन दबाएं, या अपना मोबाइल नंबर और पासवर्ड डालकर लॉगिन करें।",
+        "Bina typing kiye turant enter karne ke liye hara Demo button dabayein, ya apna mobile number aur password daalkar login karein.",
+        "बिना टाइपिंग किए तुरंत एंटर करने के लिए हरा डेमो बटन दबाएं, या अपना मोबाइल नंबर और पासवर्ड डालकर लॉगिन करें।"
+      );
+
+    case "tab1_farm":
+      return say(
+        `Section A, Farm and Season Details. Your farm size is ${area} hectares, about ${bigha} Bigha, in ${district} district with ${irrigation} irrigation for ${season} season.`,
+        `भाग ए, खेत और मौसम विवरण। आपका खेत ${area} हेक्टेयर, लगभग ${bigha} बीघा है। जिला ${district}, सिंचाई ${irrigation} और मौसम ${season} चुना गया है।`,
+        `Section A, Farm & Season Details. Aapka khet ${area} hectare, lagbhag ${bigha} Bigha hai. Zila ${district}, sinchai ${irrigation} aur season ${season} set hai.`,
+        `सेक्शन ए, फार्म एंड सीजन डिटेल्स। आपका खेत ${area} हेक्टेयर, लगभग ${bigha} बीघा है। डिस्ट्रिक्ट ${district}, सिंचाई ${irrigation} और सीजन ${season} सेट है।`
+      );
+
+    case "tab1_soil": {
+      const mode = sp.soilMode || "easy";
+      const modeDescEn = mode === "easy" ? "Easy Mode without a Soil Card" : mode === "ocr" ? "Soil Card Photo Scan" : "Manual Soil NPK Numbers";
+      const modeDescHi = mode === "easy" ? "बिना मृदा कार्ड आसान मोड" : mode === "ocr" ? "मृदा कार्ड फोटो स्कैन मोड" : "मैनुअल मिट्टी नंबर मोड";
+      return say(
+        `Section B, Soil Nutrition Input. Currently using ${modeDescEn}. Nitrogen is ${sp.N || 210}, Phosphorus ${sp.P || 24}, Potassium ${sp.K || 310}, and soil pH is ${sp.pH || 7.1}. Tap the green button below to get AI crop matches.`,
+        `भाग बी, मिट्टी पोषण जानकारी। अभी ${modeDescHi} सक्रिय है। नाइट्रोजन ${sp.N || 210}, फास्फोरस ${sp.P || 24}, पोटाश ${sp.K || 310} और मिट्टी का पीएच ${sp.pH || 7.1} है। नीचे हरा बटन दबाकर फसल सुझाव देखें।`,
+        `Section B, Soil Input Mode. Abhi ${modeDescEn} chalu hai. Nitrogen ${sp.N || 210}, Phosphorus ${sp.P || 24}, Potassium ${sp.K || 310} aur pH ${sp.pH || 7.1} hai. Neeche hara button dabayein.`,
+        `सेक्शन बी, सॉइल इनपुट मोड। अभी ${modeDescHi} चालू है। नाइट्रोजन ${sp.N || 210}, फास्फोरस ${sp.P || 24}, पोटाश ${sp.K || 310} और पीएच ${sp.pH || 7.1} है। नीचे हरा बटन दबाएं।`
+      );
+    }
+
+    case "tab2_filters": {
+      const shownCount = (state.expandedRecommendations || state.recommendations || []).length;
+      return say(
+        `Filter and Sort bar. Showing ${shownCount} crops. Filter by Grains, Pulses, Cash crops, or Fruits, and sort by match percentage, highest profit, lowest expense, or water need.`,
+        `फ़िल्टर और क्रम पट्टी। अभी ${shownCount} फसलें दिख रही हैं। आप अनाज, दलहन, नकदी या फल-सब्जी चुन सकते हैं और मुनाफा, लागत या पानी के हिसाब से क्रम बदल सकते हैं।`,
+        `Filter aur Sort bar. Abhi ${shownCount} fasalein dikh rahi hain. Aap category filter chunein aur profit, kharch ya pani ke hisaab se sort karein.`,
+        `फिल्टर और सॉर्ट बार। अभी ${shownCount} फसलें दिख रही हैं। आप कैटेगरी फिल्टर चुनें और प्रॉफिट, खर्च या पानी के हिसाब से सॉर्ट करें।`
+      );
+    }
+
+    case "tab2_ai_models": {
+      const selEl = document.getElementById("cropModelSelect");
+      const mLabel = selEl && selEl.selectedOptions[0] ? selEl.selectedOptions[0].textContent : "Hybrid Crop AI";
+      return say(
+        `Technical AI Options. Active model is ${mLabel}, trained on 5,350 Madhya Pradesh and global crop rows. Click Model Accuracy to compare Random Forest, XGBoost, and Decision Tree scores.`,
+        `तकनीकी एआई विकल्प। अभी ${mLabel} मॉडल सक्रिय है, जो 5,350 फसलों के डेटा पर प्रशिक्षित है। मॉडल सटीकता देखने के लिए मॉडल एक्यूरेसी बटन दबाएं।`,
+        `Technical AI Options. Abhi ${mLabel} active hai, jo 5,350 crop rows par trained hai. Model Accuracy par click karke comparison dekhein.`,
+        `टेक्निकल एआई ऑप्शंस। अभी ${mLabel} एक्टिव है, जो 5,350 क्रॉप रोज पर ट्रेंड है। मॉडल एक्यूरेसी पर क्लिक करके कम्पैरिजन देखें।`
+      );
+    }
+
+    case "tab3_weather": {
+      const w = state._lastWeather;
+      if (!w || !w.current) {
+        return say(
+          `Live District Weather Report for ${district}. Tap Refresh Weather to load today's temperature, humidity, wind, and spray advice.`,
+          `${district} के लिए लाइव मौसम रिपोर्ट। आज का तापमान, नमी, हवा और छिड़काव सलाह देखने के लिए मौसम ताज़ा करें दबाएं।`,
+          `${district} ki Live Weather Report. Aaj ka temperature, nami, hawa aur spray salah dekhne ke liye Refresh Weather dabayein.`,
+          `${district} की लाइव वेदर रिपोर्ट। आज का टेम्परेचर, नमी, हवा और स्प्रे सलाह देखने के लिए रिफ्रेश वेदर दबाएं।`
+        );
+      }
+      const spray = w.sprayAdvisory || {};
+      return say(
+        `Weather in ${w.district}: ${Math.round(w.current.tempC)} degrees Celsius, ${w.current.condition}. Humidity ${w.current.humidity} percent, wind ${w.current.windKmh} km per hour. Spray advisory: ${spray.status || "Check conditions"}. ${spray.reason || ""}`,
+        `${w.district} का मौसम: तापमान ${Math.round(w.current.tempC)} डिग्री सेल्सियस, नमी ${w.current.humidity} प्रतिशत और हवा ${w.current.windKmh} किलोमीटर प्रति घंटा है। छिड़काव सलाह: ${spray.status || ""}। ${spray.reason || ""}`,
+        `${w.district} ka mausam: Temperature ${Math.round(w.current.tempC)} degree Celsius, ${w.current.condition}. Humidity ${w.current.humidity} percent aur wind ${w.current.windKmh} km per hour. Spray salah: ${spray.status || ""}.`,
+        `${w.district} का मौसम: टेम्परेचर ${Math.round(w.current.tempC)} डिग्री सेल्सियस, ह्यूमिडिटी ${w.current.humidity} प्रतिशत और हवा ${w.current.windKmh} किलोमीटर प्रति घंटा। स्प्रे सलाह: ${spray.status || ""}।`
+      );
+    }
+
+    case "tab3_stage": {
+      const st = (state.advisoryStages || []).find((s) => s.id === extraId);
+      if (!st) return speakTabGuide(3);
+      const firstTip = (st.checklist || [])[0] || "";
+      const cleanTitle = sanitizeTextForSpeech(st.title, state.lang === "en");
+      const cleanSummary = sanitizeTextForSpeech(st.summary, state.lang === "en");
+      const cleanTip = sanitizeTextForSpeech(firstTip, state.lang === "en");
+      return say(
+        `${cleanTitle}, timing ${st.timing}. ${cleanSummary} ${cleanTip ? `Key tip: ${cleanTip}` : ""}`,
+        `${st.title}, समय ${st.timing}। ${st.summary} ${firstTip ? `मुख्य सलाह: ${firstTip}` : ""}`,
+        `${cleanTitle}, time ${st.timing}. ${cleanSummary} ${cleanTip ? `Tip: ${cleanTip}` : ""}`,
+        `${st.title}, टाइम ${st.timing}। ${st.summary} ${firstTip ? `मुख्य टिप: ${firstTip}` : ""}`
+      );
+    }
+
+    case "tab4_upload": {
+      const leafCropEl = document.getElementById("leafCropSelect");
+      const leafCrop = leafCropEl ? leafCropEl.value : "Soybean";
+      return say(
+        `Upload Leaf Photo for ${leafCrop}. Select your crop above, then tap or drag a clear JPEG or PNG photo of a single leaf. Non-image files are safely blocked.`,
+        `${leafCrop} पत्ती की फोटो अपलोड करें। ऊपर अपनी फसल चुनें और एक ही पत्ती की साफ JPEG या PNG फोटो चुनें। गलत फाइलें अपने-आप रोक दी जाएंगी।`,
+        `${leafCrop} patti ki photo upload karein. Upar fasal chunein aur single patti ki clear JPEG ya PNG photo dalein.`,
+        `${leafCrop} पत्ती की फोटो अपलोड करें। ऊपर फसल चुनें और सिंगल पत्ती की क्लियर जेपीईजी या पीएनजी फोटो डालें।`
+      );
+    }
+
+    case "tab4_samples":
+      return say(
+        "Quick Sample Leaf Tests. Tap any of the 4 cards below — Healthy Leaf, Caterpillar Damage, Beetle Damage, or Blurry Photo — to test the AI Leaf Doctor immediately.",
+        "तुरंत सैंपल पत्ती जांच। नीचे दिए 4 सैंपल कार्ड — स्वस्थ पत्ती, इल्ली नुकसान, भृंग नुकसान या धुंधली फोटो — में से किसी पर भी दबाकर एआई पत्ती डॉक्टर टेस्ट करें।",
+        "Quick Sample Leaf Tests. Neeche diye 4 sample cards — Healthy, Caterpillar, Beetle ya Blurry photo — me se kisi par bhi tap karke turant Leaf Doctor test karein.",
+        "क्विक सैम्पल लीफ टेस्ट। नीचे दिए चार सैम्पल कार्ड — हेल्दी, कैटरपिलर, बीटल या ब्लरी फोटो — में से किसी पर भी टैप करके तुरंत लीफ डॉक्टर टेस्ट करें।"
+      );
+
+    case "tab4_result_empty":
+      return say(
+        "Diagnosis Result Panel. Once you upload a leaf photo or tap a sample card, the AI shows the disease, confidence score, and organic plus chemical remedies here.",
+        "जांच परिणाम पैनल। पत्ती की फोटो डालने या सैंपल कार्ड चुनने के बाद, यहाँ रोग का नाम, विश्वास प्रतिशत और देशी व रासायनिक उपचार दिखाई देंगे।",
+        "Result Panel. Patti ki photo upload karne ya sample card tap karne ke baad, yahan bimari ka naam, confidence aur organic-chemical ilaj dikhega.",
+        "रिजल्ट पैनल। पत्ती की फोटो अपलोड करने या सैम्पल कार्ड टैप करने के बाद, यहां बीमारी का नाम, कॉनफिडेंस और ऑर्गेनिक-केमिकल इलाज दिखेगा।"
+      );
+
+    case "tab5_yield": {
+      const yp = state.yieldPrediction;
+      if (!yp) return speakTabGuide(5);
+      return say(
+        `Predicted Harvest Yield for ${cropEn}: ${yp.totalYieldQtl} quintals total, at ${yp.yieldPerHa} quintals per hectare for ${area} hectares, expected quality ${yp.qualityGrade}.`,
+        `${cropHi} की अनुमानित पैदावार: कुल ${yp.totalYieldQtl} क्विंटल, ${yp.yieldPerHa} क्विंटल प्रति हेक्टेयर के हिसाब से, और गुणवत्ता ${yp.qualityGrade}।`,
+        `${cropEn} ki Anumanit Upaj: kul ${yp.totalYieldQtl} quintal, ${yp.yieldPerHa} quintal per hectare, aur quality ${yp.qualityGrade}.`,
+        `${cropHi} की अनुमानित उपज: कुल ${yp.totalYieldQtl} क्विंटल, ${yp.yieldPerHa} क्विंटल प्रति हेक्टेयर, और क्वालिटी ${yp.qualityGrade}।`
+      );
+    }
+
+    case "tab5_window": {
+      const yp = state.yieldPrediction;
+      if (!yp) return speakTabGuide(5);
+      return say(
+        `Estimated Harvest Window: ${yp.harvestWindow} in ${district} district for ${season} season.`,
+        `अनुमानित कटाई समय: ${district} जिले में ${season} मौसम के लिए ${yp.harvestWindow}।`,
+        `Anumanit Katai Time: ${district} me ${season} season ke liye ${yp.harvestWindow}.`,
+        `अनुमानित कटाई टाइम: ${district} में ${season} सीजन के लिए ${yp.harvestWindow}।`
+      );
+    }
+
+    case "tab5_profit": {
+      const yp = state.yieldPrediction;
+      if (!yp) return speakTabGuide(5);
+      const net = Math.round(yp.projectedNetProfit || 0);
+      const rev = Math.round(yp.projectedRevenue || 0);
+      const cost = Math.round(yp.totalCost || 0);
+      return say(
+        `Projected Net Profit is ${net} rupees, from estimated sale revenue of ${rev} rupees minus total farming cost of ${cost} rupees.`,
+        `अनुमानित शुद्ध मुनाफा ${net} रुपये है। कुल बिक्री ${rev} रुपये में से खेती लागत ${cost} रुपये घटाने के बाद।`,
+        `Anumanit Net Profit ${net} rupaye hai — kul bikri ${rev} rupaye minus kheti kharch ${cost} rupaye.`,
+        `अनुमानित नेट प्रॉफिट ${net} रुपये है — कुल बिक्री ${rev} रुपये माइनस खेती खर्च ${cost} रुपये।`
+      );
+    }
+
+    case "tab5_mandi_cta":
+      return say(
+        `Check Live Mandi Rates for ${cropEn}. Tap the green button to compare today's prices across Indore, Ujjain, Bhopal, Sehore, Guna, and nearby Madhya Pradesh mandis.`,
+        `${cropHi} के आज के मंडी भाव देखें। इंदौर, उज्जैन, भोपाल, सीहोर और गुना की मंडियों में भाव तुलना देखने के लिए हरा बटन दबाएं।`,
+        `${cropEn} ke aaj ke mandi rate dekhein. Indore, Ujjain, Bhopal, Sehore aur Guna mandiyon me bhav compare karne ke liye hara button dabayein.`,
+        `${cropHi} के आज के मंडी रेट देखें। इंदौर, उज्जैन, भोपाल, सीहोर और गुना मंडियों में भाव कम्पैरिजन के लिए हरा बटन दबाएं।`
+      );
+
+    case "tab6_rates": {
+      const activeMandi = MP_MANDI_DIRECTORY[state.bhavMandiKey] || MP_MANDI_DIRECTORY.Indore;
+      const comm = resolveCommodityForComparison(state.compareCommodityKey);
+      const row = getMandiRowForCommodity(activeMandi.key, comm);
+      return say(
+        `Daily Mandi Rates for ${activeMandi.name}. For ${comm.label}, today's modal rate is ${row.modal} rupees per quintal, ranging from ${row.min} to ${row.max} rupees. Tap any mandi pill above or search any crop below.`,
+        `${activeMandi.name} के ताजा मंडी भाव। ${comm.hindi} का आज का मॉडल भाव ${row.modal} रुपये प्रति क्विंटल है, न्यूनतम ${row.min} से अधिकतम ${row.max} रुपये तक। ऊपर से कोई भी मंडी चुनें या फसल खोजें।`,
+        `${activeMandi.name} ke daily mandi rates. ${comm.label} ka aaj ka modal rate ${row.modal} rupaye per quintal hai, min ${row.min} se max ${row.max} rupaye tak.`,
+        `${activeMandi.name} के डेली मंडी रेट्स। ${comm.hindi} का आज का मॉडल रेट ${row.modal} रुपये प्रति क्विंटल है, मिनिमम ${row.min} से मैक्सिमम ${row.max} रुपये तक।`
+      );
+    }
+
+    case "tab6_compare": {
+      const comm = resolveCommodityForComparison(state.compareCommodityKey);
+      const comps = Object.keys(MP_MANDI_DIRECTORY).map((mKey) => ({
+        mandi: MP_MANDI_DIRECTORY[mKey],
+        row: getMandiRowForCommodity(mKey, comm),
+      })).sort((a, b) => b.row.modal - a.row.modal);
+      const best = comps[0];
+      const low = comps[comps.length - 1];
+      const spread = best.row.modal - low.row.modal;
+      return say(
+        `Multi-Mandi Comparison for ${comm.label}. Highest modal price today is in ${best.mandi.name} at ${best.row.modal} rupees per quintal, which is ${spread} rupees higher than ${low.mandi.name}.`,
+        `${comm.hindi} का मंडी भाव तुलना। आज सबसे ज्यादा भाव ${best.mandi.name} में ${best.row.modal} रुपये प्रति क्विंटल है, जो ${low.mandi.name} से ${spread} रुपये अधिक है।`,
+        `${comm.label} ki Mandi Comparison. Aaj sabse zyada bhav ${best.mandi.name} me ${best.row.modal} rupaye per quintal hai, jo ${low.mandi.name} se ${spread} rupaye zyada hai.`,
+        `${comm.hindi} का मंडी कम्पैरिजन। आज सबसे ज्यादा भाव ${best.mandi.name} में ${best.row.modal} रुपये प्रति क्विंटल है, जो ${low.mandi.name} से ${spread} रुपये ज्यादा है।`
+      );
+    }
+
+    case "tab6_trend": {
+      const comm = resolveCommodityForComparison(state.compareCommodityKey);
+      const activeMandi = MP_MANDI_DIRECTORY[state.bhavMandiKey] || MP_MANDI_DIRECTORY.Indore;
+      const row = getMandiRowForCommodity(activeMandi.key, comm);
+      const vals = row.history || [];
+      const net = vals.length >= 2 ? vals[vals.length - 1] - vals[0] : 0;
+      const dirEn = net >= 0 ? `up by ${net} rupees` : `down by ${Math.abs(net)} rupees`;
+      const dirHi = net >= 0 ? `${net} रुपये की तेजी` : `${Math.abs(net)} रुपये की मंदी`;
+      const dirHinglish = net >= 0 ? `${net} rupaye ki tezi` : `${Math.abs(net)} rupaye ki mandi`;
+      return say(
+        `7-Day Market Trend for ${comm.label} at ${activeMandi.key} mandi. Today's rate is ${row.modal} rupees per quintal, ${dirEn} over the past 7 days.`,
+        `${activeMandi.key} मंडी में ${comm.hindi} का 7 दिन का रुझान। आज का भाव ${row.modal} रुपये प्रति क्विंटल है, और पिछले 7 दिनों में ${dirHi} रही है।`,
+        `${activeMandi.key} mandi me ${comm.label} ka 7 din ka trend. Aaj ka rate ${row.modal} rupaye per quintal hai aur 7 din me ${dirHinglish} rahi hai.`,
+        `${activeMandi.key} मंडी में ${comm.hindi} का सात दिन का ट्रेंड। आज का रेट ${row.modal} रुपये प्रति क्विंटल है और सात दिन में ${dirHi} रही है।`
+      );
+    }
+
+    case "admin_overview": {
+      const cards = Array.from(document.querySelectorAll("#adminMetricsGrid > div")).map((el) => el.textContent.replace(/\s+/g, " ").trim());
+      const summary = cards.length ? cards.join(", ") : "Live SQLite operational telemetry.";
+      return say(
+        `Admin Overview Dashboard. ${summary}.`,
+        `एडमिन डैशबोर्ड सारांश। ${summary}।`,
+        `Admin Overview Dashboard. ${summary}.`,
+        `एडमिन ओवरव्यू डैशबोर्ड। ${summary}।`
+      );
+    }
+
+    default:
+      return speakCurrentTabGuide();
+  }
+}
+window.speakSection = speakSection;
 
 function speakCropSummary(cropId) {
   const crop =
@@ -3543,11 +3794,16 @@ function renderTab3Advisory() {
               </div>
 
               <div class="space-y-2 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="font-extrabold text-base ${isAlert ? "text-amber-950" : "text-slate-900"}">${stage.title}</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                    isAlert ? "bg-amber-200 text-amber-900" : "bg-slate-100 text-slate-600"
-                  }">${stage.timing}</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-extrabold text-base ${isAlert ? "text-amber-950" : "text-slate-900"}">${stage.title}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                      isAlert ? "bg-amber-200 text-amber-900" : "bg-slate-100 text-slate-600"
+                    }">${stage.timing}</span>
+                  </div>
+                  <button type="button" onclick="speakSection('tab3_stage', '${stage.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer transition shrink-0">
+                    🔊 <span data-i18n="listenShortBtn">${uiText("listenShortBtn")}</span>
+                  </button>
                 </div>
 
                 <p class="text-sm font-medium ${isAlert ? "text-amber-900" : "text-slate-700"}">${stage.summary}</p>
@@ -3921,19 +4177,28 @@ function renderTab5Yield() {
   container.innerHTML = `
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="ks-card p-6 border-l-4 border-l-[#15803D]">
-        <div class="text-xs font-semibold text-slate-500">🌾 ${uiText("lblPredYield")}</div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-semibold text-slate-500">🌾 ${uiText("lblPredYield")}</div>
+          <button type="button" onclick="speakSection('tab5_yield')" class="px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-[11px] font-bold cursor-pointer">🔊 <span data-i18n="listenShortBtn">${uiText("listenShortBtn")}</span></button>
+        </div>
         <div class="text-3xl font-extrabold text-[#15803D] mt-1">${y.totalYieldQtl} qtl</div>
         <div class="text-xs text-slate-500 mt-1">${y.yieldPerHa} qtl/ha × ${sp.plotArea} ha • ${y.qualityGrade}</div>
       </div>
 
       <div class="ks-card p-6 border-l-4 border-l-[#D97706]">
-        <div class="text-xs font-semibold text-slate-500">📅 ${uiText("lblHarvWindow")}</div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-semibold text-slate-500">📅 ${uiText("lblHarvWindow")}</div>
+          <button type="button" onclick="speakSection('tab5_window')" class="px-2 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[#B45309] text-[11px] font-bold cursor-pointer">🔊 <span data-i18n="listenShortBtn">${uiText("listenShortBtn")}</span></button>
+        </div>
         <div class="text-2xl font-extrabold text-slate-900 mt-1">${y.harvestWindow}</div>
         <div class="text-xs text-slate-500 mt-1">${sp.district} • ${sp.season}</div>
       </div>
 
       <div class="ks-card p-6 border-l-4 border-l-[#15803D] bg-emerald-50/40">
-        <div class="text-xs font-semibold text-slate-600">💰 ${uiText("lblNetProfit")}</div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-semibold text-slate-600">💰 ${uiText("lblNetProfit")}</div>
+          <button type="button" onclick="speakSection('tab5_profit')" class="px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-[11px] font-bold cursor-pointer">🔊 <span data-i18n="listenShortBtn">${uiText("listenShortBtn")}</span></button>
+        </div>
         <div class="text-3xl font-extrabold text-[#15803D] mt-1">₹${y.projectedNetProfit.toLocaleString("en-IN")}</div>
         <div class="text-xs text-slate-600 mt-1">Sale ₹${y.projectedRevenue.toLocaleString("en-IN")} − Cost ₹${y.totalCost.toLocaleString("en-IN")}</div>
       </div>
@@ -3941,7 +4206,10 @@ function renderTab5Yield() {
 
     <div class="ks-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-emerald-50 border border-emerald-200">
       <div>
-        <p class="text-xs font-bold uppercase tracking-wide text-[#15803D]">${uiText("lblCheckMandiTitle")}</p>
+        <div class="flex items-center gap-2">
+          <p class="text-xs font-bold uppercase tracking-wide text-[#15803D]">${uiText("lblCheckMandiTitle")}</p>
+          <button type="button" onclick="speakSection('tab5_mandi_cta')" class="px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-[11px] font-bold cursor-pointer">🔊 <span data-i18n="listenShortBtn">${uiText("listenShortBtn")}</span></button>
+        </div>
         <p class="text-sm text-slate-700 mt-1">
           See today's mandi rate for <strong>${state.selectedCrop.shortName}</strong> across nearby Madhya Pradesh mandis.
         </p>
@@ -4217,9 +4485,14 @@ function renderMandiComparisonAndTrend() {
             ${commodity.icon} ${commodity.hindi} (${commodity.label}) — Across MP Mandis
           </h3>
         </div>
-        <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-[#D97706]">
-          Spread: ₹${(topModal - minModal).toLocaleString("en-IN")}/qtl
-        </span>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-[#D97706]">
+            Spread: ₹${(topModal - minModal).toLocaleString("en-IN")}/qtl
+          </span>
+          <button type="button" onclick="speakSection('tab6_compare')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer">
+            🔊 <span data-i18n="listenShortBtn">${uiText("listenShortBtn")}</span>
+          </button>
+        </div>
       </div>
 
       <div class="space-y-2.5">
@@ -4280,11 +4553,16 @@ function renderMandiComparisonAndTrend() {
           <span class="text-[11px] font-bold uppercase tracking-wider text-[#15803D]">7-Day Market Trend • तेजी-मंदी ग्राफ</span>
           <h3 class="text-base font-extrabold text-slate-900 mt-0.5">${commodity.hindi} @ ${activeMandi.key}</h3>
         </div>
-        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
-          net7d >= 0 ? "bg-emerald-100 text-[#15803D]" : "bg-amber-100 text-[#D97706]"
-        }">
-          7d: ${net7d >= 0 ? "+" : ""}₹${net7d}/qtl
-        </span>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
+            net7d >= 0 ? "bg-emerald-100 text-[#15803D]" : "bg-amber-100 text-[#D97706]"
+          }">
+            7d: ${net7d >= 0 ? "+" : ""}₹${net7d}/qtl
+          </span>
+          <button type="button" onclick="speakSection('tab6_trend')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#15803D] text-xs font-bold cursor-pointer">
+            🔊 <span data-i18n="listenShortBtn">${uiText("listenShortBtn")}</span>
+          </button>
+        </div>
       </div>
 
       <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
